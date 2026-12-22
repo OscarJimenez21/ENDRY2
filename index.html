@@ -26,8 +26,9 @@
       <nav class="nav" id="nav" aria-label="Navegación principal">
         <a href="#productos" class="nav__link">Productos</a>
         <a href="#servicio-tecnico" class="nav__link">Servicio técnico</a>
-        <a href="#por-que" class="nav__link">¿Por qué nosotros?</a>
-        <a href="#opiniones" class="nav__link">Opiniones</a>
+        <a href="#cotizador" class="nav__link">Cotizar</a>
+        <a href="#accesorios" class="nav__link">Accesorios</a>
+        <a href="#preguntas" class="nav__link">Preguntas</a>
         <a href="#contacto" class="btn btn--primary btn--sm">Contáctanos</a>
       </nav>
 
@@ -227,6 +228,61 @@
           </article>
         </div>
 
+        <!-- Cotizador de reparación -->
+        <div class="quote reveal" id="cotizador">
+          <div class="quote__intro">
+            <span class="eyebrow">Cotizador</span>
+            <h3 class="quote__title">Cotiza tu reparación en 30 segundos</h3>
+            <p>Elige tu equipo y la falla. Te enviamos el precio por WhatsApp.</p>
+          </div>
+
+          <form class="quote__form" id="quoteForm">
+            <fieldset class="quote__group">
+              <legend><span class="quote__step">1</span> Tipo de equipo</legend>
+              <div class="chips" data-name="tipo" data-single>
+                <button type="button" class="chip is-selected" data-value="Celular">📱 Celular</button>
+                <button type="button" class="chip" data-value="Tablet">📲 Tablet</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="quote__group">
+              <legend><span class="quote__step">2</span> Marca</legend>
+              <div class="chips" data-name="marca" data-single>
+                <button type="button" class="chip" data-value="Apple">Apple</button>
+                <button type="button" class="chip" data-value="Samsung">Samsung</button>
+                <button type="button" class="chip" data-value="Xiaomi">Xiaomi</button>
+                <button type="button" class="chip" data-value="Motorola">Motorola</button>
+                <button type="button" class="chip" data-value="Huawei">Huawei</button>
+                <button type="button" class="chip" data-value="Otra">Otra</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="quote__group">
+              <legend><span class="quote__step">3</span> ¿Qué le pasa? <small>(puedes elegir varias)</small></legend>
+              <div class="chips" data-name="falla">
+                <button type="button" class="chip" data-value="Pantalla rota">Pantalla rota</button>
+                <button type="button" class="chip" data-value="Batería">Batería</button>
+                <button type="button" class="chip" data-value="No carga">No carga</button>
+                <button type="button" class="chip" data-value="Cámara">Cámara</button>
+                <button type="button" class="chip" data-value="Se mojó">Se mojó</button>
+                <button type="button" class="chip" data-value="Software / lento">Software / lento</button>
+                <button type="button" class="chip" data-value="Audio / botones">Audio / botones</button>
+                <button type="button" class="chip" data-value="Otra falla">Otra</button>
+              </div>
+            </fieldset>
+
+            <label class="field quote__group">
+              <span><span class="quote__step">4</span> Modelo (opcional)</span>
+              <input type="text" name="modelo" placeholder="Ej.: iPhone 12, Galaxy A34…">
+            </label>
+
+            <div class="quote__summary">
+              <p class="quote__summary-text" id="quoteSummary">Elige la marca y la falla para armar tu cotización.</p>
+              <button type="submit" class="btn btn--primary" id="quoteSubmit" disabled>Pedir cotización por WhatsApp</button>
+            </div>
+          </form>
+        </div>
+
         <!-- Proceso de reparación -->
         <div class="process reveal">
           <h3 class="process__title">¿Cómo funciona?</h3>
@@ -241,8 +297,29 @@
       </div>
     </section>
 
+    <!-- ===================== ACCESORIOS ===================== -->
+    <section class="section" id="accesorios">
+      <div class="container accessories">
+        <div class="accessories__content reveal">
+          <span class="eyebrow">Accesorios</span>
+          <h2 class="section__title">Protege tu equipo desde el primer día</h2>
+          <p>Vidrios templados, forros, cargadores y más para celulares y tablets.
+            Te instalamos el vidrio templado al momento.</p>
+          <a href="#" class="btn btn--primary" data-whatsapp="Hola, quiero información sobre vidrios templados y accesorios.">Ver accesorios disponibles</a>
+        </div>
+        <ul class="accessories__grid">
+          <li class="acc reveal"><span class="acc__icon">🛡️</span><strong>Vidrio templado</strong><small>Normal, 9D, privacidad y cerámico</small></li>
+          <li class="acc reveal"><span class="acc__icon">📦</span><strong>Forros y estuches</strong><small>Antigolpes, silicona y transparentes</small></li>
+          <li class="acc reveal"><span class="acc__icon">⚡</span><strong>Cargadores</strong><small>Carga rápida y cables originales</small></li>
+          <li class="acc reveal"><span class="acc__icon">🎧</span><strong>Audífonos</strong><small>Con cable e inalámbricos</small></li>
+          <li class="acc reveal"><span class="acc__icon">🔋</span><strong>Power banks</strong><small>Batería extra para el día</small></li>
+          <li class="acc reveal"><span class="acc__icon">💾</span><strong>Memorias</strong><small>Micro SD y USB</small></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ===================== POR QUÉ NOSOTROS ===================== -->
-    <section class="section" id="por-que">
+    <section class="section section--alt" id="por-que">
       <div class="container why">
         <div class="why__content reveal">
           <span class="eyebrow">¿Por qué elegirnos?</span>
@@ -266,7 +343,7 @@
     </section>
 
     <!-- ===================== OPINIONES ===================== -->
-    <section class="section section--alt" id="opiniones">
+    <section class="section" id="opiniones">
       <div class="container">
         <div class="section__head reveal">
           <span class="eyebrow">Opiniones</span>
@@ -289,6 +366,47 @@
             <blockquote>“Mi celular no cargaba y lo arreglaron rápido. Atención de primera.”</blockquote>
             <figcaption><span class="avatar">C</span><div><strong>Cliente de ejemplo</strong><span>Puerto de carga</span></div></figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
+    <section class="section section--alt" id="preguntas">
+      <div class="container faq-wrap">
+        <div class="section__head reveal">
+          <span class="eyebrow">Preguntas frecuentes</span>
+          <h2 class="section__title">Resolvemos tus dudas</h2>
+          <p class="section__subtitle">Ajusta estas respuestas a las políticas reales de la tienda.</p>
+        </div>
+        <div class="faq">
+          <details class="faq__item reveal">
+            <summary>¿Cuánto se demora una reparación?</summary>
+            <p>Muchas reparaciones, como el cambio de pantalla o de batería, se hacen el mismo día.
+              Si hay que pedir el repuesto, te avisamos el tiempo exacto antes de empezar.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿El diagnóstico tiene costo?</summary>
+            <p>No. Revisamos tu equipo, te decimos qué tiene y cuánto cuesta. Tú decides si lo reparamos.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Las reparaciones tienen garantía?</summary>
+            <p>Sí. Todas nuestras reparaciones tienen garantía sobre el repuesto y la mano de obra.
+              Pregunta por el tiempo de garantía de tu reparación.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Pierdo mis fotos y datos al reparar el celular?</summary>
+            <p>En la mayoría de reparaciones no se borra nada. Aun así, te recomendamos hacer una copia de
+              seguridad; si no sabes cómo, te ayudamos.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Los celulares y tablets que venden tienen garantía?</summary>
+            <p>Sí, todos nuestros equipos se entregan probados y con garantía. Escríbenos para conocer
+              las condiciones de cada producto.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>¿Qué medios de pago reciben?</summary>
+            <p>Efectivo, transferencia y otros medios. Escríbenos para confirmar las opciones disponibles.</p>
+          </details>
         </div>
       </div>
     </section>

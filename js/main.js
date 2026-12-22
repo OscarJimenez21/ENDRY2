@@ -129,5 +129,58 @@ form.addEventListener("submit", (e) => {
   form.reset();
 });
 
+/* Cotizador de reparación */
+const quoteForm = document.getElementById("quoteForm");
+const quoteSummary = document.getElementById("quoteSummary");
+const quoteSubmit = document.getElementById("quoteSubmit");
+
+const selected = (name) =>
+  [...quoteForm.querySelectorAll(`.chips[data-name="${name}"] .chip.is-selected`)].map((c) => c.dataset.value);
+
+const updateQuote = () => {
+  const tipo = selected("tipo")[0] || "Celular";
+  const marca = selected("marca")[0];
+  const fallas = selected("falla");
+  const modelo = quoteForm.modelo.value.trim();
+  const ready = marca && fallas.length;
+  quoteSubmit.disabled = !ready;
+  quoteSummary.innerHTML = ready
+    ? `Tu cotización: <strong>${tipo} ${marca}${modelo ? " " + escapeHTML(modelo) : ""}</strong> — ${fallas.join(", ")}.`
+    : "Elige la marca y la falla para armar tu cotización.";
+};
+
+const escapeHTML = (t) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+quoteForm.querySelectorAll(".chips").forEach((group) => {
+  const single = group.hasAttribute("data-single");
+  group.querySelectorAll(".chip").forEach((chip) => {
+    chip.setAttribute("aria-pressed", chip.classList.contains("is-selected"));
+    chip.addEventListener("click", () => {
+      if (single) {
+        group.querySelectorAll(".chip").forEach((c) => {
+          c.classList.toggle("is-selected", c === chip);
+          c.setAttribute("aria-pressed", c === chip);
+        });
+      } else {
+        const on = chip.classList.toggle("is-selected");
+        chip.setAttribute("aria-pressed", on);
+      }
+      updateQuote();
+    });
+  });
+});
+quoteForm.modelo.addEventListener("input", updateQuote);
+
+quoteForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (quoteSubmit.disabled) return;
+  const modelo = quoteForm.modelo.value.trim();
+  const texto =
+    `Hola Tecnology Glass, quiero cotizar una reparación.\n` +
+    `Equipo: ${selected("tipo")[0] || "Celular"} ${selected("marca")[0]}${modelo ? " " + modelo : ""}\n` +
+    `Falla: ${selected("falla").join(", ")}`;
+  window.open(waLink(texto), "_blank", "noopener");
+});
+
 /* Año actual en el pie de página */
 document.getElementById("year").textContent = new Date().getFullYear();
