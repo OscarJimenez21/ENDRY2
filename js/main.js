@@ -512,6 +512,26 @@ if (ba && baRange) {
   }
 }
 
+/* Parallax suave en el hero al hacer scroll */
+const hero = $(".hero");
+if (hero && !reduceMotion) {
+  const layers = [
+    [$(".hero__visual", hero), 0.18],
+    [$(".float-card--a", hero), -0.12],
+    [$(".float-card--b", hero), 0.1],
+    [$(".hero__circuits", hero), 0.08],
+  ].filter(([el]) => el);
+  let pending = false;
+  const parallax = () => {
+    const y = Math.min(window.scrollY, window.innerHeight);
+    layers.forEach(([el, k]) => (el.style.translate = `0 ${(y * k).toFixed(1)}px`));
+    pending = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!pending) { requestAnimationFrame(parallax); pending = true; }
+  }, { passive: true });
+}
+
 /* Año actual en el pie de página */
 const year = $("#year");
 if (year) year.textContent = new Date().getFullYear();

@@ -1,46 +1,127 @@
 # Tecnology Glass — Sitio web
 
-Sitio web de **Tecnology Glass**: venta de celulares y tablets, y servicio técnico de reparación de celulares.
+Sitio web de **Tecnology Glass**: venta de celulares y tablets, accesorios y servicio técnico de reparación de celulares.
 
-Está hecho con HTML, CSS y JavaScript, sin programas ni instalaciones extra. Para verlo, abre `index.html` en el navegador.
+Está hecho solo con HTML, CSS y JavaScript: no necesita programas, servidores ni bases de datos. Para verlo en tu computador, abre `index.html` en el navegador.
+
+## Qué tiene
+
+- Inicio con circuitos animados, texto que se escribe solo, logo con efecto 3D y aviso de **abierto/cerrado** en vivo (hora de Colombia).
+- **Ofertas del mes** con cuenta regresiva y porcentaje de descuento calculado solo.
+- **Catálogo** de celulares y tablets con filtro.
+- **Servicio técnico**, **cotizador** de reparaciones y comparador **antes/después**.
+- Accesorios, cifras, opiniones, preguntas frecuentes, contacto y mapa.
+- Todos los botones abren **WhatsApp** con el mensaje ya escrito.
+- Página de **garantía y políticas** (`garantia.html`) y página de error (`404.html`).
+- Funciona en celular, tablet y computador. Puntajes de Lighthouse: velocidad 92 en celular (98 en computador), y 100 en accesibilidad, buenas prácticas y SEO.
 
 ## Estructura
 
 ```
-index.html        Página principal (todas las secciones)
+index.html        Página principal
+garantia.html     Garantía y políticas
 404.html          Página que sale cuando un link no existe
-css/styles.css    Colores, tamaños y diseño
-js/main.js        Menú, filtros, cotizador y envío a WhatsApp
-img/              Logos e íconos
+css/styles.css    Colores, tamaños, diseño y animaciones
+js/main.js        Productos, ofertas, WhatsApp, horario y animaciones
+img/              Logos, íconos e imagen para redes sociales
 robots.txt        Permiso para que Google lea la página
+.nojekyll         Le indica a GitHub Pages que publique los archivos tal cual
 ```
 
-## Lo primero que hay que cambiar
+---
 
-| Qué | Dónde |
-| --- | --- |
-| **Número de WhatsApp** (todos los botones lo usan) | `js/main.js`, línea `const WHATSAPP_NUMBER = "0000000000";`. Escríbelo con el código del país y sin `+` ni espacios. Ejemplo para Colombia: `"573001234567"` |
-| Número visible, dirección y horario | `index.html`, sección **CONTACTO** |
-| Dirección y horario para Google | `index.html`, bloque `application/ld+json` del `<head>` |
-| Cifras (equipos reparados, clientes) | `index.html`, sección **POR QUÉ NOSOTROS**, atributos `data-count` |
-| Opiniones de clientes | `index.html`, sección **OPINIONES** |
-| Respuestas de preguntas frecuentes | `index.html`, sección **PREGUNTAS FRECUENTES** |
+## ✏️ Lo que debes cambiar antes de publicar
 
-## Agregar un producto
+Todo se edita con cualquier editor de texto. En GitHub puedes abrir el archivo, tocar el lápiz ✏️ (**Edit this file**), hacer el cambio y luego **Commit changes**.
 
-En `index.html`, dentro de `<div class="products">`, copia un bloque `<article class="product">` y cambia:
+| Qué | Archivo | Dónde |
+| --- | --- | --- |
+| **Número de WhatsApp** (lo usan todos los botones) | `js/main.js` | `const WHATSAPP_NUMBER = "0000000000";`. Escríbelo con el código del país, sin `+` ni espacios. Ejemplo Colombia: `"573001234567"` |
+| **Productos** | `js/main.js` | Lista `PRODUCTOS` |
+| **Ofertas y precios** (los actuales son de ejemplo) | `js/main.js` | Lista `OFERTAS` |
+| Fecha de fin de las ofertas | `js/main.js` | `FIN_OFERTAS` (si es `null`, terminan el último día del mes) |
+| **Horario** (para el aviso de abierto/cerrado) | `js/main.js` | `HORARIO` |
+| Número visible, dirección y horario | `index.html` y `garantia.html` | Sección **CONTACTO** y pie de página |
+| Datos del negocio para Google | `index.html` | Bloque `application/ld+json` al inicio |
+| Redes sociales | `index.html` y `garantia.html` | Pie de página, enlaces de Instagram, Facebook y TikTok |
+| Cifras (equipos reparados, clientes) | `index.html` | Sección **POR QUÉ NOSOTROS**, atributos `data-count` |
+| Opiniones de clientes | `index.html` | Sección **OPINIONES** |
+| Preguntas frecuentes | `index.html` | Sección **PREGUNTAS FRECUENTES** |
+| Condiciones de garantía | `garantia.html` | Todo el contenido |
+| Mapa real | `index.html` | Dentro de `<div class="map">`: en Google Maps busca la tienda → **Compartir** → **Insertar un mapa** y pega el `<iframe>` |
 
-- `data-category="celular"` o `data-category="tablet"` (define en qué filtro aparece)
-- el nombre (`product__name`) y la descripción (`product__desc`)
-- el texto de `data-whatsapp` (el mensaje que se envía al tocar **Consultar precio**)
+### Agregar un producto
 
-## Colores
+En `js/main.js`, dentro de `PRODUCTOS`, copia una línea y cámbiala:
+
+```js
+{ nombre: "Samsung Galaxy A55", categoria: "celular", descripcion: "128 GB, cámara de 50 MP.", precio: 1299000, imagen: "img/productos/a55.jpg", etiqueta: "Nuevo" },
+```
+
+- `categoria`: `"celular"` o `"tablet"`.
+- `precio`: número sin puntos, o `null` para mostrar **Consultar precio**.
+- `imagen`: sube la foto a la carpeta `img/productos/` y escribe su ruta, o usa `null` para el dibujo.
+- `etiqueta`: texto destacado, o `null`.
+
+### Agregar una oferta
+
+En `js/main.js`, dentro de `OFERTAS`:
+
+```js
+{ nombre: "Cambio de pantalla", detalle: "Para Samsung serie A.", precio: 180000, precioAntes: 220000, icono: "📱", etiqueta: null, desde: true },
+```
+
+### Colores
 
 Están al inicio de `css/styles.css`, en `:root`. Por ejemplo, `--blue` es el azul principal y `--bg` el fondo.
 
-## Publicarla gratis con GitHub Pages
+---
 
-1. Une esta rama con `main`.
-2. En GitHub entra a **Settings → Pages**.
-3. En **Source** elige **Deploy from a branch**, luego la rama `main` y la carpeta `/ (root)`.
-4. En unos minutos la web queda en `https://<tu-usuario>.github.io/ENDRY2/`.
+## 🚀 Publicar la página gratis con GitHub Pages
+
+GitHub Pages publica la web gratis desde este repositorio. El repositorio debe ser **público**, y este ya lo es.
+
+### 1. Pasar el diseño a la rama `main`
+
+1. Entra a `https://github.com/OscarJimenez21/ENDRY2`.
+2. Toca **Pull requests** → **New pull request**.
+3. En **base** deja `main` y en **compare** elige `claude/gifted-turing-51d52d`.
+4. Toca **Create pull request** y después **Merge pull request** → **Confirm merge**.
+
+### 2. Activar GitHub Pages
+
+1. En el repositorio entra a **Settings** → **Pages** (menú de la izquierda).
+2. En **Build and deployment** → **Source**, elige **Deploy from a branch**.
+3. En **Branch** elige `main` y la carpeta `/ (root)`, y toca **Save**.
+4. Espera de 1 a 5 minutos y recarga la página: arriba aparece el link de tu web, que será
+   **`https://oscarjimenez21.github.io/ENDRY2/`**.
+
+Cada vez que cambies algo en `main`, la web se actualiza sola en uno o dos minutos.
+
+### 3. Conectar tu dominio propio (ej. `tecnologyglass.com`)
+
+El dominio se compra en un proveedor de dominios (GoDaddy, Namecheap, Hostinger, Google/Squarespace Domains, etc.). GitHub Pages sigue siendo gratis: solo pagas el dominio.
+
+**a) En tu proveedor de dominio**, entra a la configuración **DNS** y crea estos registros:
+
+| Tipo | Nombre / Host | Valor |
+| --- | --- | --- |
+| `A` | `@` | `185.199.108.153` |
+| `A` | `@` | `185.199.109.153` |
+| `A` | `@` | `185.199.110.153` |
+| `A` | `@` | `185.199.111.153` |
+| `CNAME` | `www` | `oscarjimenez21.github.io` |
+
+Borra cualquier otro registro `A` o `CNAME` de `@` o `www` que traiga el proveedor por defecto (por ejemplo, una página de "estacionamiento").
+
+**b) En GitHub**, ve a **Settings** → **Pages** → **Custom domain**, escribe tu dominio (ej. `tecnologyglass.com`) y toca **Save**. GitHub crea solo un archivo `CNAME` en el repositorio.
+
+**c) Activa HTTPS:** cuando GitHub confirme el dominio (puede tardar desde unos minutos hasta 24 horas), marca **Enforce HTTPS** para que la página tenga el candado de seguridad.
+
+> Recomendado: en **Settings** de tu cuenta de GitHub → **Pages** → **Add a domain**, verifica tu dominio. Así nadie más puede usarlo en GitHub.
+
+### 4. Después de publicar
+
+- Abre la web en tu celular y prueba los botones de WhatsApp.
+- Registra el negocio en **Google Business Profile** (gratis) con el link de la web, para aparecer en Google Maps.
+- En `index.html`, cambia `content="img/og-image.jpg"` por la dirección completa, por ejemplo `content="https://tecnologyglass.com/img/og-image.jpg"`. Así la vista previa con el logo sale siempre que compartas el link en WhatsApp, Facebook o Instagram.

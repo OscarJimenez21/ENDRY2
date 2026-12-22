@@ -1072,3 +1072,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .wa-float { width: 54px; height: 54px; right: 1rem; bottom: 1rem; }
   .to-top { right: 1.3rem; bottom: 4.9rem; }
 }
+
+/* Borde de luz que gira en el bloque "¿Cómo funciona?" y el cotizador */
+.process, .quote { position: relative; }
+.process::before, .quote::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--angle, 0deg), transparent 0 70%, rgba(95, 208, 255, .9) 80%, transparent 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin-border 6s linear infinite;
+}
