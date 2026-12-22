@@ -93,8 +93,9 @@ GitHub Pages publica la web gratis desde este repositorio. El repositorio debe s
 1. En el repositorio entra a **Settings** → **Pages** (menú de la izquierda).
 2. En **Build and deployment** → **Source**, elige **Deploy from a branch**.
 3. En **Branch** elige `main` y la carpeta `/ (root)`, y toca **Save**.
-4. Espera de 1 a 5 minutos y recarga la página: arriba aparece el link de tu web, que será
-   **`https://oscarjimenez21.github.io/ENDRY2/`**.
+4. Espera de 1 a 5 minutos y recarga la página: arriba aparece el link de tu web.
+
+✅ **Ya está activo.** La web pública es **https://oscarjimenez21.github.io/ENDRY2/**
 
 Cada vez que cambies algo en `main`, la web se actualiza sola en uno o dos minutos.
 
@@ -124,4 +125,4 @@ Borra cualquier otro registro `A` o `CNAME` de `@` o `www` que traiga el proveed
 
 - Abre la web en tu celular y prueba los botones de WhatsApp.
 - Registra el negocio en **Google Business Profile** (gratis) con el link de la web, para aparecer en Google Maps.
-- En `index.html`, cambia `content="img/og-image.jpg"` por la dirección completa, por ejemplo `content="https://tecnologyglass.com/img/og-image.jpg"`. Así la vista previa con el logo sale siempre que compartas el link en WhatsApp, Facebook o Instagram.
+- Si conectas un dominio propio, cambia en `index.html` las direcciones `https://oscarjimenez21.github.io/ENDRY2/` (en `canonical`, `og:url` y `og:image`) por la de tu dominio, por ejemplo `https://tecnologyglass.com/`.
