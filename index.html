@@ -74,7 +74,10 @@
 
       <div class="container hero__inner">
         <div class="hero__content reveal">
-          <span class="badge"><span class="badge__dot"></span> Smartphone sales &amp; repairs</span>
+          <div class="hero__badges">
+            <span class="badge"><span class="badge__dot"></span> Smartphone sales &amp; repairs</span>
+            <span class="status" data-status hidden></span>
+          </div>
           <h1 class="hero__title">
             Celulares, tablets y <span class="text-blue">servicio técnico</span> en un solo lugar
           </h1>
@@ -452,6 +455,21 @@
             <li><span class="contact__icon">📍</span><div><strong>Dirección</strong><small>Calle 00 # 00-00, Tu ciudad</small></div></li>
             <li><span class="contact__icon">🕘</span><div><strong>Horario</strong><small>Lun a Sáb: 9:00 a. m. – 7:00 p. m.</small></div></li>
           </ul>
+
+          <!-- Mapa: en Google Maps busca la tienda → Compartir → Insertar un mapa,
+               copia el <iframe> y pégalo dentro de <div class="map"> en lugar del contenido de ejemplo. -->
+          <div class="map">
+            <div class="map__placeholder" aria-hidden="true">
+              <span class="map__pin">📍</span>
+            </div>
+            <div class="map__bar">
+              <div>
+                <strong>Visítanos</strong>
+                <span class="status status--inline" data-status hidden></span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Tecnology+Glass" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">Cómo llegar</a>
+            </div>
+          </div>
         </div>
 
         <form class="form reveal" id="contactForm" novalidate>

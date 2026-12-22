@@ -182,5 +182,54 @@ quoteForm.addEventListener("submit", (e) => {
   window.open(waLink(texto), "_blank", "noopener");
 });
 
+/* Abierto / cerrado según la hora de Colombia.
+   ⚠️ Ajusta el horario real: 0 = domingo, 1 = lunes … 6 = sábado. null = cerrado. */
+const HORARIO = {
+  0: null,
+  1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19],
+};
+const ZONA = "America/Bogota";
+
+const horaTexto = (h) => {
+  const ampm = h >= 12 ? "p. m." : "a. m.";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:00 ${ampm}`;
+};
+
+const updateStatus = () => {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone: ZONA, weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
+      .formatToParts(new Date()).map((p) => [p.type, p.value])
+  );
+  const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+  const ahora = (+parts.hour % 24) + (+parts.minute) / 60;
+  const hoy = HORARIO[dia];
+  const abierto = hoy && ahora >= hoy[0] && ahora < hoy[1];
+
+  let texto;
+  if (abierto) {
+    texto = `Abierto ahora · cierra a las ${horaTexto(hoy[1])}`;
+  } else {
+    // Busca el próximo día con horario
+    let d = dia, extra = 0;
+    if (hoy && ahora < hoy[0]) {
+      texto = `Cerrado · abre hoy a las ${horaTexto(hoy[0])}`;
+    } else {
+      do { d = (d + 1) % 7; extra++; } while (!HORARIO[d] && extra < 7);
+      const nombres = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+      const cuando = extra === 1 ? "mañana" : `el ${nombres[d]}`;
+      texto = HORARIO[d] ? `Cerrado · abre ${cuando} a las ${horaTexto(HORARIO[d][0])}` : "Cerrado";
+    }
+  }
+
+  document.querySelectorAll("[data-status]").forEach((el) => {
+    el.textContent = texto;
+    el.classList.toggle("is-closed", !abierto);
+    el.hidden = false;
+  });
+};
+updateStatus();
+setInterval(updateStatus, 60 * 1000);
+
 /* Año actual en el pie de página */
 document.getElementById("year").textContent = new Date().getFullYear();
