@@ -443,6 +443,9 @@ const HORARIO = {
 };
 const ZONA = "America/Bogota";
 
+/* Días en que la tienda NO abre (festivos, vacaciones). Formato "AAAA-MM-DD". */
+const DIAS_CERRADOS = ["2026-12-25", "2027-01-01"];
+
 const horaTexto = (h) => {
   const ampm = h >= 12 ? "p. m." : "a. m.";
   const h12 = h % 12 === 0 ? 12 : h % 12;
@@ -456,7 +459,8 @@ const updateStatus = () => {
   );
   const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
   const ahora = (+parts.hour % 24) + (+parts.minute) / 60;
-  const hoy = HORARIO[dia];
+  const ymd = new Intl.DateTimeFormat("en-CA", { timeZone: ZONA }).format(new Date()); // AAAA-MM-DD
+  const hoy = DIAS_CERRADOS.includes(ymd) ? null : HORARIO[dia];
   const abierto = hoy && ahora >= hoy[0] && ahora < hoy[1];
 
   let texto;
@@ -480,6 +484,109 @@ const updateStatus = () => {
 };
 updateStatus();
 setInterval(updateStatus, 60 * 1000);
+
+/* =========================================================
+   Agendar cita (usa HORARIO y la hora de Colombia)
+   ========================================================= */
+const bookingForm = $("#bookingForm");
+if (bookingForm) {
+  const DIAS_A_MOSTRAR = 7;
+  const daysBox = $("#bookingDays");
+  const slotsBox = $("#bookingSlots");
+  const summary = $("#bookingSummary");
+  const nombresDia = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const nombresLargos = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  const meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  let diaSel = null, horaSel = null;
+
+  // Fecha y hora actuales en Colombia
+  const ahoraCO = () => {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat("en-US", { timeZone: ZONA, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hour12: false })
+        .formatToParts(new Date()).map((p) => [p.type, p.value])
+    );
+    return { y: +parts.year, m: +parts.month - 1, d: +parts.day, h: (+parts.hour % 24) + (+parts.minute) / 60 };
+  };
+
+  const horasDisponibles = (fecha, esHoy, horaActual) => {
+    const h = HORARIO[fecha.getUTCDay()];
+    if (!h || DIAS_CERRADOS.includes(fecha.toISOString().slice(0, 10))) return [];
+    const out = [];
+    for (let x = h[0]; x < h[1]; x++) if (!esHoy || x >= Math.ceil(horaActual + 0.5)) out.push(x);
+    return out;
+  };
+
+  const now = ahoraCO();
+  const dias = [];
+  for (let i = 0; dias.length < DIAS_A_MOSTRAR && i < 21; i++) {
+    const f = new Date(Date.UTC(now.y, now.m, now.d + i, 12));
+    const horas = horasDisponibles(f, i === 0, now.h);
+    if (horas.length) dias.push({ f, horas, hoy: i === 0, manana: i === 1 });
+  }
+
+  daysBox.innerHTML = dias.map((d, i) => `
+    <button type="button" class="day" role="radio" aria-checked="false" data-i="${i}">
+      <span class="day__name">${d.hoy ? "Hoy" : d.manana ? "Mañana" : nombresDia[d.f.getUTCDay()]}</span>
+      <span class="day__num">${d.f.getUTCDate()}</span>
+      <span class="day__month">${meses[d.f.getUTCMonth()]}</span>
+    </button>`).join("") || `<p class="slots__empty">No hay días disponibles. Escríbenos por WhatsApp.</p>`;
+
+  const fechaTexto = (d) =>
+    `${d.hoy ? "hoy " : d.manana ? "mañana " : ""}${nombresLargos[d.f.getUTCDay()]} ${d.f.getUTCDate()} de ${meses[d.f.getUTCMonth()]}`;
+
+  const actualizar = () => {
+    const d = dias[diaSel];
+    summary.innerHTML = d && horaSel !== null
+      ? `Tu cita: <strong>${fechaTexto(d)}, ${horaTexto(horaSel)}</strong>`
+      : d ? "Ahora elige una hora." : "Elige un día y una hora.";
+  };
+
+  const pintarHoras = () => {
+    const d = dias[diaSel];
+    slotsBox.innerHTML = d.horas.map((h) =>
+      `<button type="button" class="chip slot" role="radio" aria-checked="false" data-h="${h}">${horaTexto(h)}</button>`).join("");
+    $$(".slot", slotsBox).forEach((b, i) => {
+      b.style.setProperty("--stagger", `${i * 35}ms`);
+      b.addEventListener("click", () => {
+        horaSel = +b.dataset.h;
+        $$(".slot", slotsBox).forEach((x) => { x.classList.toggle("is-selected", x === b); x.setAttribute("aria-checked", x === b); });
+        actualizar();
+      });
+    });
+  };
+
+  $$(".day", daysBox).forEach((b) =>
+    b.addEventListener("click", () => {
+      diaSel = +b.dataset.i;
+      horaSel = null;
+      $$(".day", daysBox).forEach((x) => { x.classList.toggle("is-selected", x === b); x.setAttribute("aria-checked", x === b); });
+      pintarHoras();
+      actualizar();
+    })
+  );
+
+  bookingForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nombre = bookingForm.nombre.value.trim();
+    if (diaSel === null || horaSel === null) {
+      summary.innerHTML = `<span class="is-error">Elige un día y una hora para tu cita.</span>`;
+      return;
+    }
+    if (!nombre) {
+      summary.innerHTML = `<span class="is-error">Escribe tu nombre para agendar.</span>`;
+      bookingForm.nombre.focus();
+      return;
+    }
+    const equipo = bookingForm.equipo.value.trim();
+    const texto =
+      `Hola Tecnology Glass, quiero agendar una cita.\n` +
+      `Nombre: ${nombre}\n` +
+      `Día: ${fechaTexto(dias[diaSel])}\n` +
+      `Hora: ${horaTexto(horaSel)}` +
+      (equipo ? `\nEquipo y falla: ${equipo}` : "");
+    window.open(waLink(texto), "_blank", "noopener");
+  });
+}
 
 /* =========================================================
    Comparador antes / después
