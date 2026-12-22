@@ -231,5 +231,12 @@ const updateStatus = () => {
 updateStatus();
 setInterval(updateStatus, 60 * 1000);
 
+/* Comparador antes / después */
+const ba = document.getElementById("beforeAfter");
+const baRange = document.getElementById("baRange");
+if (ba && baRange) {
+  baRange.addEventListener("input", () => ba.style.setProperty("--pos", baRange.value + "%"));
+}
+
 /* Año actual en el pie de página */
 document.getElementById("year").textContent = new Date().getFullYear();
