@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tecnology Glass — Celulares, tablets y servicio técnico</title>
+  <meta name="description" content="Tecnology Glass: venta de celulares y tablets, y servicio técnico de reparación de celulares. Cotiza por WhatsApp.">
+  <meta name="theme-color" content="#030b1f">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="Tecnology Glass, ir al inicio">
+        <img src="img/logo-circulo.png" alt="" class="logo__img" width="44" height="44">
+        <span class="logo__text">Tecnology <span>Glass</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#productos" class="nav__link">Productos</a>
+        <a href="#servicio-tecnico" class="nav__link">Servicio técnico</a>
+        <a href="#por-que" class="nav__link">¿Por qué nosotros?</a>
+        <a href="#opiniones" class="nav__link">Opiniones</a>
+        <a href="#contacto" class="btn btn--primary btn--sm">Contáctanos</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio">
+      <div class="circuit" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <span class="badge"><span class="badge__dot"></span> Smartphone sales &amp; repairs</span>
+          <h1 class="hero__title">
+            Celulares, tablets y <span class="text-blue">servicio técnico</span> en un solo lugar
+          </h1>
+          <p class="hero__subtitle">
+            Encuentra tu próximo equipo o devuélvele la vida al tuyo. Reparamos pantallas,
+            baterías, puertos de carga y más, con repuestos de calidad y garantía.
+          </p>
+          <div class="hero__actions">
+            <a href="#productos" class="btn btn--primary">Ver productos</a>
+            <a href="#" class="btn btn--ghost" data-whatsapp="Hola Tecnology Glass, quiero cotizar una reparación.">Cotizar reparación</a>
+          </div>
+          <ul class="hero__chips">
+            <li>✔ Diagnóstico sin costo</li>
+            <li>✔ Garantía en reparaciones</li>
+            <li>✔ Atención rápida</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal">
+          <div class="hero__logo-wrap">
+            <img src="img/logo-tecnology-glass.jpg" alt="Logo de Tecnology Glass" class="hero__logo" width="1024" height="1024">
+          </div>
+          <div class="float-card float-card--a" aria-hidden="true">
+            <span>📱</span>
+            <div><strong>Pantalla nueva</strong><small>en el mismo día*</small></div>
+          </div>
+          <div class="float-card float-card--b" aria-hidden="true">
+            <span>🛡️</span>
+            <div><strong>Garantía</strong><small>en cada reparación</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MARCAS ===================== -->
+    <section class="brands" aria-label="Marcas que trabajamos">
+      <div class="container brands__inner">
+        <p class="brands__label">Trabajamos con</p>
+        <ul class="brands__list">
+          <li>Apple</li><li>Samsung</li><li>Xiaomi</li><li>Motorola</li><li>Huawei</li><li>Oppo</li><li>Honor</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCTOS ===================== -->
+    <section class="section" id="productos">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Productos</span>
+          <h2 class="section__title">Celulares y tablets</h2>
+          <p class="section__subtitle">Equipos nuevos y garantizados. Pregunta por disponibilidad, colores y precio.</p>
+        </div>
+
+        <div class="filters reveal" role="tablist" aria-label="Filtrar productos">
+          <button class="filter is-active" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+          <button class="filter" data-filter="celular" role="tab" aria-selected="false">📱 Celulares</button>
+          <button class="filter" data-filter="tablet" role="tab" aria-selected="false">📲 Tablets</button>
+        </div>
+
+        <!-- Para agregar un producto: copia un <article class="product">, cambia el nombre,
+             la descripción y data-category ("celular" o "tablet"). -->
+        <div class="products">
+          <article class="product reveal" data-category="celular">
+            <div class="product__img"><div class="device device--phone"></div></div>
+            <span class="product__tag">Celular</span>
+            <h3 class="product__name">iPhone</h3>
+            <p class="product__desc">Varios modelos y capacidades disponibles.</p>
+            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de iPhone.">Consultar precio</a>
+          </article>
+
+          <article class="product reveal" data-category="celular">
+            <div class="product__img"><div class="device device--phone"></div></div>
+            <span class="product__tag">Celular</span>
+            <h3 class="product__name">Samsung Galaxy</h3>
+            <p class="product__desc">Gama alta, media y de entrada.</p>
+            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de Samsung Galaxy.">Consultar precio</a>
+          </article>
+
+          <article class="product reveal" data-category="celular">
+            <div class="product__img"><div class="device device--phone"></div></div>
+            <span class="product__tag">Celular</span>
+            <h3 class="product__name">Xiaomi / Redmi</h3>
+            <p class="product__desc">Excelente relación calidad-precio.</p>
+            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de Xiaomi / Redmi.">Consultar precio</a>
+          </article>
+
+          <article class="product reveal" data-category="celular">
+            <div class="product__img"><div class="device device--phone"></div></div>
+            <span class="product__tag">Celular</span>
+            <h3 class="product__name">Motorola</h3>
+            <p class="product__desc">Resistentes, con gran batería.</p>
+            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de Motorola.">Consultar precio</a>
+          </article>
+
+          <article class="product reveal" data-category="tablet">
+            <div class="product__img"><div class="device device--tablet"></div></div>
+            <span class="product__tag product__tag--tablet">Tablet</span>
+            <h3 class="product__name">iPad</h3>
+            <p class="product__desc">Para estudiar, trabajar y crear.</p>
+            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de iPad.">Consultar precio</a>
+          </article>
+
+          <article class="product reveal" data-category="tablet">
+            <div class="product__img"><div class="device device--tablet"></div></div>
+            <span class="product__tag product__tag--tablet">Tablet</span>
+            <h3 class="product__name">Samsung Galaxy Tab</h3>
+            <p class="product__desc">Pantallas grandes para todo el día.</p>
+            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de Samsung Galaxy Tab.">Consultar precio</a>
+          </article>
+
+          <article class="product reveal" data-category="tablet">
+            <div class="product__img"><div class="device device--tablet"></div></div>
+            <span class="product__tag product__tag--tablet">Tablet</span>
+            <h3 class="product__name">Lenovo / Xiaomi Pad</h3>
+            <p class="product__desc">Ideales para clases y entretenimiento.</p>
+            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de tablets Lenovo / Xiaomi Pad.">Consultar precio</a>
+          </article>
+
+          <article class="product product--cta reveal" data-category="todos">
+            <div class="product__cta-icon">🔎</div>
+            <h3 class="product__name">¿Buscas otro modelo?</h3>
+            <p class="product__desc">Dinos cuál quieres y te lo conseguimos.</p>
+            <a href="#" class="btn btn--primary btn--full" data-whatsapp="Hola, estoy buscando un modelo específico de celular/tablet.">Escríbenos</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICIO TÉCNICO ===================== -->
+    <section class="section section--alt" id="servicio-tecnico">
+      <div class="circuit circuit--soft" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Servicio técnico</span>
+          <h2 class="section__title">Reparamos tu celular</h2>
+          <p class="section__subtitle">Técnicos especializados, repuestos de calidad y garantía en cada trabajo.</p>
+        </div>
+
+        <div class="services">
+          <article class="service reveal">
+            <div class="service__icon">📱</div>
+            <h3>Cambio de pantalla</h3>
+            <p>Pantalla rota, táctil que no responde o manchas en el display.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon">🔋</div>
+            <h3>Cambio de batería</h3>
+            <p>Si se descarga rápido, se apaga sola o está inflada.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon">🔌</div>
+            <h3>Puerto de carga</h3>
+            <p>No carga, carga lento o hay que mover el cable.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon">📷</div>
+            <h3>Cámaras</h3>
+            <p>Cámara borrosa, lente roto o que no enfoca.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon">💧</div>
+            <h3>Daño por líquidos</h3>
+            <p>Limpieza y recuperación de equipos mojados.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon">⚙️</div>
+            <h3>Software</h3>
+            <p>Lentitud, fallas del sistema, actualizaciones y respaldo de información.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon">🔊</div>
+            <h3>Audio y botones</h3>
+            <p>Parlante, micrófono, botones de volumen y encendido.</p>
+          </article>
+          <article class="service reveal">
+            <div class="service__icon">🛡️</div>
+            <h3>Vidrio templado</h3>
+            <p>Protege tu pantalla con vidrio templado instalado al momento.</p>
+          </article>
+        </div>
+
+        <!-- Proceso de reparación -->
+        <div class="process reveal">
+          <h3 class="process__title">¿Cómo funciona?</h3>
+          <ol class="steps">
+            <li class="step"><span class="step__num">1</span><h4>Nos cuentas</h4><p>Escríbenos o tráenos tu equipo.</p></li>
+            <li class="step"><span class="step__num">2</span><h4>Diagnóstico</h4><p>Revisamos la falla y te damos el precio.</p></li>
+            <li class="step"><span class="step__num">3</span><h4>Reparamos</h4><p>Solo si aceptas, con repuestos de calidad.</p></li>
+            <li class="step"><span class="step__num">4</span><h4>Entregamos</h4><p>Probado y con garantía.</p></li>
+          </ol>
+          <a href="#" class="btn btn--primary" data-whatsapp="Hola Tecnology Glass, quiero cotizar una reparación. Mi equipo es: ">Cotizar mi reparación</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== POR QUÉ NOSOTROS ===================== -->
+    <section class="section" id="por-que">
+      <div class="container why">
+        <div class="why__content reveal">
+          <span class="eyebrow">¿Por qué elegirnos?</span>
+          <h2 class="section__title">Tecnología en buenas manos</h2>
+          <p>En Tecnology Glass cuidamos tu equipo como si fuera nuestro. Te explicamos qué tiene,
+            cuánto cuesta y cuánto tarda, sin sorpresas.</p>
+          <ul class="checklist">
+            <li>Diagnóstico claro y sin compromiso</li>
+            <li>Repuestos de calidad</li>
+            <li>Garantía en reparaciones y productos</li>
+            <li>Atención personalizada por WhatsApp</li>
+          </ul>
+        </div>
+        <div class="stats reveal">
+          <div class="stat"><p class="stat__num" data-count="500" data-prefix="+">0</p><p class="stat__label">Equipos reparados</p></div>
+          <div class="stat"><p class="stat__num" data-count="300" data-prefix="+">0</p><p class="stat__label">Clientes felices</p></div>
+          <div class="stat"><p class="stat__num" data-count="24" data-suffix=" h">0</p><p class="stat__label">Reparaciones exprés*</p></div>
+          <div class="stat"><p class="stat__num" data-count="100" data-suffix="%">0</p><p class="stat__label">Equipos probados</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OPINIONES ===================== -->
+    <section class="section section--alt" id="opiniones">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow">Opiniones</span>
+          <h2 class="section__title">Lo que dicen nuestros clientes</h2>
+          <p class="section__subtitle">Reemplaza estos ejemplos por opiniones reales de tus clientes.</p>
+        </div>
+        <div class="testimonials">
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Me cambiaron la pantalla del celular el mismo día y quedó como nuevo. Muy recomendados.”</blockquote>
+            <figcaption><span class="avatar">A</span><div><strong>Cliente de ejemplo</strong><span>Cambio de pantalla</span></div></figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Compré una tablet para mi hijo y me asesoraron muy bien. Excelente precio.”</blockquote>
+            <figcaption><span class="avatar">B</span><div><strong>Cliente de ejemplo</strong><span>Compra de tablet</span></div></figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote>“Mi celular no cargaba y lo arreglaron rápido. Atención de primera.”</blockquote>
+            <figcaption><span class="avatar">C</span><div><strong>Cliente de ejemplo</strong><span>Puerto de carga</span></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section class="section" id="contacto">
+      <div class="container contact">
+        <div class="contact__info reveal">
+          <span class="eyebrow">Contacto</span>
+          <h2 class="section__title">¿Hablamos?</h2>
+          <p>Cuéntanos qué necesitas y te respondemos por WhatsApp.</p>
+          <ul class="contact__list">
+            <!-- CAMBIA estos datos por los reales de la tienda -->
+            <li><span class="contact__icon">💬</span><div><strong>WhatsApp</strong><small id="whatsappText">+00 000 000 0000</small></div></li>
+            <li><span class="contact__icon">📍</span><div><strong>Dirección</strong><small>Calle 00 # 00-00, Tu ciudad</small></div></li>
+            <li><span class="contact__icon">🕘</span><div><strong>Horario</strong><small>Lun a Sáb: 9:00 a. m. – 7:00 p. m.</small></div></li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate>
+          <div class="form__row">
+            <label class="field">
+              <span>Nombre</span>
+              <input type="text" name="nombre" required placeholder="Tu nombre" autocomplete="name">
+            </label>
+            <label class="field">
+              <span>¿Qué necesitas?</span>
+              <select name="motivo">
+                <option>Reparar mi celular</option>
+                <option>Comprar un celular</option>
+                <option>Comprar una tablet</option>
+                <option>Vidrio templado / accesorios</option>
+                <option>Otra consulta</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Marca y modelo del equipo</span>
+            <input type="text" name="equipo" placeholder="Ej.: Samsung A54, iPhone 13…">
+          </label>
+          <label class="field">
+            <span>Mensaje</span>
+            <textarea name="mensaje" rows="4" required placeholder="Cuéntanos qué le pasa a tu equipo o qué estás buscando"></textarea>
+          </label>
+          <button type="submit" class="btn btn--primary btn--full">Enviar por WhatsApp</button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#inicio" class="logo">
+        <img src="img/logo-circulo.png" alt="" class="logo__img" width="40" height="40">
+        <span class="logo__text">Tecnology <span>Glass</span></span>
+      </a>
+      <nav class="footer__links" aria-label="Enlaces del pie de página">
+        <a href="#productos">Productos</a>
+        <a href="#servicio-tecnico">Servicio técnico</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <p class="footer__copy">© <span id="year"></span> Tecnology Glass · Smartphone sales &amp; repairs</p>
+    </div>
+    <p class="container footer__note">* Tiempos sujetos a disponibilidad de repuestos y tipo de daño.</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="#" class="wa-float" data-whatsapp="Hola Tecnology Glass, tengo una consulta." aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
