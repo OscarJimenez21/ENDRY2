@@ -16,11 +16,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # 1. Prepara y sube los archivos de la web
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Descargar el código
         uses: actions/checkout@v4
@@ -38,6 +36,14 @@ jobs:
         with:
           path: _site
 
+  # 2. Publica lo que subió el paso anterior
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
