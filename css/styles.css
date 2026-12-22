@@ -404,7 +404,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .field textarea { resize: vertical; min-height: 110px; }
 .field select option { background: var(--surface-solid); }
-.field input::placeholder, .field textarea::placeholder { color: #61739a; }
+.field input::placeholder, .field textarea::placeholder { color: #7d8fb3; }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none; border-color: var(--blue-bright); box-shadow: 0 0 0 3px rgba(30, 123, 255, .25);
 }
@@ -916,7 +916,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .offer__old { display: block; color: #7f8fb0; font-size: .9rem; }
 .offer__price { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.55rem; color: #fff; text-shadow: 0 0 18px rgba(61, 162, 255, .55); }
 .offer__price small { font-family: var(--font); font-size: .8rem; font-weight: 600; color: var(--muted); text-shadow: none; }
-.offers__note { margin: 1.6rem 0 0; color: #6c7da2; font-size: .8rem; text-align: center; }
+.offers__note { margin: 1.6rem 0 0; color: #8a9bbd; font-size: .8rem; text-align: center; }
 
 /* =========================================================
    NUEVO: comparador con demostración
@@ -955,7 +955,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--border);
 }
 .footer__bottom p { margin: 0; color: var(--muted); font-size: .85rem; }
-.footer__bottom .footer__note { color: #5d6e93; font-size: .78rem; margin: 0; }
+.footer__bottom .footer__note { color: #8494b8; font-size: .78rem; margin: 0; }
 
 /* =========================================================
    NUEVO: responsive de lo agregado
