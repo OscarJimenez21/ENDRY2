@@ -334,6 +334,50 @@
           </ol>
           <a href="#" class="btn btn--primary" data-whatsapp="Hola Tecnology Glass, quiero cotizar una reparación. Mi equipo es: ">Cotizar mi reparación</a>
         </div>
+
+        <!-- Agendar cita: los días y horas salen del HORARIO en js/main.js -->
+        <div class="booking reveal" id="agendar">
+          <div class="booking__intro">
+            <span class="eyebrow">Agenda tu cita</span>
+            <h3 class="quote__title">Reserva tu turno y no hagas fila</h3>
+            <p>Elige el día y la hora en que traerás tu equipo. Te confirmamos por WhatsApp.</p>
+            <ul class="booking__perks">
+              <li>⏱️ Atención prioritaria a la hora reservada</li>
+              <li>🔍 Diagnóstico sin costo</li>
+              <li>📲 Confirmación por WhatsApp</li>
+            </ul>
+          </div>
+
+          <form class="booking__form" id="bookingForm" novalidate>
+            <fieldset class="quote__group">
+              <legend><span class="quote__step">1</span> Elige el día</legend>
+              <div class="days" id="bookingDays" role="radiogroup" aria-label="Días disponibles"></div>
+            </fieldset>
+
+            <fieldset class="quote__group">
+              <legend><span class="quote__step">2</span> Elige la hora</legend>
+              <div class="chips slots" id="bookingSlots" role="radiogroup" aria-label="Horas disponibles">
+                <p class="slots__empty">Primero elige un día.</p>
+              </div>
+            </fieldset>
+
+            <div class="form__row">
+              <label class="field">
+                <span><span class="quote__step">3</span> Tu nombre</span>
+                <input type="text" name="nombre" required placeholder="Tu nombre" autocomplete="name">
+              </label>
+              <label class="field">
+                <span>Equipo y falla (opcional)</span>
+                <input type="text" name="equipo" placeholder="Ej.: iPhone 11, pantalla rota">
+              </label>
+            </div>
+
+            <div class="quote__summary">
+              <p class="quote__summary-text" id="bookingSummary" aria-live="polite">Elige un día y una hora.</p>
+              <button type="submit" class="btn btn--primary">Agendar por WhatsApp</button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -600,6 +644,7 @@
         <h3>Servicio técnico</h3>
         <a href="#servicio-tecnico">Reparaciones</a>
         <a href="#cotizador">Cotizar reparación</a>
+        <a href="#agendar">Agendar cita</a>
         <a href="garantia.html">Garantía y políticas</a>
         <a href="#preguntas">Preguntas frecuentes</a>
       </nav>
