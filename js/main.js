@@ -7,47 +7,192 @@
    Ejemplo Colombia: "573001234567" */
 const WHATSAPP_NUMBER = "0000000000";
 
-const waLink = (msg) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+/* =========================================================
+   📱 CATÁLOGO — edita aquí los productos
+   ---------------------------------------------------------
+   nombre:      lo que se ve en la tarjeta
+   categoria:   "celular" o "tablet" (define el filtro)
+   descripcion: texto corto
+   precio:      número sin puntos (ej. 1299000) o null para "Consultar precio"
+   imagen:      ruta de una foto (ej. "img/productos/iphone-15.jpg") o null para el dibujo
+   etiqueta:    texto destacado opcional (ej. "Nuevo", "Más vendido") o null
+   ========================================================= */
+const PRODUCTOS = [
+  { nombre: "iPhone", categoria: "celular", descripcion: "Varios modelos y capacidades disponibles.", precio: null, imagen: null, etiqueta: "Más vendido" },
+  { nombre: "Samsung Galaxy", categoria: "celular", descripcion: "Gama alta, media y de entrada.", precio: null, imagen: null, etiqueta: null },
+  { nombre: "Xiaomi / Redmi", categoria: "celular", descripcion: "Excelente relación calidad-precio.", precio: null, imagen: null, etiqueta: null },
+  { nombre: "Motorola", categoria: "celular", descripcion: "Resistentes, con gran batería.", precio: null, imagen: null, etiqueta: null },
+  { nombre: "iPad", categoria: "tablet", descripcion: "Para estudiar, trabajar y crear.", precio: null, imagen: null, etiqueta: null },
+  { nombre: "Samsung Galaxy Tab", categoria: "tablet", descripcion: "Pantallas grandes para todo el día.", precio: null, imagen: null, etiqueta: "Nuevo" },
+  { nombre: "Lenovo / Xiaomi Pad", categoria: "tablet", descripcion: "Ideales para clases y entretenimiento.", precio: null, imagen: null, etiqueta: null },
+];
 
-/* Todos los botones con data-whatsapp abren el chat con un mensaje listo */
-document.querySelectorAll("[data-whatsapp]").forEach((el) => {
-  el.href = waLink(el.dataset.whatsapp);
-  el.target = "_blank";
-  el.rel = "noopener";
-});
+/* =========================================================
+   🔥 OFERTAS — edita aquí las promociones
+   ---------------------------------------------------------
+   precio y precioAntes: números sin puntos. El descuento (%) se calcula solo.
+   desde: true muestra "Desde" antes del precio.
+   ⚠️ Los precios de abajo son de EJEMPLO: cámbialos por los reales.
+   ========================================================= */
+const OFERTAS = [
+  { nombre: "Combo protección", detalle: "Vidrio templado + forro antigolpes + instalación.", precio: 39900, precioAntes: 55000, icono: "🛡️", etiqueta: "Más pedido", desde: false },
+  { nombre: "Cambio de batería", detalle: "Para iPhone y Android. Incluye revisión general.", precio: 89900, precioAntes: 120000, icono: "🔋", etiqueta: null, desde: true },
+  { nombre: "Celular gama media 128 GB", detalle: "Pantalla grande, buena cámara y batería para todo el día.", precio: 649900, precioAntes: 749900, icono: "📱", etiqueta: null, desde: false },
+  { nombre: "Tablet 10\" para estudio", detalle: "Ideal para clases virtuales, lectura y series.", precio: 529900, precioAntes: 599900, icono: "📲", etiqueta: "Últimas unidades", desde: false },
+];
 
-/* Menú móvil */
-const header = document.getElementById("header");
-const nav = document.getElementById("nav");
-const toggle = document.getElementById("menuToggle");
+/* Fecha de fin de las ofertas. null = último día del mes actual a las 11:59 p. m. */
+const FIN_OFERTAS = null; // ejemplo: "2027-01-31T23:59:59-05:00"
 
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("is-open");
-  toggle.classList.toggle("is-open", open);
-  toggle.setAttribute("aria-expanded", open);
-  toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-  document.body.classList.toggle("no-scroll", open);
-});
+/* =========================================================
+   Utilidades
+   ========================================================= */
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-nav.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    toggle.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("no-scroll");
-  })
-);
+const waLink = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+const escapeHTML = (t) =>
+  String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pesos = (n) =>
+  new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
 
-/* Encabezado con fondo al hacer scroll */
-const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 20);
-window.addEventListener("scroll", onScroll, { passive: true });
+const bindWhatsApp = (root = document) => {
+  $$("[data-whatsapp]", root).forEach((el) => {
+    el.href = waLink(el.dataset.whatsapp);
+    el.target = "_blank";
+    el.rel = "noopener";
+  });
+};
+
+/* =========================================================
+   Render del catálogo y las ofertas
+   ========================================================= */
+const productGrid = $("#productGrid");
+if (productGrid) {
+  const cards = PRODUCTOS.map((p) => {
+    const tablet = p.categoria === "tablet";
+    const media = p.imagen
+      ? `<img src="${escapeHTML(p.imagen)}" alt="${escapeHTML(p.nombre)}" loading="lazy">`
+      : `<div class="device device--${tablet ? "tablet" : "phone"}"></div>`;
+    const precio = p.precio ? `<p class="product__price">${pesos(p.precio)}</p>` : "";
+    const msg = `Hola, quiero información y precio de ${p.nombre}.`;
+    return `
+      <article class="product reveal" data-category="${tablet ? "tablet" : "celular"}">
+        ${p.etiqueta ? `<span class="product__ribbon">${escapeHTML(p.etiqueta)}</span>` : ""}
+        <div class="product__img">${media}</div>
+        <span class="product__tag${tablet ? " product__tag--tablet" : ""}">${tablet ? "Tablet" : "Celular"}</span>
+        <h3 class="product__name">${escapeHTML(p.nombre)}</h3>
+        <p class="product__desc">${escapeHTML(p.descripcion)}</p>
+        ${precio}
+        <a href="#" class="btn btn--outline btn--full" data-whatsapp="${escapeHTML(msg)}">${p.precio ? "Lo quiero" : "Consultar precio"}</a>
+      </article>`;
+  });
+  cards.push(`
+      <article class="product product--cta reveal" data-category="todos">
+        <div class="product__cta-icon">🔎</div>
+        <h3 class="product__name">¿Buscas otro modelo?</h3>
+        <p class="product__desc">Dinos cuál quieres y te lo conseguimos.</p>
+        <a href="#" class="btn btn--primary btn--full" data-whatsapp="Hola, estoy buscando un modelo específico de celular/tablet.">Escríbenos</a>
+      </article>`);
+  productGrid.innerHTML = cards.join("");
+}
+
+const offerGrid = $("#offerGrid");
+if (offerGrid) {
+  offerGrid.innerHTML = OFERTAS.map((o) => {
+    const dto = o.precioAntes ? Math.round((1 - o.precio / o.precioAntes) * 100) : 0;
+    const msg = `Hola, me interesa la oferta: ${o.nombre}.`;
+    return `
+      <article class="offer reveal">
+        ${dto > 0 ? `<span class="offer__badge">-${dto}%</span>` : ""}
+        ${o.etiqueta ? `<span class="offer__tag">${escapeHTML(o.etiqueta)}</span>` : ""}
+        <div class="offer__icon" aria-hidden="true">${o.icono || "⭐"}</div>
+        <h3 class="offer__name">${escapeHTML(o.nombre)}</h3>
+        <p class="offer__detail">${escapeHTML(o.detalle)}</p>
+        <div class="offer__prices">
+          ${o.precioAntes ? `<s class="offer__old">${pesos(o.precioAntes)}</s>` : ""}
+          <p class="offer__price">${o.desde ? "<small>Desde</small> " : ""}${pesos(o.precio)}</p>
+        </div>
+        <a href="#" class="btn btn--primary btn--full" data-whatsapp="${escapeHTML(msg)}">¡La quiero!</a>
+      </article>`;
+  }).join("");
+}
+
+bindWhatsApp();
+
+/* =========================================================
+   Menú móvil y encabezado
+   ========================================================= */
+const header = $("#header");
+const nav = $("#nav");
+const toggle = $("#menuToggle");
+
+const closeMenu = () => {
+  if (!nav) return;
+  nav.classList.remove("is-open");
+  toggle.classList.remove("is-open");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", "Abrir menú");
+  document.body.classList.remove("no-scroll");
+};
+
+if (toggle && nav) {
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("is-open");
+    toggle.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open);
+    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    document.body.classList.toggle("no-scroll", open);
+  });
+  $$("a", nav).forEach((a) => a.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
+}
+
+/* Encabezado, barra de progreso y botón "volver arriba" al hacer scroll */
+const progress = $("#progress");
+const toTop = $("#toTop");
+let ticking = false;
+const onScroll = () => {
+  const y = window.scrollY;
+  header && header.classList.toggle("is-scrolled", y > 20);
+  if (progress) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  }
+  if (toTop) {
+    const show = y > 700;
+    if (show) toTop.hidden = false;
+    toTop.classList.toggle("is-visible", show);
+  }
+  ticking = false;
+};
+window.addEventListener("scroll", () => {
+  if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+}, { passive: true });
 onScroll();
+toTop && toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
 
-/* Filtro de productos */
-const filters = document.querySelectorAll(".filter");
-const products = document.querySelectorAll(".product");
+/* Resaltar en el menú la sección visible */
+if (nav && "IntersectionObserver" in window) {
+  const links = $$(".nav__link", nav);
+  const map = new Map(links.map((l) => [l.getAttribute("href").slice(1), l]));
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((l) => l.classList.remove("is-current"));
+      const link = map.get(e.target.id);
+      link && link.classList.add("is-current");
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  map.forEach((_, id) => { const sec = document.getElementById(id); sec && spy.observe(sec); });
+}
 
+/* =========================================================
+   Filtro de productos
+   ========================================================= */
+const filters = $$(".filter");
 filters.forEach((btn) =>
   btn.addEventListener("click", () => {
     filters.forEach((b) => {
@@ -55,14 +200,21 @@ filters.forEach((btn) =>
       b.setAttribute("aria-selected", b === btn);
     });
     const f = btn.dataset.filter;
-    products.forEach((p) => {
+    $$(".product").forEach((p) => {
       const show = f === "todos" || p.dataset.category === f || p.dataset.category === "todos";
       p.hidden = !show;
+      if (show && !reduceMotion) {
+        p.classList.remove("is-pop");
+        void p.offsetWidth; // reinicia la animación
+        p.classList.add("is-pop");
+      }
     });
   })
 );
 
-/* Contadores animados */
+/* =========================================================
+   Aparición escalonada al hacer scroll + contadores
+   ========================================================= */
 const animateCount = (el) => {
   const target = +el.dataset.count;
   const prefix = el.dataset.prefix || "";
@@ -71,15 +223,16 @@ const animateCount = (el) => {
   const start = performance.now();
   const tick = (now) => {
     const p = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = prefix + Math.round(target * eased) + suffix;
+    el.textContent = prefix + Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
     if (p < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 };
 
-/* Aparición de elementos al hacer scroll */
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Retraso escalonado para los elementos de una misma cuadrícula
+$$(".products, .services, .accessories__grid, .testimonials, .offers, .faq, .steps, .stats").forEach((grid) => {
+  $$(":scope > *", grid).forEach((child, i) => child.style.setProperty("--stagger", `${Math.min(i, 8) * 70}ms`));
+});
 
 if ("IntersectionObserver" in window && !reduceMotion) {
   const io = new IntersectionObserver(
@@ -87,103 +240,203 @@ if ("IntersectionObserver" in window && !reduceMotion) {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add("is-visible");
-        e.target.querySelectorAll("[data-count]").forEach(animateCount);
+        $$("[data-count]", e.target).forEach(animateCount);
         io.unobserve(e.target);
       }),
-    { threshold: 0.15 }
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
   );
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  $$(".reveal").forEach((el) => io.observe(el));
 } else {
-  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
-  document.querySelectorAll("[data-count]").forEach((el) => {
+  $$(".reveal").forEach((el) => el.classList.add("is-visible"));
+  $$("[data-count]").forEach((el) => {
     el.textContent = (el.dataset.prefix || "") + el.dataset.count + (el.dataset.suffix || "");
   });
 }
 
-/* Formulario → mensaje de WhatsApp */
-const form = document.getElementById("contactForm");
-const status = document.getElementById("formStatus");
+/* =========================================================
+   Animaciones del hero
+   ========================================================= */
+// Texto que se escribe y se borra
+const rotator = $(".rotator");
+if (rotator && !reduceMotion) {
+  const words = JSON.parse(rotator.dataset.words);
+  let w = 0, i = words[0].length, deleting = true;
+  rotator.classList.add("is-typing");
+  const step = () => {
+    const word = words[w];
+    i += deleting ? -1 : 1;
+    rotator.textContent = word.slice(0, i);
+    let delay = deleting ? 45 : 85;
+    if (!deleting && i === word.length) { deleting = true; delay = 2200; }
+    else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
+    setTimeout(step, delay);
+  };
+  setTimeout(step, 2600);
+}
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const data = new FormData(form);
-  const nombre = data.get("nombre").trim();
-  const mensaje = data.get("mensaje").trim();
+// Inclinación 3D del logo siguiendo el mouse
+const tilt = $("#tilt");
+if (tilt && finePointer && !reduceMotion) {
+  const area = tilt.closest(".hero__visual") || tilt;
+  area.addEventListener("pointermove", (e) => {
+    const r = tilt.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    tilt.style.setProperty("--rx", `${(-y * 14).toFixed(2)}deg`);
+    tilt.style.setProperty("--ry", `${(x * 16).toFixed(2)}deg`);
+    tilt.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
+    tilt.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(1)}%`);
+    tilt.classList.add("is-tilting");
+  });
+  area.addEventListener("pointerleave", () => {
+    tilt.style.setProperty("--rx", "0deg");
+    tilt.style.setProperty("--ry", "0deg");
+    tilt.classList.remove("is-tilting");
+  });
+}
 
-  if (!nombre || !mensaje) {
-    status.textContent = "Por favor escribe tu nombre y tu mensaje.";
-    status.className = "form__status is-error";
-    return;
-  }
-
-  const equipo = data.get("equipo").trim();
-  const texto =
-    `Hola Tecnology Glass, soy ${nombre}.\n` +
-    `Necesito: ${data.get("motivo")}\n` +
-    (equipo ? `Equipo: ${equipo}\n` : "") +
-    `Mensaje: ${mensaje}`;
-
-  window.open(waLink(texto), "_blank", "noopener");
-  status.textContent = "¡Listo! Te estamos llevando a WhatsApp para enviar tu mensaje.";
-  status.className = "form__status is-ok";
-  form.reset();
-});
-
-/* Cotizador de reparación */
-const quoteForm = document.getElementById("quoteForm");
-const quoteSummary = document.getElementById("quoteSummary");
-const quoteSubmit = document.getElementById("quoteSubmit");
-
-const selected = (name) =>
-  [...quoteForm.querySelectorAll(`.chips[data-name="${name}"] .chip.is-selected`)].map((c) => c.dataset.value);
-
-const updateQuote = () => {
-  const tipo = selected("tipo")[0] || "Celular";
-  const marca = selected("marca")[0];
-  const fallas = selected("falla");
-  const modelo = quoteForm.modelo.value.trim();
-  const ready = marca && fallas.length;
-  quoteSubmit.disabled = !ready;
-  quoteSummary.innerHTML = ready
-    ? `Tu cotización: <strong>${tipo} ${marca}${modelo ? " " + escapeHTML(modelo) : ""}</strong> — ${fallas.join(", ")}.`
-    : "Elige la marca y la falla para armar tu cotización.";
-};
-
-const escapeHTML = (t) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-quoteForm.querySelectorAll(".chips").forEach((group) => {
-  const single = group.hasAttribute("data-single");
-  group.querySelectorAll(".chip").forEach((chip) => {
-    chip.setAttribute("aria-pressed", chip.classList.contains("is-selected"));
-    chip.addEventListener("click", () => {
-      if (single) {
-        group.querySelectorAll(".chip").forEach((c) => {
-          c.classList.toggle("is-selected", c === chip);
-          c.setAttribute("aria-pressed", c === chip);
-        });
-      } else {
-        const on = chip.classList.toggle("is-selected");
-        chip.setAttribute("aria-pressed", on);
-      }
-      updateQuote();
+// Luz que sigue al mouse sobre las tarjetas
+if (finePointer && !reduceMotion) {
+  $$(".product, .service, .acc, .offer, .stat, .testimonial, .faq__item, .step").forEach((card) => {
+    card.classList.add("spotlight");
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
     });
   });
-});
-quoteForm.modelo.addEventListener("input", updateQuote);
 
-quoteForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  if (quoteSubmit.disabled) return;
-  const modelo = quoteForm.modelo.value.trim();
-  const texto =
-    `Hola Tecnology Glass, quiero cotizar una reparación.\n` +
-    `Equipo: ${selected("tipo")[0] || "Celular"} ${selected("marca")[0]}${modelo ? " " + modelo : ""}\n` +
-    `Falla: ${selected("falla").join(", ")}`;
-  window.open(waLink(texto), "_blank", "noopener");
-});
+  // Botones "magnéticos"
+  $$(".btn--primary").forEach((btn) => {
+    btn.addEventListener("pointermove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.18;
+      const y = (e.clientY - r.top - r.height / 2) * 0.3;
+      btn.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    });
+    btn.addEventListener("pointerleave", () => (btn.style.translate = ""));
+  });
+}
 
-/* Abierto / cerrado según la hora de Colombia.
-   ⚠️ Ajusta el horario real: 0 = domingo, 1 = lunes … 6 = sábado. null = cerrado. */
+/* =========================================================
+   Cuenta regresiva de las ofertas
+   ========================================================= */
+const countdown = $("#countdown");
+if (countdown) {
+  const end = FIN_OFERTAS
+    ? new Date(FIN_OFERTAS)
+    : (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 0, 23, 59, 59); })();
+  const cells = Object.fromEntries($$("[data-cd]", countdown).map((el) => [el.dataset.cd, el]));
+  const pad = (n) => String(n).padStart(2, "0");
+  const set = (k, v) => {
+    if (cells[k].textContent !== v) {
+      cells[k].textContent = v;
+      if (!reduceMotion) { cells[k].classList.remove("is-flip"); void cells[k].offsetWidth; cells[k].classList.add("is-flip"); }
+    }
+  };
+  const tickCd = () => {
+    let diff = Math.max(0, end - new Date());
+    const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+    const h = Math.floor(diff / 36e5); diff -= h * 36e5;
+    const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+    const s = Math.floor(diff / 1e3);
+    set("d", pad(d)); set("h", pad(h)); set("m", pad(m)); set("s", pad(s));
+  };
+  tickCd();
+  setInterval(tickCd, 1000);
+}
+
+/* =========================================================
+   Formulario de contacto → WhatsApp
+   ========================================================= */
+const form = $("#contactForm");
+const status = $("#formStatus");
+if (form) {
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const nombre = data.get("nombre").trim();
+    const mensaje = data.get("mensaje").trim();
+
+    if (!nombre || !mensaje) {
+      status.textContent = "Por favor escribe tu nombre y tu mensaje.";
+      status.className = "form__status is-error";
+      (!nombre ? form.nombre : form.mensaje).focus();
+      return;
+    }
+
+    const equipo = data.get("equipo").trim();
+    const texto =
+      `Hola Tecnology Glass, soy ${nombre}.\n` +
+      `Necesito: ${data.get("motivo")}\n` +
+      (equipo ? `Equipo: ${equipo}\n` : "") +
+      `Mensaje: ${mensaje}`;
+
+    window.open(waLink(texto), "_blank", "noopener");
+    status.textContent = "¡Listo! Te estamos llevando a WhatsApp para enviar tu mensaje.";
+    status.className = "form__status is-ok";
+    form.reset();
+  });
+}
+
+/* =========================================================
+   Cotizador de reparación
+   ========================================================= */
+const quoteForm = $("#quoteForm");
+if (quoteForm) {
+  const quoteSummary = $("#quoteSummary");
+  const quoteSubmit = $("#quoteSubmit");
+  const selected = (name) =>
+    $$(`.chips[data-name="${name}"] .chip.is-selected`, quoteForm).map((c) => c.dataset.value);
+
+  const updateQuote = () => {
+    const tipo = selected("tipo")[0] || "Celular";
+    const marca = selected("marca")[0];
+    const fallas = selected("falla");
+    const modelo = quoteForm.modelo.value.trim();
+    const ready = marca && fallas.length;
+    quoteSubmit.disabled = !ready;
+    quoteSummary.innerHTML = ready
+      ? `Tu cotización: <strong>${tipo} ${marca}${modelo ? " " + escapeHTML(modelo) : ""}</strong> — ${fallas.join(", ")}.`
+      : "Elige la marca y la falla para armar tu cotización.";
+  };
+
+  $$(".chips", quoteForm).forEach((group) => {
+    const single = group.hasAttribute("data-single");
+    $$(".chip", group).forEach((chip) => {
+      chip.setAttribute("aria-pressed", chip.classList.contains("is-selected"));
+      chip.addEventListener("click", () => {
+        if (single) {
+          $$(".chip", group).forEach((c) => {
+            c.classList.toggle("is-selected", c === chip);
+            c.setAttribute("aria-pressed", c === chip);
+          });
+        } else {
+          const on = chip.classList.toggle("is-selected");
+          chip.setAttribute("aria-pressed", on);
+        }
+        updateQuote();
+      });
+    });
+  });
+  quoteForm.modelo.addEventListener("input", updateQuote);
+
+  quoteForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (quoteSubmit.disabled) return;
+    const modelo = quoteForm.modelo.value.trim();
+    const texto =
+      `Hola Tecnology Glass, quiero cotizar una reparación.\n` +
+      `Equipo: ${selected("tipo")[0] || "Celular"} ${selected("marca")[0]}${modelo ? " " + modelo : ""}\n` +
+      `Falla: ${selected("falla").join(", ")}`;
+    window.open(waLink(texto), "_blank", "noopener");
+  });
+}
+
+/* =========================================================
+   Abierto / cerrado según la hora de Colombia
+   ⚠️ Ajusta el horario real: 0 = domingo, 1 = lunes … 6 = sábado. null = cerrado.
+   ========================================================= */
 const HORARIO = {
   0: null,
   1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19],
@@ -209,20 +462,17 @@ const updateStatus = () => {
   let texto;
   if (abierto) {
     texto = `Abierto ahora · cierra a las ${horaTexto(hoy[1])}`;
+  } else if (hoy && ahora < hoy[0]) {
+    texto = `Cerrado · abre hoy a las ${horaTexto(hoy[0])}`;
   } else {
-    // Busca el próximo día con horario
     let d = dia, extra = 0;
-    if (hoy && ahora < hoy[0]) {
-      texto = `Cerrado · abre hoy a las ${horaTexto(hoy[0])}`;
-    } else {
-      do { d = (d + 1) % 7; extra++; } while (!HORARIO[d] && extra < 7);
-      const nombres = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-      const cuando = extra === 1 ? "mañana" : `el ${nombres[d]}`;
-      texto = HORARIO[d] ? `Cerrado · abre ${cuando} a las ${horaTexto(HORARIO[d][0])}` : "Cerrado";
-    }
+    do { d = (d + 1) % 7; extra++; } while (!HORARIO[d] && extra < 7);
+    const nombres = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    const cuando = extra === 1 ? "mañana" : `el ${nombres[d]}`;
+    texto = HORARIO[d] ? `Cerrado · abre ${cuando} a las ${horaTexto(HORARIO[d][0])}` : "Cerrado";
   }
 
-  document.querySelectorAll("[data-status]").forEach((el) => {
+  $$("[data-status]").forEach((el) => {
     el.textContent = texto;
     el.classList.toggle("is-closed", !abierto);
     el.hidden = false;
@@ -231,12 +481,37 @@ const updateStatus = () => {
 updateStatus();
 setInterval(updateStatus, 60 * 1000);
 
-/* Comparador antes / después */
-const ba = document.getElementById("beforeAfter");
-const baRange = document.getElementById("baRange");
+/* =========================================================
+   Comparador antes / después
+   ========================================================= */
+const ba = $("#beforeAfter");
+const baRange = $("#baRange");
 if (ba && baRange) {
-  baRange.addEventListener("input", () => ba.style.setProperty("--pos", baRange.value + "%"));
+  baRange.addEventListener("input", () => {
+    ba.style.setProperty("--pos", baRange.value + "%");
+    ba.classList.add("is-touched");
+  });
+  // Pequeña demostración automática la primera vez que aparece
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const demo = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      demo.disconnect();
+      const frames = [50, 78, 22, 50];
+      let k = 0;
+      const next = () => {
+        if (ba.classList.contains("is-touched") || k >= frames.length) return;
+        ba.classList.add("is-demo");
+        ba.style.setProperty("--pos", frames[k] + "%");
+        baRange.value = frames[k++];
+        setTimeout(next, 700);
+      };
+      setTimeout(next, 500);
+      setTimeout(() => ba.classList.remove("is-demo"), 500 + frames.length * 700 + 100);
+    }, { threshold: 0.6 });
+    demo.observe(ba);
+  }
 }
 
 /* Año actual en el pie de página */
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = $("#year");
+if (year) year.textContent = new Date().getFullYear();

@@ -42,6 +42,8 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- ===================== ENCABEZADO ===================== -->
   <header class="header" id="header">
@@ -52,11 +54,11 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegación principal">
+        <a href="#ofertas" class="nav__link">Ofertas</a>
         <a href="#productos" class="nav__link">Productos</a>
         <a href="#servicio-tecnico" class="nav__link">Servicio técnico</a>
         <a href="#cotizador" class="nav__link">Cotizar</a>
         <a href="#accesorios" class="nav__link">Accesorios</a>
-        <a href="#preguntas" class="nav__link">Preguntas</a>
         <a href="#contacto" class="btn btn--primary btn--sm">Contáctanos</a>
       </nav>
 
@@ -66,10 +68,48 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenido">
     <!-- ===================== HERO ===================== -->
     <section class="hero" id="inicio">
       <div class="circuit" aria-hidden="true"></div>
+      <svg class="hero__circuits" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="trace" d="M0 110 H150 L200 160 H360"/>
+        <path class="trace" d="M300 0 V40 L350 90 H520"/>
+        <path class="trace" d="M0 380 H50 L80 410 H100"/>
+        <path class="trace" d="M0 600 H40 L70 630 H90"/>
+        <path class="trace" d="M0 840 H220 L270 790 H420"/>
+        <path class="trace" d="M110 900 V860 L160 810 H230"/>
+        <path class="trace" d="M1440 200 H1260 L1200 260 H1020"/>
+        <path class="trace" d="M1440 330 H1320 L1270 380 H1140 L1100 420 H970"/>
+        <path class="trace" d="M1440 520 H1220 L1160 460 H1050"/>
+        <path class="trace" d="M1440 690 H1280 L1220 750 H1080 L1040 790"/>
+        <path class="trace" d="M1370 900 V790 L1310 730 H1170"/>
+        <path class="trace" d="M1180 0 V90 L1120 150 H1010"/>
+        <path class="pulse" d="M0 110 H150 L200 160 H360" pathLength="1000" style="--dur:3.2s;--delay:-0.0s"/>
+        <path class="pulse" d="M300 0 V40 L350 90 H520" pathLength="1000" style="--dur:3.8s;--delay:-0.9s"/>
+        <path class="pulse" d="M0 380 H50 L80 410 H100" pathLength="1000" style="--dur:4.3s;--delay:-1.8s"/>
+        <path class="pulse" d="M0 600 H40 L70 630 H90" pathLength="1000" style="--dur:4.9s;--delay:-2.7s"/>
+        <path class="pulse" d="M0 840 H220 L270 790 H420" pathLength="1000" style="--dur:5.4s;--delay:-3.6s"/>
+        <path class="pulse" d="M110 900 V860 L160 810 H230" pathLength="1000" style="--dur:3.4s;--delay:-0.5s"/>
+        <path class="pulse" d="M1440 200 H1260 L1200 260 H1020" pathLength="1000" style="--dur:3.9s;--delay:-1.4s"/>
+        <path class="pulse" d="M1440 330 H1320 L1270 380 H1140 L1100 420 H970" pathLength="1000" style="--dur:4.5s;--delay:-2.3s"/>
+        <path class="pulse" d="M1440 520 H1220 L1160 460 H1050" pathLength="1000" style="--dur:5.0s;--delay:-3.2s"/>
+        <path class="pulse" d="M1440 690 H1280 L1220 750 H1080 L1040 790" pathLength="1000" style="--dur:5.6s;--delay:-0.1s"/>
+        <path class="pulse" d="M1370 900 V790 L1310 730 H1170" pathLength="1000" style="--dur:3.5s;--delay:-1.0s"/>
+        <path class="pulse" d="M1180 0 V90 L1120 150 H1010" pathLength="1000" style="--dur:4.1s;--delay:-1.9s"/>
+        <circle class="node" cx="360" cy="160" r="4"/>
+        <circle class="node" cx="520" cy="90" r="4"/>
+        <circle class="node" cx="100" cy="410" r="4"/>
+        <circle class="node" cx="90" cy="630" r="4"/>
+        <circle class="node" cx="420" cy="790" r="4"/>
+        <circle class="node" cx="230" cy="810" r="4"/>
+        <circle class="node" cx="1020" cy="260" r="4"/>
+        <circle class="node" cx="970" cy="420" r="4"/>
+        <circle class="node" cx="1050" cy="460" r="4"/>
+        <circle class="node" cx="1040" cy="790" r="4"/>
+        <circle class="node" cx="1170" cy="730" r="4"/>
+        <circle class="node" cx="1010" cy="150" r="4"/>
+      </svg>
       <div class="hero__glow" aria-hidden="true"></div>
 
       <div class="container hero__inner">
@@ -79,14 +119,14 @@
             <span class="status" data-status hidden></span>
           </div>
           <h1 class="hero__title">
-            Celulares, tablets y <span class="text-blue">servicio técnico</span> en un solo lugar
+            Celulares, tablets y <span class="sr-only">servicio técnico</span><span class="text-blue rotator" aria-hidden="true" data-words='["servicio técnico","reparaciones","accesorios","garantía"]'>servicio técnico</span> en un solo lugar
           </h1>
           <p class="hero__subtitle">
             Encuentra tu próximo equipo o devuélvele la vida al tuyo. Reparamos pantallas,
             baterías, puertos de carga y más, con repuestos de calidad y garantía.
           </p>
           <div class="hero__actions">
-            <a href="#productos" class="btn btn--primary">Ver productos</a>
+            <a href="#ofertas" class="btn btn--primary">Ver ofertas</a>
             <a href="#" class="btn btn--ghost" data-whatsapp="Hola Tecnology Glass, quiero cotizar una reparación.">Cotizar reparación</a>
           </div>
           <ul class="hero__chips">
@@ -97,7 +137,8 @@
         </div>
 
         <div class="hero__visual reveal">
-          <div class="hero__logo-wrap">
+          <div class="hero__logo-wrap" id="tilt">
+            <span class="hero__glare" aria-hidden="true"></span>
             <img src="img/logo-tecnology-glass.jpg" alt="Logo de Tecnology Glass" class="hero__logo" width="1024" height="1024">
           </div>
           <div class="float-card float-card--a" aria-hidden="true">
@@ -110,15 +151,41 @@
           </div>
         </div>
       </div>
+      <a href="#ofertas" class="scroll-hint" aria-label="Bajar a ofertas"><span></span></a>
     </section>
 
     <!-- ===================== MARCAS ===================== -->
     <section class="brands" aria-label="Marcas que trabajamos">
-      <div class="container brands__inner">
-        <p class="brands__label">Trabajamos con</p>
-        <ul class="brands__list">
-          <li>Apple</li><li>Samsung</li><li>Xiaomi</li><li>Motorola</li><li>Huawei</li><li>Oppo</li><li>Honor</li>
-        </ul>
+      <p class="brands__label">Trabajamos con todas las marcas</p>
+      <div class="marquee">
+        <ul class="marquee__track"><li>Apple</li><li>Samsung</li><li>Xiaomi</li><li>Motorola</li><li>Huawei</li><li>Oppo</li><li>Honor</li><li>Realme</li><li>Vivo</li><li>Lenovo</li></ul>
+        <ul class="marquee__track" aria-hidden="true"><li>Apple</li><li>Samsung</li><li>Xiaomi</li><li>Motorola</li><li>Huawei</li><li>Oppo</li><li>Honor</li><li>Realme</li><li>Vivo</li><li>Lenovo</li></ul>
+      </div>
+    </section>
+
+    <!-- ===================== OFERTAS ===================== -->
+    <section class="section section--offers" id="ofertas">
+      <div class="offers__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="offers__head reveal">
+          <div>
+            <span class="eyebrow">🔥 Ofertas del mes</span>
+            <h2 class="section__title">Aprovecha antes de que se acaben</h2>
+            <p class="section__subtitle">Promociones en equipos, reparaciones y accesorios.</p>
+          </div>
+          <div class="countdown" aria-label="Tiempo restante de las ofertas">
+            <p class="countdown__label">Terminan en</p>
+            <div class="countdown__grid" id="countdown">
+              <div><span data-cd="d">00</span><small>días</small></div>
+              <div><span data-cd="h">00</span><small>horas</small></div>
+              <div><span data-cd="m">00</span><small>min</small></div>
+              <div><span data-cd="s">00</span><small>seg</small></div>
+            </div>
+          </div>
+        </div>
+        <!-- Las ofertas se generan desde la lista OFERTAS en js/main.js -->
+        <div class="offers" id="offerGrid"></div>
+        <p class="offers__note">* Precios en pesos colombianos, sujetos a cambio y disponibilidad. Hasta agotar existencias.</p>
       </div>
     </section>
 
@@ -137,72 +204,9 @@
           <button class="filter" data-filter="tablet" role="tab" aria-selected="false">📲 Tablets</button>
         </div>
 
-        <!-- Para agregar un producto: copia un <article class="product">, cambia el nombre,
-             la descripción y data-category ("celular" o "tablet"). -->
-        <div class="products">
-          <article class="product reveal" data-category="celular">
-            <div class="product__img"><div class="device device--phone"></div></div>
-            <span class="product__tag">Celular</span>
-            <h3 class="product__name">iPhone</h3>
-            <p class="product__desc">Varios modelos y capacidades disponibles.</p>
-            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de iPhone.">Consultar precio</a>
-          </article>
-
-          <article class="product reveal" data-category="celular">
-            <div class="product__img"><div class="device device--phone"></div></div>
-            <span class="product__tag">Celular</span>
-            <h3 class="product__name">Samsung Galaxy</h3>
-            <p class="product__desc">Gama alta, media y de entrada.</p>
-            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de Samsung Galaxy.">Consultar precio</a>
-          </article>
-
-          <article class="product reveal" data-category="celular">
-            <div class="product__img"><div class="device device--phone"></div></div>
-            <span class="product__tag">Celular</span>
-            <h3 class="product__name">Xiaomi / Redmi</h3>
-            <p class="product__desc">Excelente relación calidad-precio.</p>
-            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de Xiaomi / Redmi.">Consultar precio</a>
-          </article>
-
-          <article class="product reveal" data-category="celular">
-            <div class="product__img"><div class="device device--phone"></div></div>
-            <span class="product__tag">Celular</span>
-            <h3 class="product__name">Motorola</h3>
-            <p class="product__desc">Resistentes, con gran batería.</p>
-            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de Motorola.">Consultar precio</a>
-          </article>
-
-          <article class="product reveal" data-category="tablet">
-            <div class="product__img"><div class="device device--tablet"></div></div>
-            <span class="product__tag product__tag--tablet">Tablet</span>
-            <h3 class="product__name">iPad</h3>
-            <p class="product__desc">Para estudiar, trabajar y crear.</p>
-            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de iPad.">Consultar precio</a>
-          </article>
-
-          <article class="product reveal" data-category="tablet">
-            <div class="product__img"><div class="device device--tablet"></div></div>
-            <span class="product__tag product__tag--tablet">Tablet</span>
-            <h3 class="product__name">Samsung Galaxy Tab</h3>
-            <p class="product__desc">Pantallas grandes para todo el día.</p>
-            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de Samsung Galaxy Tab.">Consultar precio</a>
-          </article>
-
-          <article class="product reveal" data-category="tablet">
-            <div class="product__img"><div class="device device--tablet"></div></div>
-            <span class="product__tag product__tag--tablet">Tablet</span>
-            <h3 class="product__name">Lenovo / Xiaomi Pad</h3>
-            <p class="product__desc">Ideales para clases y entretenimiento.</p>
-            <a href="#" class="btn btn--outline btn--full" data-whatsapp="Hola, quiero información y precio de tablets Lenovo / Xiaomi Pad.">Consultar precio</a>
-          </article>
-
-          <article class="product product--cta reveal" data-category="todos">
-            <div class="product__cta-icon">🔎</div>
-            <h3 class="product__name">¿Buscas otro modelo?</h3>
-            <p class="product__desc">Dinos cuál quieres y te lo conseguimos.</p>
-            <a href="#" class="btn btn--primary btn--full" data-whatsapp="Hola, estoy buscando un modelo específico de celular/tablet.">Escríbenos</a>
-          </article>
-        </div>
+        <!-- Las tarjetas se generan desde la lista PRODUCTOS en js/main.js -->
+        <div class="products" id="productGrid" aria-live="polite"></div>
+        <noscript><p class="section__subtitle">Activa JavaScript para ver el catálogo, o escríbenos por WhatsApp.</p></noscript>
       </div>
     </section>
 
@@ -554,25 +558,72 @@
 
   <!-- ===================== PIE DE PÁGINA ===================== -->
   <footer class="footer">
-    <div class="container footer__inner">
-      <a href="#inicio" class="logo">
-        <img src="img/logo-circulo.png" alt="" class="logo__img" width="40" height="40">
-        <span class="logo__text">Tecnology <span>Glass</span></span>
-      </a>
-      <nav class="footer__links" aria-label="Enlaces del pie de página">
-        <a href="#productos">Productos</a>
-        <a href="#servicio-tecnico">Servicio técnico</a>
-        <a href="#contacto">Contacto</a>
+    <div class="footer__glow" aria-hidden="true"></div>
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="logo">
+          <img src="img/logo-circulo.png" alt="" class="logo__img" width="44" height="44" loading="lazy">
+          <span class="logo__text">Tecnology <span>Glass</span></span>
+        </a>
+        <p>Venta de celulares y tablets, accesorios y servicio técnico especializado. Tecnología en buenas manos.</p>
+        <!-- CAMBIA estos enlaces por las redes reales de la tienda -->
+        <div class="socials">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 10-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.6 6.7a4.8 4.8 0 01-3.8-4.2V2h-3.4v13.7a2.9 2.9 0 11-2-2.7V9.5a6.3 6.3 0 105.4 6.2V8.8a8.2 8.2 0 004.8 1.5V6.9a4.8 4.8 0 01-1-.2z"/></svg>
+          </a>
+          <a href="#" data-whatsapp="Hola Tecnology Glass, tengo una consulta." aria-label="WhatsApp">
+            <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="Tienda">
+        <h3>Tienda</h3>
+        <a href="#ofertas">Ofertas del mes</a>
+        <a href="#productos">Celulares y tablets</a>
+        <a href="#accesorios">Accesorios</a>
+        <a href="#opiniones">Opiniones</a>
       </nav>
-      <p class="footer__copy">© <span id="year"></span> Tecnology Glass · Smartphone sales &amp; repairs</p>
+
+      <nav class="footer__col" aria-label="Servicio técnico">
+        <h3>Servicio técnico</h3>
+        <a href="#servicio-tecnico">Reparaciones</a>
+        <a href="#cotizador">Cotizar reparación</a>
+        <a href="garantia.html">Garantía y políticas</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+
+      <div class="footer__col">
+        <h3>Contacto</h3>
+        <!-- CAMBIA estos datos por los reales de la tienda -->
+        <a href="#" data-whatsapp="Hola Tecnology Glass, tengo una consulta.">💬 +00 000 000 0000</a>
+        <span>📍 Calle 00 # 00-00, Tu ciudad</span>
+        <span>🕘 Lun a Sáb: 9:00 a. m. – 7:00 p. m.</span>
+        <span class="status status--inline" data-status hidden></span>
+      </div>
     </div>
-    <p class="container footer__note">* Tiempos sujetos a disponibilidad de repuestos y tipo de daño.</p>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> Tecnology Glass · Smartphone sales &amp; repairs</p>
+      <p class="footer__note">* Tiempos sujetos a disponibilidad de repuestos y tipo de daño.</p>
+    </div>
   </footer>
 
   <!-- Botón flotante de WhatsApp -->
   <a href="#" class="wa-float" data-whatsapp="Hola Tecnology Glass, tengo una consulta." aria-label="Escríbenos por WhatsApp">
     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
   </a>
+
+  <!-- Botón para volver arriba -->
+  <button class="to-top" id="toTop" aria-label="Volver arriba" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
+  </button>
 
   <script src="js/main.js"></script>
 </body>
