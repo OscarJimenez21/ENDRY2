@@ -961,6 +961,13 @@ $$(".tip").forEach((tip) => {
   });
 });
 
+/* Rendimiento: pausar las animaciones de las secciones que no están en pantalla */
+if ("IntersectionObserver" in window) {
+  const pausador = new IntersectionObserver((entries) =>
+    entries.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting)), { rootMargin: "120px 0px" });
+  $$(".hero, .brands, .section, .footer").forEach((sec) => pausador.observe(sec));
+}
+
 /* Año actual en el pie de página */
 const year = $("#year");
 if (year) year.textContent = new Date().getFullYear();

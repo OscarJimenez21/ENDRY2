@@ -1673,3 +1673,9 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
   .hero__badges .badge { display: none; }
   .hide-sm { display: none; }
 }
+
+/* Rendimiento: sin filtros en elementos animados y animaciones en pausa fuera de pantalla */
+.hero__circuits .pulse { filter: none; stroke-width: 2.6; }
+.hero__circuits .node { animation-name: node-blink-lite; }
+@keyframes node-blink-lite { 0%, 100% { fill: #04102b; } 50% { fill: var(--cyan); } }
+.is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
