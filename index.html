@@ -1,764 +1,174 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tecnology Glass — Celulares, tablets y servicio técnico</title>
-  <meta name="claude:search" content="Sitio web de Tecnology Glass, tienda de celulares y tablets con servicio técnico. Muestra ofertas, catálogo, reparaciones, cotizador y agenda de citas por WhatsApp. Diseño azul oscuro con secciones claras, inspirado en tecnología. Página de negocio o tienda en línea.">
-  <meta name="description" content="Tecnology Glass: venta de celulares y tablets, y servicio técnico de reparación de celulares. Cotiza por WhatsApp.">
-  <meta name="theme-color" content="#050d24">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tecnology Glass | Reparación y venta de celulares</title>
+  <meta name="description" content="Reparamos celulares y tablets pieza por pieza y vendemos equipos y accesorios. Cotiza tu reparación o agenda tu cita.">
+  <meta name="theme-color" content="#07142e">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Tecnology Glass">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-  <!-- Vista previa al compartir el link (WhatsApp, Facebook, etc.) -->
-  <link rel="canonical" href="https://oscarjimenez21.github.io/ENDRY2/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Tecnology Glass — Celulares, tablets y servicio técnico">
-  <meta property="og:description" content="Venta de celulares y tablets, y reparación de celulares con garantía. Cotiza por WhatsApp.">
-  <meta property="og:image" content="https://oscarjimenez21.github.io/ENDRY2/img/og-image.jpg">
-  <meta property="og:url" content="https://oscarjimenez21.github.io/ENDRY2/">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="es_CO">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- Datos del negocio para Google (cambia dirección, teléfono y horario por los reales) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MobilePhoneStore",
-    "name": "Tecnology Glass",
-    "description": "Venta de celulares y tablets, y servicio técnico de reparación de celulares.",
-    "image": "img/logo-tecnology-glass-880.jpg",
-    "telephone": "+00 000 000 0000",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Calle 00 # 00-00",
-      "addressLocality": "Tu ciudad",
-      "addressCountry": "CO"
-    },
-    "openingHours": "Mo-Sa 09:00-19:00",
-    "priceRange": "$$"
-  }
-  </script>
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="canonical" href="https://oscarjimenez21.github.io/ENDRY2/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oscarjimenez21.github.io/ENDRY2/">
+  <meta property="og:title" content="Tecnology Glass, reparación y venta de celulares">
+  <meta property="og:description" content="Reparamos celulares y tablets pieza por pieza. Cotiza o agenda tu cita.">
+  <meta property="og:image" content="https://oscarjimenez21.github.io/ENDRY2/img/og-image.jpg">
+  <meta property="og:locale" content="es_CO">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobilePhoneStore","name":"Tecnology Glass","description":"Venta y reparación de celulares y tablets.","url":"https://oscarjimenez21.github.io/ENDRY2/","image":"https://oscarjimenez21.github.io/ENDRY2/img/og-image.jpg"}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Instrument+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="preload" as="image" href="img/logo-tecnology-glass-480.webp">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,125,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,125,800&display=swap"></noscript>
   <link rel="stylesheet" href="css/styles.css">
-  <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim-ready");</script>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol><symbol id="i-tablet" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M18.5 11v2"/></symbol><symbol id="i-screen" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9 6l3 4-2.2 2.2L13 16"/></symbol><symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3M6 10v4M9.5 10v4"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6.5 7h11v4a5.5 5.5 0 0 1-11 0zM12 16.5V22"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.4h6.8L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></symbol><symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol><symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.7-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.8-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol><symbol id="i-case" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="3"/><rect x="8" y="4.5" width="4" height="5" rx="1.2"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></symbol><symbol id="i-powerbank" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12.5 7l-2.5 5h4l-2.5 5"/></symbol><symbol id="i-sd" viewBox="0 0 24 24"><path d="M7.5 2H17a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6.5z"/><path d="M9 2.5v4M12 2.5v4M15 2.5v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-4.5A8.5 8.5 0 1 1 20.5 12z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.1-7-11.7a7 7 0 0 1 14 0c0 5.6-7 11.7-7 11.7z"/><circle cx="12" cy="9.8" r="2.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12.2V4a1 1 0 0 1 1-1h8.2l8.8 8.8a1 1 0 0 1 0 1.4l-7.8 7.8a1 1 0 0 1-1.4 0z"/><circle cx="7.8" cy="7.8" r="1.5"/></symbol><symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.8 2.8L16 9.5"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.6 6.4a4.2 4.2 0 0 0-5.6 5.4L3.3 17.5a1.8 1.8 0 0 0 2.6 2.6l5.7-5.7a4.2 4.2 0 0 0 5.4-5.6l-2.6 2.6-2.4-.5-.5-2.4z"/></symbol><symbol id="i-flip" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 0 0 6.2 6.3L4 8.5M4 4v4.5h4.5M4 12.5a8 8 0 0 0 13.8 5.2l2.2-2.2M20 20v-4.5h-4.5"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6.5-4.5-9.5C13 7.5 12 9 10 9c0-2-1-4.5-2-6C7 6 5 9 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol><symbol id="b-apple" viewBox="2.225 0 19.55 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol><symbol id="b-samsung" viewBox="0 10.166 24 3.668"><path d="M19.8166 10.2808l.0459 2.6934h-.023l-.7793-2.6934h-1.2837v3.3925h.8481l-.0458-2.785h.023l.8366 2.785h1.2264v-3.3925zm-16.149 0l-.6418 3.427h.9284l.4699-3.1175h.0229l.4585 3.1174h.9169l-.6304-3.4269zm5.1805 0l-.424 2.6132h-.023l-.424-2.6132H6.5788l-.0688 3.427h.8596l.023-3.0832h.0114l.573 3.0831h.8711l.5731-3.083h.023l.0228 3.083h.8596l-.0802-3.4269zm-7.2664 2.4527c.0343.0802.0229.1949.0114.2522-.0229.1146-.1031.2292-.3324.2292-.2177 0-.3438-.126-.3438-.3095v-.3323H0v.2636c0 .7679.6074.9971 1.2493.9971.6189 0 1.1346-.2178 1.2149-.7794.0458-.298.0114-.4928 0-.5616-.1605-.722-1.467-.9283-1.5588-1.3295-.0114-.0688-.0114-.1375 0-.1834.023-.1146.1032-.2292.3095-.2292.2063 0 .321.126.321.3095v.2063h.8595v-.2407c0-.745-.6762-.8596-1.1576-.8596-.6074 0-1.1117.2063-1.2034.7564-.023.149-.0344.2866.0114.4585.1376.7106 1.364.9169 1.5358 1.3524m11.152 0c.0343.0803.0228.1834.0114.2522-.023.1146-.1032.2292-.3324.2292-.2178 0-.3438-.126-.3438-.3095v-.3323h-.917v.2636c0 .7564.596.9857 1.2379.9857.6189 0 1.1232-.2063 1.2034-.7794.0459-.298.0115-.4814 0-.5616-.1375-.7106-1.4327-.9284-1.5243-1.318-.0115-.0688-.0115-.1376 0-.1835.0229-.1146.1031-.2292.3094-.2292.1948 0 .321.126.321.3095v.2063h.848v-.2407c0-.745-.6647-.8596-1.146-.8596-.6075 0-1.1004.1948-1.192.7564-.023.149-.023.2866.0114.4585.1376.7106 1.341.9054 1.513 1.3524m2.8882.4585c.2407 0 .3094-.1605.3323-.2522.0115-.0343.0115-.0917.0115-.126v-2.533h.871v2.4642c0 .0688 0 .1948-.0114.2292-.0573.6419-.5616.8482-1.192.8482-.6303 0-1.1346-.2063-1.192-.8482 0-.0344-.0114-.1604-.0114-.2292v-2.4642h.871v2.533c0 .0458 0 .0916.0115.126 0 .0917.0688.2522.3095.2522m7.1518-.0344c.2522 0 .3324-.1605.3553-.2522.0115-.0343.0115-.0917.0115-.126v-.4929h-.3553v-.5043H24v.917c0 .0687 0 .1145-.0115.2292-.0573.6303-.596.8481-1.2034.8481-.6075 0-1.1461-.2178-1.2034-.8481-.0115-.1147-.0115-.1605-.0115-.2293v-1.444c0-.0574.0115-.172.0115-.2293.0802-.6419.596-.8482 1.2034-.8482s1.1347.2063 1.2034.8482c.0115.1031.0115.2292.0115.2292v.1146h-.8596v-.1948s0-.0803-.0115-.1261c-.0114-.0802-.0802-.2521-.3438-.2521-.2521 0-.321.1604-.3438.2521-.0115.0458-.0115.1032-.0115.1605v1.5702c0 .0458 0 .0916.0115.126 0 .0917.0917.2522.3323.2522"/></symbol><symbol id="b-xiaomi" viewBox="0 0 24 24"><path d="M12 0C8.016 0 4.756.255 2.493 2.516.23 4.776 0 8.033 0 12.012c0 3.98.23 7.235 2.494 9.497C4.757 23.77 8.017 24 12 24c3.983 0 7.243-.23 9.506-2.491C23.77 19.247 24 15.99 24 12.012c0-3.984-.233-7.243-2.502-9.504C19.234.252 15.978 0 12 0zM4.906 7.405h5.624c1.47 0 3.007.068 3.764.827.746.746.827 2.233.83 3.676v4.54a.15.15 0 0 1-.152.147h-1.947a.15.15 0 0 1-.152-.148V11.83c-.002-.806-.048-1.634-.464-2.051-.358-.36-1.026-.441-1.72-.458H7.158a.15.15 0 0 0-.151.147v6.98a.15.15 0 0 1-.152.148H4.906a.15.15 0 0 1-.15-.148V7.554a.15.15 0 0 1 .15-.149zm12.131 0h1.949a.15.15 0 0 1 .15.15v8.892a.15.15 0 0 1-.15.148h-1.949a.15.15 0 0 1-.151-.148V7.554a.15.15 0 0 1 .151-.149zM8.92 10.948h2.046c.083 0 .15.066.15.147v5.352a.15.15 0 0 1-.15.148H8.92a.15.15 0 0 1-.152-.148v-5.352a.15.15 0 0 1 .152-.147Z"/></symbol><symbol id="b-motorola" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12C24.002 5.375 18.632.002 12.007 0H12zm7.327 18.065s-.581-2.627-1.528-4.197c-.514-.857-1.308-1.553-2.368-1.532-.745 0-1.399.423-2.2 1.553-.469.77-.882 1.573-1.235 2.403 0 0-.29-.675-.63-1.343a8.038 8.038 0 0 0-.605-1.049c-.804-1.13-1.455-1.539-2.2-1.553-1.049-.021-1.854.675-2.364 1.528-.948 1.574-1.528 4.197-1.528 4.197h-.864l4.606-15.12 3.56 11.804.024.021.024-.021 3.56-11.804 4.61 15.113h-.862z"/></symbol><symbol id="b-huawei" viewBox="0 2.96 24 18.08"><path d="M3.67 6.14S1.82 7.91 1.72 9.78v.35c.08 1.51 1.22 2.4 1.22 2.4 1.83 1.79 6.26 4.04 7.3 4.55 0 0 .06.03.1-.01l.02-.04v-.04C7.52 10.8 3.67 6.14 3.67 6.14zM9.65 18.6c-.02-.08-.1-.08-.1-.08l-7.38.26c.8 1.43 2.15 2.53 3.56 2.2.96-.25 3.16-1.78 3.88-2.3.06-.05.04-.09.04-.09zm.08-.78C6.49 15.63.21 12.28.21 12.28c-.15.46-.2.9-.21 1.3v.07c0 1.07.4 1.82.4 1.82.8 1.69 2.34 2.2 2.34 2.2.7.3 1.4.31 1.4.31.12.02 4.4 0 5.54 0 .05 0 .08-.05.08-.05v-.06c0-.03-.03-.05-.03-.05zM9.06 3.19a3.42 3.42 0 00-2.57 3.15v.41c.03.6.16 1.05.16 1.05.66 2.9 3.86 7.65 4.55 8.65.05.05.1.03.1.03a.1.1 0 00.06-.1c1.06-10.6-1.11-13.42-1.11-13.42-.32.02-1.19.23-1.19.23zm8.299 2.27s-.49-1.8-2.44-2.28c0 0-.57-.14-1.17-.22 0 0-2.18 2.81-1.12 13.43.01.07.06.08.06.08.07.03.1-.03.1-.03.72-1.03 3.9-5.76 4.55-8.64 0 0 .36-1.4.02-2.34zm-2.92 13.07s-.07 0-.09.05c0 0-.01.07.03.1.7.51 2.85 2 3.88 2.3 0 0 .16.05.43.06h.14c.69-.02 1.9-.37 3-2.26l-7.4-.25zm7.83-8.41c.14-2.06-1.94-3.97-1.94-3.98 0 0-3.85 4.66-6.67 10.8 0 0-.03.08.02.13l.04.01h.06c1.06-.53 5.46-2.77 7.28-4.54 0 0 1.15-.93 1.21-2.42zm1.52 2.14s-6.28 3.37-9.52 5.55c0 0-.05.04-.03.11 0 0 .03.06.07.06 1.16 0 5.56 0 5.67-.02 0 0 .57-.02 1.27-.29 0 0 1.56-.5 2.37-2.27 0 0 .73-1.45.17-3.14z"/></symbol><symbol id="b-oppo" viewBox="0 9.147 24 5.705"><path d="M2.85 12.786h-.001C1.639 12.774.858 12.2.858 11.321s.781-1.452 1.99-1.465c1.21.013 1.992.588 1.992 1.465s-.782 1.453-1.99 1.465zm.034-3.638h-.073C1.156 9.175 0 10.068 0 11.32s1.156 2.147 2.811 2.174h.073c1.655-.027 2.811-.921 2.811-2.174S4.54 9.175 2.885 9.148zm18.27 3.638c-1.21-.012-1.992-.587-1.992-1.465s.782-1.452 1.991-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.035-3.638h-.073c-1.655.027-2.811.92-2.811 2.173s1.156 2.147 2.81 2.174h.074C22.844 13.468 24 12.574 24 11.32s-1.156-2.146-2.811-2.173zm-6.126 3.638c-1.21-.012-1.99-.587-1.99-1.465s.78-1.452 1.99-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.036-3.638h-.073c-.789.013-1.464.222-1.955.574v-.37h-.857v5.5h.857v-1.931c.49.351 1.166.56 1.954.574h.074c1.655-.027 2.81-.921 2.81-2.174s-1.155-2.146-2.81-2.173zm-6.144 3.638c-1.21-.012-1.99-.587-1.99-1.465s.78-1.452 1.99-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.037-3.638H8.92c-.789.013-1.464.222-1.955.574v-.37h-.856v5.5h.856v-1.931c.491.351 1.166.56 1.955.574a3.728 3.728 0 0 0 .073 0c1.655-.027 2.811-.921 2.811-2.174s-1.156-2.146-2.81-2.173z"/></symbol><symbol id="b-honor" viewBox="0 9.692 24 4.616"><path d="M2.601 9.753v1.823H.807V9.753H0v4.498h.807v-1.874h1.794v1.874h.807V9.753h-.807Zm18.671.801h.898c.369 0 .667.297.667.662a.665.665 0 0 1-.667.663h-.898v-1.325Zm-.806-.801v4.498h.806v-2.002l1.68 2.002H24l-1.376-1.64a1.462 1.462 0 0 0-.444-2.858h-1.716.002Zm-7.63-.014v2.807l-1.959-2.807h-.644v4.498h.807v-2.82l1.968 2.82h.633V9.739h-.805Zm-7.532 2.26c0-.832.68-1.506 1.517-1.506A1.51 1.51 0 0 1 8.337 12c0 .832-.679 1.506-1.516 1.506-.403 0-.789-.159-1.073-.441A1.504 1.504 0 0 1 5.304 12v-.001ZM4.497 12c0 .933.566 1.774 1.434 2.132.869.357 1.868.16 2.533-.5.664-.66.863-1.653.503-2.515a2.324 2.324 0 0 0-2.146-1.425 2.316 2.316 0 0 0-2.323 2.307L4.497 12Zm11.04-.001a1.513 1.513 0 0 1 1.518-1.506c.838 0 1.516.675 1.516 1.507a1.513 1.513 0 0 1-1.518 1.506c-.402 0-.788-.159-1.072-.441a1.5 1.5 0 0 1-.444-1.066ZM14.73 12c0 .933.566 1.774 1.434 2.132.868.357 1.868.16 2.532-.5.665-.66.864-1.653.504-2.515a2.325 2.325 0 0 0-2.147-1.425 2.316 2.316 0 0 0-2.323 2.307V12Z"/></symbol><symbol id="b-vivo" viewBox="0 8.852 24 6.295"><path d="M19.604 14.101c-1.159 0-1.262-.95-1.262-1.24 0-.29.103-1.242 1.262-1.242h2.062c1.16 0 1.263.951 1.263 1.242 0 .29-.104 1.24-1.263 1.24m-2.062-3.527c-2.142 0-2.333 1.752-2.333 2.287 0 .535.19 2.286 2.333 2.286h2.062c2.143 0 2.334-1.751 2.334-2.286 0-.535-.19-2.287-2.334-2.287m-5.477.107c-.286 0-.345.05-.456.213-.11.164-2.022 3.082-2.022 3.082-.06.09-.126.126-.206.126-.08 0-.145-.036-.206-.126 0 0-1.912-2.918-2.022-3.082-.11-.164-.17-.213-.456-.213h-.668c-.154 0-.224.12-.127.267l2.283 3.467c.354.521.614.732 1.196.732s.842-.21 1.196-.732l2.284-3.467c.096-.146.026-.267-.128-.267m-8.876.284c0-.203.08-.284.283-.284h.505c.203 0 .283.08.283.283v3.9c0 .202-.08.283-.283.283h-.505c-.203 0-.283-.08-.283-.283zm-1.769-.285c-.287 0-.346.05-.456.213-.11.164-2.022 3.082-2.022 3.082-.061.09-.126.126-.206.126-.08 0-.145-.036-.206-.126 0 0-1.912-2.918-2.023-3.082-.11-.164-.169-.213-.455-.213H.175c-.171 0-.224.12-.127.267l2.283 3.467c.355.521.615.732 1.197.732.582 0 .842-.21 1.196-.732l2.283-3.467c.097-.146.044-.267-.127-.267m1.055-.893c-.165-.164-.165-.295 0-.46l.351-.351c.165-.165.296-.165.46 0l.352.351c.165.165.165.296 0 .46l-.352.352c-.164.165-.295.165-.46 0z"/></symbol><symbol id="b-lenovo" viewBox="0 7.997 24 8.006"><path d="M21.044 12.288c0 .5-.343.867-.815.867-.464 0-.827-.38-.827-.867 0-.51.343-.868.815-.868.464 0 .827.381.827.868zm-14.305-.92a.787.787 0 0 0-.651.307.991.991 0 0 0-.172.738l1.479-.614a.708.708 0 0 0-.656-.43zm6.963.052c-.472 0-.816.358-.816.868 0 .486.364.867.828.867.472 0 .815-.368.815-.867 0-.487-.363-.868-.827-.868zM24 7.997v8.006H0V7.997h24zM5.01 13.05H3.088V9.825H2.23v4.003h2.78v-.777zm1.137-.094l2.163-.897a1.667 1.667 0 0 0-.37-.86c-.284-.33-.704-.505-1.216-.505-.931 0-1.633.686-1.633 1.593 0 .93.704 1.593 1.726 1.593.572 0 1.158-.272 1.432-.589l-.535-.411c-.357.264-.56.326-.885.326-.292 0-.52-.09-.682-.25zm5.57-1.039c0-.709-.507-1.223-1.252-1.223a1.28 1.28 0 0 0-1.005.494v-.442h-.846v3.081h.846v-1.753c0-.316.245-.651.698-.651.35 0 .712.243.712.651v1.753h.847v-1.91zm3.647.37c0-.904-.725-1.593-1.65-1.593-.933 0-1.663.7-1.663 1.593 0 .903.726 1.592 1.651 1.592.932 0 1.662-.7 1.662-1.592zm2.066 1.54l1.268-3.081h-.967l-.765 2.099-.765-2.1h-.966l1.268 3.081h.927zm4.449-1.54c0-.904-.725-1.593-1.65-1.593-.932 0-1.662.7-1.662 1.593 0 .903.725 1.592 1.65 1.592.932 0 1.662-.7 1.662-1.592z"/></symbol></svg>
-  <a href="#contenido" class="skip-link">Saltar al contenido</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
-  <!-- ===================== ENCABEZADO ===================== -->
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="#inicio" class="logo" aria-label="Tecnology Glass, ir al inicio">
-        <img src="img/logo-circulo-96.webp" alt="" class="logo__img" width="44" height="44">
-        <span class="logo__text">Tecnology <span>Glass</span></span>
-      </a>
-
-      <nav class="nav" id="nav" aria-label="Navegación principal">
-        <a href="#ofertas" class="nav__link">Ofertas</a>
-        <a href="#productos" class="nav__link">Productos</a>
-        <a href="#servicio-tecnico" class="nav__link">Servicio técnico</a>
-        <a href="#cotizador" class="nav__link">Cotizar</a>
-        <a href="#accesorios" class="nav__link">Accesorios</a>
-        <a href="#contacto" class="btn btn--primary btn--sm">Contáctanos</a>
+  <svg width="0" height="0" class="simbolos" aria-hidden="true" focusable="false"><symbol id="b-apple" viewBox="2.225 0 19.55 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol><symbol id="b-samsung" viewBox="0 10.166 24 3.668"><path d="M19.8166 10.2808l.0459 2.6934h-.023l-.7793-2.6934h-1.2837v3.3925h.8481l-.0458-2.785h.023l.8366 2.785h1.2264v-3.3925zm-16.149 0l-.6418 3.427h.9284l.4699-3.1175h.0229l.4585 3.1174h.9169l-.6304-3.4269zm5.1805 0l-.424 2.6132h-.023l-.424-2.6132H6.5788l-.0688 3.427h.8596l.023-3.0832h.0114l.573 3.0831h.8711l.5731-3.083h.023l.0228 3.083h.8596l-.0802-3.4269zm-7.2664 2.4527c.0343.0802.0229.1949.0114.2522-.0229.1146-.1031.2292-.3324.2292-.2177 0-.3438-.126-.3438-.3095v-.3323H0v.2636c0 .7679.6074.9971 1.2493.9971.6189 0 1.1346-.2178 1.2149-.7794.0458-.298.0114-.4928 0-.5616-.1605-.722-1.467-.9283-1.5588-1.3295-.0114-.0688-.0114-.1375 0-.1834.023-.1146.1032-.2292.3095-.2292.2063 0 .321.126.321.3095v.2063h.8595v-.2407c0-.745-.6762-.8596-1.1576-.8596-.6074 0-1.1117.2063-1.2034.7564-.023.149-.0344.2866.0114.4585.1376.7106 1.364.9169 1.5358 1.3524m11.152 0c.0343.0803.0228.1834.0114.2522-.023.1146-.1032.2292-.3324.2292-.2178 0-.3438-.126-.3438-.3095v-.3323h-.917v.2636c0 .7564.596.9857 1.2379.9857.6189 0 1.1232-.2063 1.2034-.7794.0459-.298.0115-.4814 0-.5616-.1375-.7106-1.4327-.9284-1.5243-1.318-.0115-.0688-.0115-.1376 0-.1835.0229-.1146.1031-.2292.3094-.2292.1948 0 .321.126.321.3095v.2063h.848v-.2407c0-.745-.6647-.8596-1.146-.8596-.6075 0-1.1004.1948-1.192.7564-.023.149-.023.2866.0114.4585.1376.7106 1.341.9054 1.513 1.3524m2.8882.4585c.2407 0 .3094-.1605.3323-.2522.0115-.0343.0115-.0917.0115-.126v-2.533h.871v2.4642c0 .0688 0 .1948-.0114.2292-.0573.6419-.5616.8482-1.192.8482-.6303 0-1.1346-.2063-1.192-.8482 0-.0344-.0114-.1604-.0114-.2292v-2.4642h.871v2.533c0 .0458 0 .0916.0115.126 0 .0917.0688.2522.3095.2522m7.1518-.0344c.2522 0 .3324-.1605.3553-.2522.0115-.0343.0115-.0917.0115-.126v-.4929h-.3553v-.5043H24v.917c0 .0687 0 .1145-.0115.2292-.0573.6303-.596.8481-1.2034.8481-.6075 0-1.1461-.2178-1.2034-.8481-.0115-.1147-.0115-.1605-.0115-.2293v-1.444c0-.0574.0115-.172.0115-.2293.0802-.6419.596-.8482 1.2034-.8482s1.1347.2063 1.2034.8482c.0115.1031.0115.2292.0115.2292v.1146h-.8596v-.1948s0-.0803-.0115-.1261c-.0114-.0802-.0802-.2521-.3438-.2521-.2521 0-.321.1604-.3438.2521-.0115.0458-.0115.1032-.0115.1605v1.5702c0 .0458 0 .0916.0115.126 0 .0917.0917.2522.3323.2522"/></symbol><symbol id="b-xiaomi" viewBox="0 0 24 24"><path d="M12 0C8.016 0 4.756.255 2.493 2.516.23 4.776 0 8.033 0 12.012c0 3.98.23 7.235 2.494 9.497C4.757 23.77 8.017 24 12 24c3.983 0 7.243-.23 9.506-2.491C23.77 19.247 24 15.99 24 12.012c0-3.984-.233-7.243-2.502-9.504C19.234.252 15.978 0 12 0zM4.906 7.405h5.624c1.47 0 3.007.068 3.764.827.746.746.827 2.233.83 3.676v4.54a.15.15 0 0 1-.152.147h-1.947a.15.15 0 0 1-.152-.148V11.83c-.002-.806-.048-1.634-.464-2.051-.358-.36-1.026-.441-1.72-.458H7.158a.15.15 0 0 0-.151.147v6.98a.15.15 0 0 1-.152.148H4.906a.15.15 0 0 1-.15-.148V7.554a.15.15 0 0 1 .15-.149zm12.131 0h1.949a.15.15 0 0 1 .15.15v8.892a.15.15 0 0 1-.15.148h-1.949a.15.15 0 0 1-.151-.148V7.554a.15.15 0 0 1 .151-.149zM8.92 10.948h2.046c.083 0 .15.066.15.147v5.352a.15.15 0 0 1-.15.148H8.92a.15.15 0 0 1-.152-.148v-5.352a.15.15 0 0 1 .152-.147Z"/></symbol><symbol id="b-motorola" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12C24.002 5.375 18.632.002 12.007 0H12zm7.327 18.065s-.581-2.627-1.528-4.197c-.514-.857-1.308-1.553-2.368-1.532-.745 0-1.399.423-2.2 1.553-.469.77-.882 1.573-1.235 2.403 0 0-.29-.675-.63-1.343a8.038 8.038 0 0 0-.605-1.049c-.804-1.13-1.455-1.539-2.2-1.553-1.049-.021-1.854.675-2.364 1.528-.948 1.574-1.528 4.197-1.528 4.197h-.864l4.606-15.12 3.56 11.804.024.021.024-.021 3.56-11.804 4.61 15.113h-.862z"/></symbol><symbol id="b-huawei" viewBox="0 2.96 24 18.08"><path d="M3.67 6.14S1.82 7.91 1.72 9.78v.35c.08 1.51 1.22 2.4 1.22 2.4 1.83 1.79 6.26 4.04 7.3 4.55 0 0 .06.03.1-.01l.02-.04v-.04C7.52 10.8 3.67 6.14 3.67 6.14zM9.65 18.6c-.02-.08-.1-.08-.1-.08l-7.38.26c.8 1.43 2.15 2.53 3.56 2.2.96-.25 3.16-1.78 3.88-2.3.06-.05.04-.09.04-.09zm.08-.78C6.49 15.63.21 12.28.21 12.28c-.15.46-.2.9-.21 1.3v.07c0 1.07.4 1.82.4 1.82.8 1.69 2.34 2.2 2.34 2.2.7.3 1.4.31 1.4.31.12.02 4.4 0 5.54 0 .05 0 .08-.05.08-.05v-.06c0-.03-.03-.05-.03-.05zM9.06 3.19a3.42 3.42 0 00-2.57 3.15v.41c.03.6.16 1.05.16 1.05.66 2.9 3.86 7.65 4.55 8.65.05.05.1.03.1.03a.1.1 0 00.06-.1c1.06-10.6-1.11-13.42-1.11-13.42-.32.02-1.19.23-1.19.23zm8.299 2.27s-.49-1.8-2.44-2.28c0 0-.57-.14-1.17-.22 0 0-2.18 2.81-1.12 13.43.01.07.06.08.06.08.07.03.1-.03.1-.03.72-1.03 3.9-5.76 4.55-8.64 0 0 .36-1.4.02-2.34zm-2.92 13.07s-.07 0-.09.05c0 0-.01.07.03.1.7.51 2.85 2 3.88 2.3 0 0 .16.05.43.06h.14c.69-.02 1.9-.37 3-2.26l-7.4-.25zm7.83-8.41c.14-2.06-1.94-3.97-1.94-3.98 0 0-3.85 4.66-6.67 10.8 0 0-.03.08.02.13l.04.01h.06c1.06-.53 5.46-2.77 7.28-4.54 0 0 1.15-.93 1.21-2.42zm1.52 2.14s-6.28 3.37-9.52 5.55c0 0-.05.04-.03.11 0 0 .03.06.07.06 1.16 0 5.56 0 5.67-.02 0 0 .57-.02 1.27-.29 0 0 1.56-.5 2.37-2.27 0 0 .73-1.45.17-3.14z"/></symbol><symbol id="b-oppo" viewBox="0 9.147 24 5.705"><path d="M2.85 12.786h-.001C1.639 12.774.858 12.2.858 11.321s.781-1.452 1.99-1.465c1.21.013 1.992.588 1.992 1.465s-.782 1.453-1.99 1.465zm.034-3.638h-.073C1.156 9.175 0 10.068 0 11.32s1.156 2.147 2.811 2.174h.073c1.655-.027 2.811-.921 2.811-2.174S4.54 9.175 2.885 9.148zm18.27 3.638c-1.21-.012-1.992-.587-1.992-1.465s.782-1.452 1.991-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.035-3.638h-.073c-1.655.027-2.811.92-2.811 2.173s1.156 2.147 2.81 2.174h.074C22.844 13.468 24 12.574 24 11.32s-1.156-2.146-2.811-2.173zm-6.126 3.638c-1.21-.012-1.99-.587-1.99-1.465s.78-1.452 1.99-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.036-3.638h-.073c-.789.013-1.464.222-1.955.574v-.37h-.857v5.5h.857v-1.931c.49.351 1.166.56 1.954.574h.074c1.655-.027 2.81-.921 2.81-2.174s-1.155-2.146-2.81-2.173zm-6.144 3.638c-1.21-.012-1.99-.587-1.99-1.465s.78-1.452 1.99-1.465c1.21.013 1.991.588 1.991 1.465s-.781 1.453-1.99 1.465zm.037-3.638H8.92c-.789.013-1.464.222-1.955.574v-.37h-.856v5.5h.856v-1.931c.491.351 1.166.56 1.955.574a3.728 3.728 0 0 0 .073 0c1.655-.027 2.811-.921 2.811-2.174s-1.156-2.146-2.81-2.173z"/></symbol><symbol id="b-honor" viewBox="0 9.692 24 4.616"><path d="M2.601 9.753v1.823H.807V9.753H0v4.498h.807v-1.874h1.794v1.874h.807V9.753h-.807Zm18.671.801h.898c.369 0 .667.297.667.662a.665.665 0 0 1-.667.663h-.898v-1.325Zm-.806-.801v4.498h.806v-2.002l1.68 2.002H24l-1.376-1.64a1.462 1.462 0 0 0-.444-2.858h-1.716.002Zm-7.63-.014v2.807l-1.959-2.807h-.644v4.498h.807v-2.82l1.968 2.82h.633V9.739h-.805Zm-7.532 2.26c0-.832.68-1.506 1.517-1.506A1.51 1.51 0 0 1 8.337 12c0 .832-.679 1.506-1.516 1.506-.403 0-.789-.159-1.073-.441A1.504 1.504 0 0 1 5.304 12v-.001ZM4.497 12c0 .933.566 1.774 1.434 2.132.869.357 1.868.16 2.533-.5.664-.66.863-1.653.503-2.515a2.324 2.324 0 0 0-2.146-1.425 2.316 2.316 0 0 0-2.323 2.307L4.497 12Zm11.04-.001a1.513 1.513 0 0 1 1.518-1.506c.838 0 1.516.675 1.516 1.507a1.513 1.513 0 0 1-1.518 1.506c-.402 0-.788-.159-1.072-.441a1.5 1.5 0 0 1-.444-1.066ZM14.73 12c0 .933.566 1.774 1.434 2.132.868.357 1.868.16 2.532-.5.665-.66.864-1.653.504-2.515a2.325 2.325 0 0 0-2.147-1.425 2.316 2.316 0 0 0-2.323 2.307V12Z"/></symbol><symbol id="b-vivo" viewBox="0 8.852 24 6.295"><path d="M19.604 14.101c-1.159 0-1.262-.95-1.262-1.24 0-.29.103-1.242 1.262-1.242h2.062c1.16 0 1.263.951 1.263 1.242 0 .29-.104 1.24-1.263 1.24m-2.062-3.527c-2.142 0-2.333 1.752-2.333 2.287 0 .535.19 2.286 2.333 2.286h2.062c2.143 0 2.334-1.751 2.334-2.286 0-.535-.19-2.287-2.334-2.287m-5.477.107c-.286 0-.345.05-.456.213-.11.164-2.022 3.082-2.022 3.082-.06.09-.126.126-.206.126-.08 0-.145-.036-.206-.126 0 0-1.912-2.918-2.022-3.082-.11-.164-.17-.213-.456-.213h-.668c-.154 0-.224.12-.127.267l2.283 3.467c.354.521.614.732 1.196.732s.842-.21 1.196-.732l2.284-3.467c.096-.146.026-.267-.128-.267m-8.876.284c0-.203.08-.284.283-.284h.505c.203 0 .283.08.283.283v3.9c0 .202-.08.283-.283.283h-.505c-.203 0-.283-.08-.283-.283zm-1.769-.285c-.287 0-.346.05-.456.213-.11.164-2.022 3.082-2.022 3.082-.061.09-.126.126-.206.126-.08 0-.145-.036-.206-.126 0 0-1.912-2.918-2.023-3.082-.11-.164-.169-.213-.455-.213H.175c-.171 0-.224.12-.127.267l2.283 3.467c.355.521.615.732 1.197.732.582 0 .842-.21 1.196-.732l2.283-3.467c.097-.146.044-.267-.127-.267m1.055-.893c-.165-.164-.165-.295 0-.46l.351-.351c.165-.165.296-.165.46 0l.352.351c.165.165.165.296 0 .46l-.352.352c-.164.165-.295.165-.46 0z"/></symbol><symbol id="b-lenovo" viewBox="0 7.997 24 8.006"><path d="M21.044 12.288c0 .5-.343.867-.815.867-.464 0-.827-.38-.827-.867 0-.51.343-.868.815-.868.464 0 .827.381.827.868zm-14.305-.92a.787.787 0 0 0-.651.307.991.991 0 0 0-.172.738l1.479-.614a.708.708 0 0 0-.656-.43zm6.963.052c-.472 0-.816.358-.816.868 0 .486.364.867.828.867.472 0 .815-.368.815-.867 0-.487-.363-.868-.827-.868zM24 7.997v8.006H0V7.997h24zM5.01 13.05H3.088V9.825H2.23v4.003h2.78v-.777zm1.137-.094l2.163-.897a1.667 1.667 0 0 0-.37-.86c-.284-.33-.704-.505-1.216-.505-.931 0-1.633.686-1.633 1.593 0 .93.704 1.593 1.726 1.593.572 0 1.158-.272 1.432-.589l-.535-.411c-.357.264-.56.326-.885.326-.292 0-.52-.09-.682-.25zm5.57-1.039c0-.709-.507-1.223-1.252-1.223a1.28 1.28 0 0 0-1.005.494v-.442h-.846v3.081h.846v-1.753c0-.316.245-.651.698-.651.35 0 .712.243.712.651v1.753h.847v-1.91zm3.647.37c0-.904-.725-1.593-1.65-1.593-.933 0-1.663.7-1.663 1.593 0 .903.726 1.592 1.651 1.592.932 0 1.662-.7 1.662-1.592zm2.066 1.54l1.268-3.081h-.967l-.765 2.099-.765-2.1h-.966l1.268 3.081h.927zm4.449-1.54c0-.904-.725-1.593-1.65-1.593-.932 0-1.662.7-1.662 1.593 0 .903.725 1.592 1.65 1.592.932 0 1.662-.7 1.662-1.592z"/></symbol></svg>
+  <a href="#contenido" class="saltar">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="ancho cabecera__fila">
+      <a href="#inicio" class="nombre"><img src="img/logo-circulo-96.webp" alt="" width="44" height="44"><span>Tecnology Glass</span></a>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#inicio">Reparaciones</a>
+        <a href="#equipos">Equipos</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
       </nav>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="#cotizador" class="boton boton--claro cabecera__cta">Cotizar</a>
+      <button class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu">Menú</button>
     </div>
   </header>
 
   <main id="contenido">
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" id="inicio">
-      <div class="circuit" aria-hidden="true"></div>
-      <svg class="hero__circuits" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path class="trace" d="M0 110 H150 L200 160 H360"/>
-        <path class="trace" d="M300 0 V40 L350 90 H520"/>
-        <path class="trace" d="M0 380 H50 L80 410 H100"/>
-        <path class="trace" d="M0 600 H40 L70 630 H90"/>
-        <path class="trace" d="M0 840 H220 L270 790 H420"/>
-        <path class="trace" d="M110 900 V860 L160 810 H230"/>
-        <path class="trace" d="M1440 200 H1260 L1200 260 H1020"/>
-        <path class="trace" d="M1440 330 H1320 L1270 380 H1140 L1100 420 H970"/>
-        <path class="trace" d="M1440 520 H1220 L1160 460 H1050"/>
-        <path class="trace" d="M1440 690 H1280 L1220 750 H1080 L1040 790"/>
-        <path class="trace" d="M1370 900 V790 L1310 730 H1170"/>
-        <path class="trace" d="M1180 0 V90 L1120 150 H1010"/>
-        <path class="pulse" d="M0 110 H150 L200 160 H360" pathLength="1000" style="--dur:3.2s;--delay:-0.0s"/>
-        <path class="pulse" d="M300 0 V40 L350 90 H520" pathLength="1000" style="--dur:3.8s;--delay:-0.9s"/>
-        <path class="pulse" d="M0 380 H50 L80 410 H100" pathLength="1000" style="--dur:4.3s;--delay:-1.8s"/>
-        <path class="pulse" d="M0 600 H40 L70 630 H90" pathLength="1000" style="--dur:4.9s;--delay:-2.7s"/>
-        <path class="pulse" d="M0 840 H220 L270 790 H420" pathLength="1000" style="--dur:5.4s;--delay:-3.6s"/>
-        <path class="pulse" d="M110 900 V860 L160 810 H230" pathLength="1000" style="--dur:3.4s;--delay:-0.5s"/>
-        <path class="pulse" d="M1440 200 H1260 L1200 260 H1020" pathLength="1000" style="--dur:3.9s;--delay:-1.4s"/>
-        <path class="pulse" d="M1440 330 H1320 L1270 380 H1140 L1100 420 H970" pathLength="1000" style="--dur:4.5s;--delay:-2.3s"/>
-        <path class="pulse" d="M1440 520 H1220 L1160 460 H1050" pathLength="1000" style="--dur:5.0s;--delay:-3.2s"/>
-        <path class="pulse" d="M1440 690 H1280 L1220 750 H1080 L1040 790" pathLength="1000" style="--dur:5.6s;--delay:-0.1s"/>
-        <path class="pulse" d="M1370 900 V790 L1310 730 H1170" pathLength="1000" style="--dur:3.5s;--delay:-1.0s"/>
-        <path class="pulse" d="M1180 0 V90 L1120 150 H1010" pathLength="1000" style="--dur:4.1s;--delay:-1.9s"/>
-        <circle class="node" cx="360" cy="160" r="4"/>
-        <circle class="node" cx="520" cy="90" r="4"/>
-        <circle class="node" cx="100" cy="410" r="4"/>
-        <circle class="node" cx="90" cy="630" r="4"/>
-        <circle class="node" cx="420" cy="790" r="4"/>
-        <circle class="node" cx="230" cy="810" r="4"/>
-        <circle class="node" cx="1020" cy="260" r="4"/>
-        <circle class="node" cx="970" cy="420" r="4"/>
-        <circle class="node" cx="1050" cy="460" r="4"/>
-        <circle class="node" cx="1040" cy="790" r="4"/>
-        <circle class="node" cx="1170" cy="730" r="4"/>
-        <circle class="node" cx="1010" cy="150" r="4"/>
-      </svg>
-      <div class="container hero__inner">
-        <div class="hero__content">
-          <p class="hero__status intro" style="--d:.05s"><span class="status" data-status hidden></span></p>
-          <h1 class="hero__title split">Celulares, tablets y reparaciones</h1>
-          <p class="hero__subtitle intro" style="--d:.5s">
-            Cambiamos pantallas, baterías y puertos de carga con repuestos de calidad y garantía.
-            También vendemos equipos y accesorios. Cotiza por WhatsApp en minutos.
-          </p>
-          <div class="hero__actions intro" style="--d:.65s">
-            <a href="#cotizador" class="btn btn--primary">Cotizar reparación</a>
-            <a href="#ofertas" class="btn btn--ghost">Ver ofertas</a>
-          </div>
-          <ul class="hero__chips intro" style="--d:.8s">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Diagnóstico sin costo</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Garantía en reparaciones</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Repuestos de calidad</li>
-          </ul>
+    <section class="inicio" id="inicio">
+      <div class="ancho inicio__fila">
+        <div class="inicio__texto">
+          <h1>Reparamos tu celular pieza por pieza</h1>
+          <p class="inicio__bajada">Toca la parte que falla y pide el precio. También vendemos celulares, tablets y accesorios.</p>
+          <div class="piezas" id="piezas" role="group" aria-label="Partes del celular"></div>
+          <div class="pieza-detalle" id="piezaDetalle" aria-live="polite"></div>
         </div>
-
-        <div class="hero__visual intro" style="--d:.25s">
-          <div class="phone" id="heroPhone" role="img" aria-label="Animación: una pantalla rota queda como nueva y luego aparece un chat para cotizar por WhatsApp">
-            <span class="phone__btn phone__btn--1"></span><span class="phone__btn phone__btn--2"></span><span class="phone__btn phone__btn--3"></span>
-            <div class="phone__screen">
-              <span class="phone__island"></span>
-              <div class="lock">
-                <img src="img/logo-tecnology-glass-480.webp" alt="" class="lock__wall" width="480" height="480" fetchpriority="high">
-                <p class="lock__time" id="lockTime">9:41</p>
-                <p class="lock__date" id="lockDate">Tecnology Glass</p>
-              </div>
-              <svg class="cracks" viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M34 70 L12 40 L4 30" pathLength="1" style="--k:0"/>
-            <path d="M34 70 L50 22 L56 0" pathLength="1" style="--k:1"/>
-            <path d="M34 70 L82 46 L100 40" pathLength="1" style="--k:2"/>
-            <path d="M34 70 L92 104 L100 110" pathLength="1" style="--k:3"/>
-            <path d="M34 70 L60 140 L68 178 L72 200" pathLength="1" style="--k:4"/>
-            <path d="M34 70 L20 128 L10 170 L6 200" pathLength="1" style="--k:5"/>
-            <path d="M34 70 L0 88" pathLength="1" style="--k:6"/>
-            <path d="M12 40 L24 34 M50 22 L62 32 M82 46 L78 64 M92 104 L74 112 M60 140 L44 150 M20 128 L34 116" pathLength="1" style="--k:7"/>
-            <path d="M26 60 L42 58 L46 74 L36 84 L24 78 Z" pathLength="1" style="--k:8"/>
-              </svg>
-              <span class="glass-sweep" aria-hidden="true"></span>
-              <div class="chat" aria-hidden="true">
-                <div class="chat__head">
-                  <img src="img/logo-circulo-96.webp" alt="" width="40" height="40">
-                  <div><strong>Tecnology Glass</strong><small>en línea</small></div>
-                </div>
-                <div class="chat__body">
-                  <p class="msg msg--out" style="--t:.3s">Hola, se me partió la pantalla del Galaxy A54. ¿Cuánto vale el cambio?</p>
-                  <p class="msg msg--typing" style="--t:1.3s"><span></span><span></span><span></span></p>
-                  <p class="msg msg--in" style="--t:2.6s">¡Hola! Ya te enviamos el precio. Si te queda bien, agendamos tu cita para hoy.</p>
-                  <p class="msg msg--out" style="--t:4s">Perfecto, ¿a las 3:00 p. m.?</p>
-                  <p class="msg msg--in" style="--t:5.2s">Listo, te esperamos a las 3:00 p. m.</p>
-                </div>
-                <p class="chat__input">Escribe un mensaje</p>
-              </div>
-            </div>
-          </div>
-          <span class="phone__floor" aria-hidden="true"></span>
-          <button type="button" class="phone__replay" id="phoneReplay" hidden>Ver otra vez</button>
-        </div>
-      </div>
-      <a href="#ofertas" class="scroll-hint" aria-label="Bajar a ofertas"><span></span></a>
-    </section>
-
-    <!-- ===================== MARCAS ===================== -->
-    <section class="brands" aria-label="Marcas que trabajamos">
-      <p class="brands__label">Trabajamos con todas las marcas</p>
-      <div class="marquee">
-        <ul class="marquee__track"><li><svg class="brand-logo brand-logo--icon" style="--ar:0.81" role="img" aria-label="Apple"><use href="#b-apple"/></svg></li><li><svg class="brand-logo brand-logo--wide" style="--ar:6.54" role="img" aria-label="Samsung"><use href="#b-samsung"/></svg></li><li><svg class="brand-logo brand-logo--icon" style="--ar:1.00" role="img" aria-label="Xiaomi"><use href="#b-xiaomi"/></svg></li><li><svg class="brand-logo brand-logo--icon" style="--ar:1.00" role="img" aria-label="Motorola"><use href="#b-motorola"/></svg></li><li><svg class="brand-logo brand-logo--icon" style="--ar:1.33" role="img" aria-label="Huawei"><use href="#b-huawei"/></svg></li><li><svg class="brand-logo brand-logo--wide" style="--ar:4.21" role="img" aria-label="Oppo"><use href="#b-oppo"/></svg></li><li><svg class="brand-logo brand-logo--wide" style="--ar:5.20" role="img" aria-label="Honor"><use href="#b-honor"/></svg></li><li><span class="brand-word" role="img" aria-label="Realme">realme</span></li><li><svg class="brand-logo brand-logo--wide" style="--ar:3.81" role="img" aria-label="vivo"><use href="#b-vivo"/></svg></li><li><svg class="brand-logo brand-logo--wide" style="--ar:3.00" role="img" aria-label="Lenovo"><use href="#b-lenovo"/></svg></li></ul>
-        <ul class="marquee__track" aria-hidden="true"><li><svg class="brand-logo brand-logo--icon" style="--ar:0.81" aria-hidden="true"><use href="#b-apple"/></svg></li><li><svg class="brand-logo brand-logo--wide" style="--ar:6.54" aria-hidden="true"><use href="#b-samsung"/></svg></li><li><svg class="brand-logo brand-logo--icon" style="--ar:1.00" aria-hidden="true"><use href="#b-xiaomi"/></svg></li><li><svg class="brand-logo brand-logo--icon" style="--ar:1.00" aria-hidden="true"><use href="#b-motorola"/></svg></li><li><svg class="brand-logo brand-logo--icon" style="--ar:1.33" aria-hidden="true"><use href="#b-huawei"/></svg></li><li><svg class="brand-logo brand-logo--wide" style="--ar:4.21" aria-hidden="true"><use href="#b-oppo"/></svg></li><li><svg class="brand-logo brand-logo--wide" style="--ar:5.20" aria-hidden="true"><use href="#b-honor"/></svg></li><li><span class="brand-word">realme</span></li><li><svg class="brand-logo brand-logo--wide" style="--ar:3.81" aria-hidden="true"><use href="#b-vivo"/></svg></li><li><svg class="brand-logo brand-logo--wide" style="--ar:3.00" aria-hidden="true"><use href="#b-lenovo"/></svg></li></ul>
+        <div class="despiece" id="despiece" aria-hidden="true"></div>
       </div>
     </section>
 
-    <!-- ===================== OFERTAS ===================== -->
-    <section class="section section--offers" id="ofertas">
-      <div class="offers__bg" aria-hidden="true"></div>
-      <div class="container">
-        <div class="offers__head reveal">
-          <div>
-            <h2 class="section__title">Aprovecha antes de que se acaben</h2>
-            <p class="section__subtitle">Promociones en equipos, reparaciones y accesorios.</p>
-          </div>
-          <div class="countdown" aria-label="Tiempo restante de las ofertas">
-            <p class="countdown__label">Terminan en</p>
-            <div class="countdown__grid" id="countdown">
-              <div><span data-cd="d">00</span><small>días</small></div>
-              <div><span data-cd="h">00</span><small>horas</small></div>
-              <div><span data-cd="m">00</span><small>min</small></div>
-              <div><span data-cd="s">00</span><small>seg</small></div>
-            </div>
+    <section class="marcas" aria-label="Marcas que reparamos y vendemos">
+      <div class="marcas__cinta"><ul><li><svg width="24" height="30" role="img" aria-label="Apple"><use href="#b-apple"/></svg></li><li><svg width="124" height="19" role="img" aria-label="Samsung"><use href="#b-samsung"/></svg></li><li><svg width="30" height="30" role="img" aria-label="Xiaomi"><use href="#b-xiaomi"/></svg></li><li><svg width="30" height="30" role="img" aria-label="Motorola"><use href="#b-motorola"/></svg></li><li><svg width="40" height="30" role="img" aria-label="Huawei"><use href="#b-huawei"/></svg></li><li><svg width="80" height="19" role="img" aria-label="Oppo"><use href="#b-oppo"/></svg></li><li><svg width="99" height="19" role="img" aria-label="Honor"><use href="#b-honor"/></svg></li><li><span class="marca-texto">realme</span></li><li><svg width="72" height="19" role="img" aria-label="Vivo"><use href="#b-vivo"/></svg></li><li><svg width="57" height="19" role="img" aria-label="Lenovo"><use href="#b-lenovo"/></svg></li></ul><ul aria-hidden="true"><li><svg width="24" height="30" ><use href="#b-apple"/></svg></li><li><svg width="124" height="19" ><use href="#b-samsung"/></svg></li><li><svg width="30" height="30" ><use href="#b-xiaomi"/></svg></li><li><svg width="30" height="30" ><use href="#b-motorola"/></svg></li><li><svg width="40" height="30" ><use href="#b-huawei"/></svg></li><li><svg width="80" height="19" ><use href="#b-oppo"/></svg></li><li><svg width="99" height="19" ><use href="#b-honor"/></svg></li><li><span class="marca-texto">realme</span></li><li><svg width="72" height="19" ><use href="#b-vivo"/></svg></li><li><svg width="57" height="19" ><use href="#b-lenovo"/></svg></li></ul></div>
+    </section>
+
+    <section class="franja" id="equipos">
+      <div class="ancho dos-columnas">
+        <div class="columna-fija">
+          <h2>Equipos en venta</h2>
+          <p>Celulares y tablets probados y con garantía. Dinos qué buscas y te confirmamos modelos, colores y precio.</p>
+          <div class="filtro" role="group" aria-label="Filtrar equipos">
+            <button type="button" aria-pressed="true" data-filtro="todos">Todos</button>
+            <button type="button" aria-pressed="false" data-filtro="celular">Celulares</button>
+            <button type="button" aria-pressed="false" data-filtro="tablet">Tablets</button>
           </div>
         </div>
-        <!-- Las ofertas se generan desde la lista OFERTAS en js/main.js -->
-        <div class="offers" id="offerGrid"></div>
-        <p class="offers__note">* Precios en pesos colombianos, sujetos a cambio y disponibilidad. Hasta agotar existencias.</p>
+        <ul class="catalogo" id="catalogo"></ul>
+      </div>
+      <div class="ancho accesorios" id="accesorios">
+        <h3>Accesorios para protegerlo y cargarlo</h3>
+        <dl><div><dt>Vidrio templado</dt><dd>Transparente, de privacidad y cerámico. Lo instalamos al momento.</dd></div><div><dt>Forros y estuches</dt><dd>Antigolpes, de silicona y transparentes.</dd></div><div><dt>Cargadores y cables</dt><dd>De carga rápida, para todas las marcas.</dd></div><div><dt>Audífonos</dt><dd>Con cable e inalámbricos.</dd></div><div><dt>Baterías portátiles</dt><dd>Para cargar fuera de casa.</dd></div><div><dt>Memorias</dt><dd>Micro SD y USB.</dd></div></dl>
       </div>
     </section>
 
-    <!-- ===================== PRODUCTOS ===================== -->
-    <section class="section theme-light" id="productos">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">Celulares y tablets</h2>
-          <p class="section__subtitle">Equipos nuevos y garantizados. Pregunta por disponibilidad, colores y precio.</p>
-        </div>
-
-        <div class="filters reveal" role="tablist" aria-label="Filtrar productos">
-          <button class="filter is-active" data-filter="todos" role="tab" aria-selected="true">Todos</button>
-          <button class="filter" data-filter="celular" role="tab" aria-selected="false">Celulares</button>
-          <button class="filter" data-filter="tablet" role="tab" aria-selected="false">Tablets</button>
-        </div>
-
-        <!-- Las tarjetas se generan desde la lista PRODUCTOS en js/main.js -->
-        <div class="products" id="productGrid" aria-live="polite"></div>
-        <noscript><p class="section__subtitle">Activa JavaScript para ver el catálogo, o escríbenos por WhatsApp.</p></noscript>
+    <section class="franja franja--cobalto" id="ofertas">
+      <div class="ancho">
+        <h2>Ofertas del mes</h2>
+        <ul class="ofertas" id="ofertasLista"></ul>
+        <p class="nota" id="ofertasNota"></p>
       </div>
     </section>
 
-    <!-- ===================== SERVICIO TÉCNICO ===================== -->
-    <section class="section section--dark" id="servicio-tecnico">
-      <div class="circuit circuit--soft" aria-hidden="true"></div>
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">Reparamos tu celular</h2>
-          <p class="section__subtitle">Técnicos especializados, repuestos de calidad y garantía en cada trabajo.</p>
-        </div>
-
-        <div class="services">
-          <article class="service reveal">
-            <div class="service__icon"><svg class="ico" aria-hidden="true"><use href="#i-screen"/></svg></div>
-            <h3>Cambio de pantalla</h3>
-            <p>Pantalla rota, táctil que no responde o manchas en el display.</p>
-          </article>
-          <article class="service reveal">
-            <div class="service__icon"><svg class="ico" aria-hidden="true"><use href="#i-battery"/></svg></div>
-            <h3>Cambio de batería</h3>
-            <p>Si se descarga rápido, se apaga sola o está inflada.</p>
-          </article>
-          <article class="service reveal">
-            <div class="service__icon"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg></div>
-            <h3>Puerto de carga</h3>
-            <p>No carga, carga lento o hay que mover el cable.</p>
-          </article>
-          <article class="service reveal">
-            <div class="service__icon"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg></div>
-            <h3>Cámaras</h3>
-            <p>Cámara borrosa, lente roto o que no enfoca.</p>
-          </article>
-          <article class="service reveal">
-            <div class="service__icon"><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg></div>
-            <h3>Daño por líquidos</h3>
-            <p>Limpieza y recuperación de equipos mojados.</p>
-          </article>
-          <article class="service reveal">
-            <div class="service__icon"><svg class="ico" aria-hidden="true"><use href="#i-chip"/></svg></div>
-            <h3>Software</h3>
-            <p>Lentitud, fallas del sistema, actualizaciones y respaldo de información.</p>
-          </article>
-          <article class="service reveal">
-            <div class="service__icon"><svg class="ico" aria-hidden="true"><use href="#i-speaker"/></svg></div>
-            <h3>Audio y botones</h3>
-            <p>Parlante, micrófono, botones de volumen y encendido.</p>
-          </article>
-          <article class="service reveal">
-            <div class="service__icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></div>
-            <h3>Vidrio templado</h3>
-            <p>Protege tu pantalla con vidrio templado instalado al momento.</p>
-          </article>
-        </div>
-
-        <!-- Proceso de reparación -->
-        <div class="process reveal">
-          <h3 class="process__title">¿Cómo funciona?</h3>
-          <ol class="steps">
-            <li class="step"><span class="step__num">1</span><h4>Nos cuentas</h4><p>Escríbenos o tráenos tu equipo.</p></li>
-            <li class="step"><span class="step__num">2</span><h4>Diagnóstico</h4><p>Revisamos la falla y te damos el precio.</p></li>
-            <li class="step"><span class="step__num">3</span><h4>Reparamos</h4><p>Solo si aceptas, con repuestos de calidad.</p></li>
-            <li class="step"><span class="step__num">4</span><h4>Entregamos</h4><p>Probado y con garantía.</p></li>
+    <section class="franja franja--acero" id="cotizar">
+      <div class="ancho dos-columnas">
+        <div class="columna-fija">
+          <h2>Cotiza o agenda tu reparación</h2>
+          <ol class="pasos">
+            <li><strong>Nos cuentas la falla.</strong> Por aquí o trayendo el equipo.</li>
+            <li><strong>Lo revisamos.</strong> Te decimos qué tiene y cuánto vale.</li>
+            <li><strong>Lo reparamos.</strong> Solo si apruebas el precio.</li>
+            <li><strong>Lo entregamos probado.</strong> Con la garantía por escrito.</li>
           </ol>
-          <a href="#" class="btn btn--primary" data-whatsapp="Hola Tecnology Glass, quiero cotizar una reparación. Mi equipo es: ">Cotizar mi reparación</a>
         </div>
-
-        <div class="panel reveal" id="cotizar">
-          <div class="panel__tabs" role="tablist" aria-label="Cotizar o agendar">
-            <button type="button" class="panel__tab is-active" role="tab" id="tab-cotizar" aria-controls="cotizador" aria-selected="true"><svg class="ico" aria-hidden="true"><use href="#i-wrench"/></svg> Cotizar<span class="hide-sm">&nbsp;reparación</span></button>
-            <button type="button" class="panel__tab" role="tab" id="tab-agendar" aria-controls="agendar" aria-selected="false" tabindex="-1"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg> Agendar cita</button>
+        <div class="panel">
+          <div class="pestanas" role="tablist" aria-label="Cotizar o agendar">
+            <button type="button" role="tab" id="tab-cotizador" aria-controls="cotizador" aria-selected="true">Cotizar</button>
+            <button type="button" role="tab" id="tab-agendar" aria-controls="agendar" aria-selected="false" tabindex="-1">Agendar cita</button>
           </div>
-        <!-- Cotizador de reparación -->
-        <div class="quote" id="cotizador" role="tabpanel" aria-labelledby="tab-cotizar">
-          <div class="quote__intro">
-            <h3 class="quote__title">Cotiza tu reparación en 30 segundos</h3>
-            <p>Elige tu equipo y la falla. Te enviamos el precio por WhatsApp.</p>
-          </div>
-
-          <form class="quote__form" id="quoteForm">
-            <fieldset class="quote__group">
-              <legend><span class="quote__step">1</span> Tipo de equipo</legend>
-              <div class="chips" data-name="tipo" data-single>
-                <button type="button" class="chip is-selected" data-value="Celular">Celular</button>
-                <button type="button" class="chip" data-value="Tablet">Tablet</button>
-              </div>
-            </fieldset>
-
-            <fieldset class="quote__group">
-              <legend><span class="quote__step">2</span> Marca</legend>
-              <div class="chips" data-name="marca" data-single>
-                <button type="button" class="chip" data-value="Apple">Apple</button>
-                <button type="button" class="chip" data-value="Samsung">Samsung</button>
-                <button type="button" class="chip" data-value="Xiaomi">Xiaomi</button>
-                <button type="button" class="chip" data-value="Motorola">Motorola</button>
-                <button type="button" class="chip" data-value="Huawei">Huawei</button>
-                <button type="button" class="chip" data-value="Otra">Otra</button>
-              </div>
-            </fieldset>
-
-            <fieldset class="quote__group">
-              <legend><span class="quote__step">3</span> ¿Qué le pasa? <small>(puedes elegir varias)</small></legend>
-              <div class="chips" data-name="falla">
-                <button type="button" class="chip" data-value="Pantalla rota">Pantalla rota</button>
-                <button type="button" class="chip" data-value="Batería">Batería</button>
-                <button type="button" class="chip" data-value="No carga">No carga</button>
-                <button type="button" class="chip" data-value="Cámara">Cámara</button>
-                <button type="button" class="chip" data-value="Se mojó">Se mojó</button>
-                <button type="button" class="chip" data-value="Software / lento">Software / lento</button>
-                <button type="button" class="chip" data-value="Audio / botones">Audio / botones</button>
-                <button type="button" class="chip" data-value="Otra falla">Otra</button>
-              </div>
-            </fieldset>
-
-            <label class="field quote__group">
-              <span><span class="quote__step">4</span> Modelo (opcional)</span>
-              <input type="text" name="modelo" placeholder="Ej.: iPhone 12, Galaxy A34…">
-            </label>
-
-            <div class="quote__summary">
-              <p class="quote__summary-text" id="quoteSummary">Elige la marca y la falla para armar tu cotización.</p>
-              <button type="submit" class="btn btn--primary" id="quoteSubmit" disabled>Pedir cotización por WhatsApp</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Agendar cita: los días y horas salen del HORARIO en js/main.js -->
-        <div class="booking" id="agendar" role="tabpanel" aria-labelledby="tab-agendar" hidden>
-          <div class="booking__intro">
-            <h3 class="quote__title">Reserva tu turno y no hagas fila</h3>
-            <p>Elige el día y la hora en que traerás tu equipo. Te confirmamos por WhatsApp.</p>
-            <ul class="booking__perks">
-              <li><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg> Atención prioritaria a la hora reservada</li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg> Diagnóstico sin costo</li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> Confirmación por WhatsApp</li>
-            </ul>
-          </div>
-
-          <form class="booking__form" id="bookingForm" novalidate>
-            <fieldset class="quote__group">
-              <legend><span class="quote__step">1</span> Elige el día</legend>
-              <div class="days" id="bookingDays" role="radiogroup" aria-label="Días disponibles"></div>
-            </fieldset>
-
-            <fieldset class="quote__group">
-              <legend><span class="quote__step">2</span> Elige la hora</legend>
-              <div class="chips slots" id="bookingSlots" role="radiogroup" aria-label="Horas disponibles">
-                <p class="slots__empty">Primero elige un día.</p>
-              </div>
-            </fieldset>
-
-            <div class="form__row">
-              <label class="field">
-                <span><span class="quote__step">3</span> Tu nombre</span>
-                <input type="text" name="nombre" required placeholder="Tu nombre" autocomplete="name">
-              </label>
-              <label class="field">
-                <span>Equipo y falla (opcional)</span>
-                <input type="text" name="equipo" placeholder="Ej.: iPhone 11, pantalla rota">
-              </label>
-            </div>
-
-            <div class="quote__summary">
-              <p class="quote__summary-text" id="bookingSummary" aria-live="polite">Elige un día y una hora.</p>
-              <button type="submit" class="btn btn--primary">Agendar por WhatsApp</button>
-            </div>
-          </form>
-        </div>
+          <div id="cotizador" role="tabpanel" aria-labelledby="tab-cotizador"><form>
+            <fieldset><legend>Equipo</legend><div class="opciones" data-name="tipo" data-single><button type="button" class="opcion" aria-pressed="true" data-value="Celular">Celular</button><button type="button" class="opcion" aria-pressed="false" data-value="Tablet">Tablet</button></div></fieldset>
+            <fieldset><legend>Marca</legend><div class="opciones" data-name="marca" data-single><button type="button" class="opcion" aria-pressed="false" data-value="Apple">Apple</button><button type="button" class="opcion" aria-pressed="false" data-value="Samsung">Samsung</button><button type="button" class="opcion" aria-pressed="false" data-value="Xiaomi">Xiaomi</button><button type="button" class="opcion" aria-pressed="false" data-value="Motorola">Motorola</button><button type="button" class="opcion" aria-pressed="false" data-value="Huawei">Huawei</button><button type="button" class="opcion" aria-pressed="false" data-value="Otra">Otra</button></div></fieldset>
+            <fieldset><legend>¿Qué le pasa? Puedes elegir varias.</legend><div class="opciones" data-name="falla"><button type="button" class="opcion" aria-pressed="false" data-value="Pantalla">Pantalla rota</button><button type="button" class="opcion" aria-pressed="false" data-value="Batería">Batería</button><button type="button" class="opcion" aria-pressed="false" data-value="Puerto de carga">No carga</button><button type="button" class="opcion" aria-pressed="false" data-value="Cámara">Cámara</button><button type="button" class="opcion" aria-pressed="false" data-value="Tapa trasera">Tapa trasera</button><button type="button" class="opcion" aria-pressed="false" data-value="Se mojó">Se mojó</button><button type="button" class="opcion" aria-pressed="false" data-value="Placa o software">No enciende o va lento</button><button type="button" class="opcion" aria-pressed="false" data-value="Audio o botones">Audio o botones</button></div></fieldset>
+            <label class="campo">Modelo, si lo sabes<input type="text" name="modelo" id="cotModelo" placeholder="Galaxy A54" autocomplete="off"></label>
+            <p class="resumen" id="cotResumen" aria-live="polite"></p>
+            <button type="submit" class="boton">Pedir cotización</button>
+          </form></div>
+          <div id="agendar" role="tabpanel" aria-labelledby="tab-agendar" hidden><form novalidate>
+            <fieldset><legend>Día</legend><div class="dias" id="dias"></div></fieldset>
+            <fieldset><legend>Hora</legend><div class="opciones" id="horas"><p class="ayuda">Elige primero un día.</p></div></fieldset>
+            <label class="campo">Tu nombre<input type="text" name="nombre" id="citaNombre" autocomplete="name"></label>
+            <label class="campo">Equipo y falla<input type="text" name="equipo" id="citaEquipo" placeholder="iPhone 11, no carga"></label>
+            <p class="resumen" id="citaResumen" aria-live="polite"></p>
+            <button type="submit" class="boton">Agendar cita</button>
+          </form></div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== ANTES Y DESPUÉS ===================== -->
-    <section class="section theme-light" id="antes-despues">
-      <div class="container ba-wrap">
-        <div class="ba-wrap__content reveal">
-          <h2 class="section__title">De pantalla rota a como nueva</h2>
-          <p>Desliza para ver la diferencia. Cambiamos pantallas de celulares y tablets
-            con repuestos de calidad, y te lo entregamos probado.</p>
-          <ul class="checklist">
-            <li>Táctil y brillo como de fábrica</li>
-            <li>Instalación de vidrio templado opcional</li>
-            <li>Garantía en la pantalla</li>
-          </ul>
-          <a href="#cotizador" class="btn btn--primary">Cotizar cambio de pantalla</a>
-        </div>
+    <section class="franja" id="opiniones" hidden>
+      <div class="ancho"><h2>Lo que dicen los clientes</h2><ul class="opiniones" id="opinionesLista"></ul></div>
+    </section>
 
-        <div class="ba-phone reveal">
-          <div class="ba" id="beforeAfter" style="--pos: 50%">
-            <div class="ba__layer ba__after">
-              <img src="img/logo-tecnology-glass-480.webp" alt="" loading="lazy" width="480" height="480">
-            </div>
-            <div class="ba__layer ba__before" aria-hidden="true">
-              <img src="img/logo-tecnology-glass-480.webp" alt="" loading="lazy" width="480" height="480">
-              <svg class="ba__cracks" viewBox="0 0 100 200" preserveAspectRatio="none">
-                <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M34 62 L10 30 L4 22" stroke-width=".7"/>
-                  <path d="M34 62 L48 18 L52 0" stroke-width=".6"/>
-                  <path d="M34 62 L80 40 L100 34" stroke-width=".7"/>
-                  <path d="M34 62 L92 96 L100 101" stroke-width=".6"/>
-                  <path d="M34 62 L60 130 L70 170 L74 200" stroke-width=".8"/>
-                  <path d="M34 62 L20 120 L12 160 L8 200" stroke-width=".6"/>
-                  <path d="M34 62 L0 80" stroke-width=".6"/>
-                  <path d="M10 30 L22 26 M48 18 L60 28 M80 40 L76 58 M92 96 L74 104 M60 130 L44 140 M20 120 L32 108 L44 112" stroke-width=".35" opacity=".8"/>
-                  <path d="M26 52 L42 50 L46 66 L36 76 L24 70 Z" stroke-width=".5"/>
-                  <path d="M18 44 L52 40 L58 74 L40 90 L16 82 Z" stroke-width=".3" opacity=".7"/>
-                </g>
-                <circle cx="34" cy="62" r="3.5" fill="#fff" opacity=".85"/>
-              </svg>
-            </div>
-            <span class="ba__label ba__label--before">Antes</span>
-            <span class="ba__label ba__label--after">Después</span>
-            <div class="ba__handle" aria-hidden="true"><span>⟷</span></div>
-            <input type="range" min="0" max="100" value="50" class="ba__range" id="baRange" aria-label="Deslizar para comparar antes y después">
-          </div>
-        </div>
+    <section class="franja" id="preguntas">
+      <div class="ancho dos-columnas">
+        <div class="columna-fija"><h2>Preguntas frecuentes</h2><p>Si no encuentras la tuya, <a href="#contacto">escríbenos</a>.</p></div>
+        <div class="preguntas"><details name="faq"><summary>¿Cuánto se demora una reparación?</summary><div><p>Depende de la falla y de si tenemos el repuesto. Te damos el tiempo exacto junto con el precio, antes de empezar.</p></div></details><details name="faq"><summary>¿El diagnóstico tiene costo?</summary><div><p>No. Revisamos el equipo, te decimos qué tiene y cuánto vale el arreglo. Tú decides si lo reparamos.</p></div></details><details name="faq"><summary>¿Las reparaciones tienen garantía?</summary><div><p>Sí, sobre el repuesto y la mano de obra. El tiempo queda escrito en tu orden de servicio. <a href="garantia.html">Lee las condiciones</a>.</p></div></details><details name="faq"><summary>¿Pierdo mis fotos al reparar el celular?</summary><div><p>En la mayoría de los arreglos no se borra nada. Aun así, haz una copia de seguridad antes de traerlo. Si no sabes cómo, te ayudamos.</p></div></details><details name="faq"><summary>Se me mojó el celular, ¿qué hago?</summary><div><p>Apágalo de inmediato y no lo conectes al cargador. No uses arroz ni secador. Quítale el forro y tráelo cuanto antes para limpiarlo por dentro.</p></div></details><details name="faq"><summary>¿Cómo hago para que la batería dure más años?</summary><div><p>Activa la carga optimizada, evita cargarlo al sol o debajo de la almohada y usa cargadores certificados. No esperes a que llegue a cero.</p></div></details><details name="faq"><summary>¿Qué medios de pago reciben?</summary><div><p>Efectivo y transferencia. Pregúntanos por otras opciones al cotizar.</p></div></details></div>
       </div>
     </section>
 
-    <!-- ===================== GALERÍA ===================== -->
-    <!-- Las tarjetas salen de la lista TRABAJOS en js/main.js. Agrega fotos reales con el campo "imagen". -->
-    <section class="section section--gallery" id="galeria">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">Lo que reparamos</h2>
-          <p class="section__subtitle">Pantallas, baterías, cámaras y más. Toca una imagen para verla en grande.</p>
-        </div>
-        <div class="gallery" id="galleryGrid"></div>
-      </div>
-    </section>
-
-    <!-- ===================== ACCESORIOS ===================== -->
-    <section class="section theme-light" id="accesorios">
-      <div class="container accessories">
-        <div class="accessories__content reveal">
-          <h2 class="section__title">Protege tu equipo desde el primer día</h2>
-          <p>Vidrios templados, forros, cargadores y más para celulares y tablets.
-            Te instalamos el vidrio templado al momento.</p>
-          <a href="#" class="btn btn--primary" data-whatsapp="Hola, quiero información sobre vidrios templados y accesorios.">Ver accesorios disponibles</a>
-        </div>
-        <ul class="accessories__grid">
-          <li class="acc reveal"><span class="acc__icon"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><strong>Vidrio templado</strong><small>Normal, 9D, privacidad y cerámico</small></li>
-          <li class="acc reveal"><span class="acc__icon"><svg class="ico" aria-hidden="true"><use href="#i-case"/></svg></span><strong>Forros y estuches</strong><small>Antigolpes, silicona y transparentes</small></li>
-          <li class="acc reveal"><span class="acc__icon"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span><strong>Cargadores</strong><small>Carga rápida y cables originales</small></li>
-          <li class="acc reveal"><span class="acc__icon"><svg class="ico" aria-hidden="true"><use href="#i-headphones"/></svg></span><strong>Audífonos</strong><small>Con cable e inalámbricos</small></li>
-          <li class="acc reveal"><span class="acc__icon"><svg class="ico" aria-hidden="true"><use href="#i-powerbank"/></svg></span><strong>Power banks</strong><small>Batería extra para el día</small></li>
-          <li class="acc reveal"><span class="acc__icon"><svg class="ico" aria-hidden="true"><use href="#i-sd"/></svg></span><strong>Memorias</strong><small>Micro SD y USB</small></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===================== CONSEJOS ===================== -->
-    <section class="section section--tips" id="consejos">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">Cuida tu celular como un experto</h2>
-          <p class="section__subtitle">Pasa el mouse o toca cada tarjeta para ver los consejos de nuestros técnicos.</p>
-        </div>
-        <div class="tips">
-          <article class="tip reveal">
-            <button type="button" class="tip__inner" aria-expanded="false">
-              <span class="tip__face tip__front">
-                <span class="tip__icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-battery"/></svg></span>
-                <span class="tip__title">Batería</span>
-                <span class="tip__teaser">Haz que dure más años</span>
-                <span class="tip__hint">Ver consejos <svg class="ico" aria-hidden="true"><use href="#i-flip"/></svg></span>
-              </span>
-              <span class="tip__face tip__back">
-                <span class="tip__title">Batería</span>
-                <ul class="tip__list"><li>Activa la carga optimizada o protección de batería.</li><li>Evita el calor: no lo cargues al sol ni bajo la almohada.</li><li>Usa cargadores y cables certificados.</li><li>No esperes a que llegue a 0%: recárgalo antes.</li></ul>
-              </span>
-            </button>
-          </article>
-          <article class="tip reveal">
-            <button type="button" class="tip__inner" aria-expanded="false">
-              <span class="tip__face tip__front">
-                <span class="tip__icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
-                <span class="tip__title">Vidrio templado</span>
-                <span class="tip__teaser">La mejor inversión para tu pantalla</span>
-                <span class="tip__hint">Ver consejos <svg class="ico" aria-hidden="true"><use href="#i-flip"/></svg></span>
-              </span>
-              <span class="tip__face tip__back">
-                <span class="tip__title">Vidrio templado</span>
-                <ul class="tip__list"><li>Instálalo apenas compres el equipo.</li><li>Si se raja, cámbialo: ya cumplió su función.</li><li>Usa un forro con bordes elevados.</li><li>Protege también el lente de la cámara.</li></ul>
-              </span>
-            </button>
-          </article>
-          <article class="tip reveal">
-            <button type="button" class="tip__inner" aria-expanded="false">
-              <span class="tip__face tip__front">
-                <span class="tip__icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
-                <span class="tip__title">Limpieza</span>
-                <span class="tip__teaser">Sin rayones ni suciedad</span>
-                <span class="tip__hint">Ver consejos <svg class="ico" aria-hidden="true"><use href="#i-flip"/></svg></span>
-              </span>
-              <span class="tip__face tip__back">
-                <span class="tip__title">Limpieza</span>
-                <ul class="tip__list"><li>Apágalo antes de limpiarlo.</li><li>Usa un paño de microfibra apenas húmedo.</li><li>Evita cloro, limpiavidrios y productos abrasivos.</li><li>Limpia el puerto de carga con aire, nunca con agujas.</li></ul>
-              </span>
-            </button>
-          </article>
-          <article class="tip reveal">
-            <button type="button" class="tip__inner" aria-expanded="false">
-              <span class="tip__face tip__front">
-                <span class="tip__icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg></span>
-                <span class="tip__title">Si se moja</span>
-                <span class="tip__teaser">Actuar rápido lo salva</span>
-                <span class="tip__hint">Ver consejos <svg class="ico" aria-hidden="true"><use href="#i-flip"/></svg></span>
-              </span>
-              <span class="tip__face tip__back">
-                <span class="tip__title">Si se moja</span>
-                <ul class="tip__list"><li>Apágalo de inmediato y no lo cargues.</li><li>No lo metas en arroz ni uses secador caliente.</li><li>Sácale el forro y la bandeja de la SIM.</li><li>Tráelo cuanto antes para una limpieza interna.</li></ul>
-              </span>
-            </button>
-          </article>
-        </div>
-        <div class="tips__cta reveal">
-          <p>¿Tu equipo ya tiene alguna falla?</p>
-          <a href="#agendar" class="btn btn--primary">Agenda tu revisión</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== OPINIONES ===================== -->
-    <!-- Las opiniones se generan desde la lista OPINIONES en js/main.js. Reemplaza las de ejemplo por reales. -->
-    <section class="section theme-light" id="opiniones">
-      <div class="container">
-        <div class="section__head reveal">
-          <h2 class="section__title">Opiniones de clientes</h2>
-          <p class="section__subtitle">Tu experiencia nos importa. ¿Ya nos visitaste? Cuéntanos cómo te fue.</p>
-        </div>
-        <div class="carousel reveal" id="reviews" aria-roledescription="carrusel" aria-label="Opiniones de clientes">
-          <div class="carousel__track testimonials" id="reviewTrack" tabindex="0"></div>
-          <div class="carousel__controls">
-            <button type="button" class="carousel__btn" id="reviewPrev" aria-label="Opinión anterior">‹</button>
-            <div class="carousel__dots" id="reviewDots"></div>
-            <button type="button" class="carousel__btn" id="reviewNext" aria-label="Opinión siguiente">›</button>
-          </div>
-        </div>
-        <div class="reviews__empty reveal" id="reviewsEmpty" hidden>
-          <p>Aún no hay opiniones publicadas. Sé el primero en dejar la tuya.</p>
-        </div>
-        <div class="reviews__cta reveal">
-          <a href="#" class="btn btn--ghost" data-whatsapp="Hola Tecnology Glass, quiero dejar mi opinión sobre el servicio: "><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg> Dejar mi opinión</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
-    <section class="section section--dark" id="preguntas">
-      <div class="container faq-wrap">
-        <div class="section__head reveal">
-          <h2 class="section__title">Resolvemos tus dudas</h2>
-          <!-- Ajusta estas respuestas a las políticas reales de la tienda. -->
-          <p class="section__subtitle">Respuestas rápidas a lo que más nos preguntan.</p>
-        </div>
-        <div class="faq">
-          <details class="faq__item reveal">
-            <summary>¿Cuánto se demora una reparación?</summary>
-            <p>Muchas reparaciones, como el cambio de pantalla o de batería, se hacen el mismo día.
-              Si hay que pedir el repuesto, te avisamos el tiempo exacto antes de empezar.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>¿El diagnóstico tiene costo?</summary>
-            <p>No. Revisamos tu equipo, te decimos qué tiene y cuánto cuesta. Tú decides si lo reparamos.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>¿Las reparaciones tienen garantía?</summary>
-            <p>Sí. Todas nuestras reparaciones tienen garantía sobre el repuesto y la mano de obra.
-              Pregunta por el tiempo de garantía de tu reparación.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>¿Pierdo mis fotos y datos al reparar el celular?</summary>
-            <p>En la mayoría de reparaciones no se borra nada. Aun así, te recomendamos hacer una copia de
-              seguridad; si no sabes cómo, te ayudamos.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>¿Los celulares y tablets que venden tienen garantía?</summary>
-            <p>Sí, todos nuestros equipos se entregan probados y con garantía. Escríbenos para conocer
-              las condiciones de cada producto.</p>
-          </details>
-          <details class="faq__item reveal">
-            <summary>¿Qué medios de pago reciben?</summary>
-            <p>Efectivo, transferencia y otros medios. Escríbenos para confirmar las opciones disponibles.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== CONTACTO ===================== -->
-    <section class="section theme-light" id="contacto">
-      <div class="container contact">
-        <div class="contact__info reveal">
-          <h2 class="section__title">¿Hablamos?</h2>
+    <section class="franja franja--marino" id="contacto">
+      <div class="ancho dos-columnas">
+        <div>
+          <h2>Escríbenos</h2>
           <p>Cuéntanos qué necesitas y te respondemos por WhatsApp.</p>
-          <ul class="contact__list">
-            <!-- CAMBIA estos datos por los reales de la tienda -->
-            <li><span class="contact__icon"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><div><strong>WhatsApp</strong><small id="whatsappText">+00 000 000 0000</small></div></li>
-            <li><span class="contact__icon"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><div><strong>Dirección</strong><small>Calle 00 # 00-00, Tu ciudad</small></div></li>
-            <li><span class="contact__icon"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><div><strong>Horario</strong><small>Lun a Sáb: 9:00 a. m. – 7:00 p. m.</small></div></li>
-          </ul>
-
-          <!-- Mapa: en Google Maps busca la tienda → Compartir → Insertar un mapa,
-               copia el <iframe> y pégalo dentro de <div class="map"> en lugar del contenido de ejemplo. -->
-          <div class="map">
-            <div class="map__placeholder" aria-hidden="true">
-              <span class="map__pin"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
-            </div>
-            <div class="map__bar">
-              <div>
-                <strong>Visítanos</strong>
-                <span class="status status--inline" data-status hidden></span>
-              </div>
-              <a href="https://www.google.com/maps/search/?api=1&query=Tecnology+Glass" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">Cómo llegar</a>
-            </div>
-          </div>
+          <dl class="datos" id="contactoDatos"></dl>
         </div>
-
-        <form class="form reveal" id="contactForm" novalidate>
-          <div class="form__row">
-            <label class="field">
-              <span>Nombre</span>
-              <input type="text" name="nombre" required placeholder="Tu nombre" autocomplete="name">
-            </label>
-            <label class="field">
-              <span>¿Qué necesitas?</span>
-              <select name="motivo">
-                <option>Reparar mi celular</option>
-                <option>Comprar un celular</option>
-                <option>Comprar una tablet</option>
-                <option>Vidrio templado / accesorios</option>
-                <option>Otra consulta</option>
-              </select>
-            </label>
-          </div>
-          <label class="field">
-            <span>Marca y modelo del equipo</span>
-            <input type="text" name="equipo" placeholder="Ej.: Samsung A54, iPhone 13…">
-          </label>
-          <label class="field">
-            <span>Mensaje</span>
-            <textarea name="mensaje" rows="4" required placeholder="Cuéntanos qué le pasa a tu equipo o qué estás buscando"></textarea>
-          </label>
-          <button type="submit" class="btn btn--primary btn--full">Enviar por WhatsApp</button>
-          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        <form id="contactoForm" class="contacto-form" novalidate>
+          <label class="campo">Tu nombre<input type="text" name="nombre" id="conNombre" autocomplete="name"></label>
+          <label class="campo">¿Qué necesitas?<select name="motivo" id="conMotivo"><option>Reparar un equipo</option><option>Comprar un celular</option><option>Comprar una tablet</option><option>Accesorios</option><option>Usar mi garantía</option></select></label>
+          <label class="campo">Mensaje<textarea name="mensaje" id="conMensaje" rows="4"></textarea></label>
+          <p class="resumen" id="conResumen" aria-live="polite"></p>
+          <button type="submit" class="boton boton--claro">Enviar mensaje</button>
         </form>
       </div>
     </section>
   </main>
-
-  <!-- ===================== PIE DE PÁGINA ===================== -->
-  <footer class="footer">
-    <div class="footer__glow" aria-hidden="true"></div>
-    <div class="container footer__grid">
-      <div class="footer__brand">
-        <a href="#inicio" class="logo">
-          <img src="img/logo-circulo-96.webp" alt="" class="logo__img" width="44" height="44" loading="lazy">
-          <span class="logo__text">Tecnology <span>Glass</span></span>
-        </a>
-        <p>Venta de celulares y tablets, accesorios y servicio técnico especializado. Tecnología en buenas manos.</p>
-        <!-- CAMBIA estos enlaces por las redes reales de la tienda -->
-        <div class="socials">
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.8a1.4 1.4 0 100 2.9 1.4 1.4 0 000-2.9z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 10-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg>
-          </a>
-          <a href="#" data-whatsapp="Hola Tecnology Glass, tengo una consulta." aria-label="WhatsApp">
-            <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4z"/></svg>
-          </a>
-        </div>
+  <footer class="pie">
+    <div class="ancho pie__fila">
+      <div>
+        <p class="nombre nombre--pie"><img src="img/logo-circulo-96.webp" alt="" width="56" height="56" loading="lazy"><span>Tecnology Glass</span></p>
+        <p>Venta y reparación de celulares y tablets.</p>
       </div>
-
-      <nav class="footer__col" aria-label="Tienda">
-        <h3>Tienda</h3>
-        <a href="#ofertas">Ofertas del mes</a>
-        <a href="#productos">Celulares y tablets</a>
-        <a href="#accesorios">Accesorios</a>
-        <a href="#opiniones">Opiniones</a>
-      </nav>
-
-      <nav class="footer__col" aria-label="Servicio técnico">
-        <h3>Servicio técnico</h3>
-        <a href="#servicio-tecnico">Reparaciones</a>
-        <a href="#galeria">Galería</a>
+      <nav aria-label="Pie de página">
         <a href="#cotizador">Cotizar reparación</a>
         <a href="#agendar">Agendar cita</a>
+        <a href="#equipos">Equipos en venta</a>
         <a href="garantia.html">Garantía y políticas</a>
-        <a href="#consejos">Consejos de cuidado</a>
-        <a href="#preguntas">Preguntas frecuentes</a>
       </nav>
-
-      <div class="footer__col">
-        <h3>Contacto</h3>
-        <!-- CAMBIA estos datos por los reales de la tienda -->
-        <a href="#" data-whatsapp="Hola Tecnology Glass, tengo una consulta."><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> +00 000 000 0000</a>
-        <span><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Calle 00 # 00-00, Tu ciudad</span>
-        <span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> Lun a Sáb: 9:00 a. m. – 7:00 p. m.</span>
-        <span class="status status--inline" data-status hidden></span>
-      </div>
+      <div id="pieDatos"></div>
     </div>
-
-    <div class="container footer__bottom">
-      <p>© <span id="year"></span> Tecnology Glass. Venta y reparación de celulares y tablets.</p>
-      <p class="footer__note">* Tiempos sujetos a disponibilidad de repuestos y tipo de daño.</p>
-    </div>
+    <p class="ancho pie__legal">© <span id="anio">2026</span> <span id="legal">Tecnology Glass</span></p>
   </footer>
-
-  <!-- Botón flotante de WhatsApp -->
-  <p class="wa-tip" id="waTip" hidden>¿Te ayudamos? <strong>Escríbenos por WhatsApp</strong></p>
-  <a href="#" class="wa-float" data-whatsapp="Hola Tecnology Glass, tengo una consulta." aria-label="Escríbenos por WhatsApp">
-    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c2 1.1 4.2 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
-  </a>
-
-  <!-- Botón para volver arriba -->
-  <button class="to-top" id="toTop" aria-label="Volver arriba" hidden>
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></svg>
-  </button>
-
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+  <script src="js/datos.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
