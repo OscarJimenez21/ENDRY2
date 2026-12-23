@@ -1,0 +1,23 @@
+{
+  "_ayuda": "Llena estos datos y vuelve a generar con: python3 marca/generar.py. Deja un campo vacío (\"\") para que no aparezca. Mientras 'pendiente' tenga campos, las piezas salen marcadas como BORRADOR.",
+  "empresa": "Tecnology Glass",
+  "eslogan": "Venta y reparación de celulares y tablets",
+  "nombre": "",
+  "cargo": "",
+  "whatsapp": "+57 300 000 0000",
+  "direccion": "Dirección del local",
+  "ciudad": "Ciudad",
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "web": "oscarjimenez21.github.io/ENDRY2",
+  "qr_url": "https://oscarjimenez21.github.io/ENDRY2/",
+  "nit": "NIT 000.000.000-0",
+  "pendiente": [
+    "whatsapp",
+    "direccion",
+    "ciudad",
+    "instagram",
+    "facebook",
+    "nit"
+  ]
+}
