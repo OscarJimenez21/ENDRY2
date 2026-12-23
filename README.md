@@ -21,7 +21,7 @@ Cada producto es una línea de `datos/productos.mjs`. Crea su propia página y e
 
 - **Cambiar un precio:** edita el número, sin puntos.
 - **Marcar una versión agotada:** `["64 GB, 4G", 479900, "agotada"]`.
-- **Poner fotos:** súbelas como `img/productos/galaxy-a07-1.jpg`, `galaxy-a07-2.jpg`. Reemplazan la ilustración.
+- **Poner fotos:** súbelas como `img/productos/galaxy-a07-1.jpg`, `galaxy-a07-2.jpg`. Reemplazan el aviso "Foto pendiente".
 
 No escribas aquí los costos de los proveedores: este repositorio es público.
 
@@ -49,7 +49,7 @@ El total se calcula en el servidor (`functions/api/pago.js`) con los precios de 
 
 ```
 construir.mjs     Arma el sitio en _site/ (node construir.mjs)
-ilustraciones.mjs Dibujos para los productos sin foto
+datos/marcas.json Logos de las marcas (carrusel y productos sin foto)
 paginas/          Texto de cada página; las que empiezan por _ son piezas repetidas
 css/ js/ img/     Diseño, funcionamiento e imágenes (img/logo tiene el logo por capas)
 functions/api/    Pago en línea, para Cloudflare Pages
@@ -61,4 +61,6 @@ marca/            Tarjetas y stickers para imprimir
 
 Descarga todo en un ZIP: https://github.com/OscarJimenez21/ENDRY2/archive/refs/heads/main.zip
 
-Los logos de las marcas vienen de [Simple Icons](https://simpleicons.org) y pertenecen a cada fabricante. Los productos sin foto muestran una ilustración.
+Los logos vienen de [Simple Icons](https://simpleicons.org) y de los sitios de cada marca, y pertenecen a cada fabricante, igual que las fotos de los productos. Los productos sin foto muestran el logo de la marca.
+
+Fotos de reparación con licencia de Unsplash: el celular desarmado es de [KAT](https://unsplash.com/photos/2lijqbLePBM), la reparación con guantes azules de [Vitalijus](https://unsplash.com/photos/6E3oMj688Nk) y la de guantes negros de [max bushuev](https://unsplash.com/photos/U46ib4fUniY).

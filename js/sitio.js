@@ -173,8 +173,22 @@ const Carrito = {
   pintar();
 }
 
-/* ---------- Carrusel de marcas ---------- */
+/* ---------- Carrusel de marcas: siempre hay listas de sobra para llenar la pantalla ---------- */
 {
   const cinta = $(".marcas__cinta");
-  if (cinta) { const c = cinta.firstElementChild.cloneNode(true); c.setAttribute("aria-hidden", "true"); cinta.append(c); }
+  if (cinta && !quieto) {
+    const lista = cinta.firstElementChild;
+    const llenar = () => {
+      const ancho = lista.offsetWidth;
+      if (!ancho) return;
+      const copias = Math.max(2, Math.ceil(innerWidth / ancho) + 1);
+      while (cinta.children.length < copias) { const c = lista.cloneNode(true); c.setAttribute("aria-hidden", "true"); cinta.append(c); }
+      cinta.style.setProperty("--copias", cinta.children.length);
+      cinta.style.setProperty("--dura", `${Math.round(ancho / 45)}s`);
+    };
+    llenar();
+    cinta.classList.add("corre");
+    document.fonts?.ready.then(llenar);
+    addEventListener("resize", llenar);
+  }
 }
