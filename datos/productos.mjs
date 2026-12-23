@@ -8,30 +8,31 @@
 // disponible: false para mostrarlo como agotado
 // opciones:  colores o versiones para elegir (opcional)
 // pregunta:  dato que el cliente debe escribir (opcional)
-// fotos:     por defecto usa img/productos/<id>-1.webp y -2.webp.
-//            Para usar otras: fotos: ["img/productos/mi-foto.jpg"]
+// colores:   fondo del carrusel de la portada, oscuro y claro (solo celulares con img/vitrina/)
+// fotos:     sube img/productos/<id>-1.jpg, -2.jpg... (jpg, png o webp) y salen solas.
+//            Mientras no haya fotos, el producto sale con el logo.
 // =====================================================================
 export const productos = [
   {
-    id: "iphone-13", tipo: "celular", marca: "Apple", nombre: "iPhone 13", precio: 1899000, antes: null, disponible: true,
+    id: "iphone-13", colores: ["#0c2f73", "#2f6fd6"], tipo: "celular", marca: "Apple", nombre: "iPhone 13", precio: 1899000, antes: null, disponible: true,
     resumen: "Pantalla OLED de 6,1 pulgadas y doble cámara de 12 MP.",
     texto: "Un tamaño cómodo, buena cámara de noche y años de actualizaciones por delante.",
     datos: { Pantalla: "6,1 pulgadas, OLED", Almacenamiento: "128 GB", Procesador: "Apple A15 Bionic", "Cámara principal": "Doble, 12 MP", Conector: "Lightning", Red: "5G" },
   },
   {
-    id: "galaxy-a55", tipo: "celular", marca: "Samsung", nombre: "Galaxy A55 5G", precio: 1299000, antes: null, disponible: true,
+    id: "galaxy-a55", colores: ["#2c1f63", "#6b4fc4"], tipo: "celular", marca: "Samsung", nombre: "Galaxy A55 5G", precio: 1299000, antes: null, disponible: true,
     resumen: "Marco de metal, pantalla de 120 Hz y batería de 5.000 mAh.",
     texto: "La pantalla se mueve con fluidez y la batería aguanta el día. Resiste salpicaduras y polvo.",
     datos: { Pantalla: "6,6 pulgadas, 120 Hz", Almacenamiento: "256 GB", "Memoria RAM": "8 GB", "Cámara principal": "50 MP", Batería: "5.000 mAh", Red: "5G" },
   },
   {
-    id: "redmi-note-13", tipo: "celular", marca: "Xiaomi", nombre: "Redmi Note 13", precio: 699000, antes: null, disponible: true,
+    id: "redmi-note-13", colores: ["#07463a", "#17907a"], tipo: "celular", marca: "Xiaomi", nombre: "Redmi Note 13", precio: 699000, antes: null, disponible: true,
     resumen: "Cámara de 108 MP y pantalla AMOLED por menos.",
     texto: "Buena opción para fotos, redes y video sin gastar de más. Carga rápido con su cargador de 33 W.",
     datos: { Pantalla: "6,67 pulgadas, AMOLED, 120 Hz", Almacenamiento: "256 GB", "Memoria RAM": "8 GB", "Cámara principal": "108 MP", Batería: "5.000 mAh", Red: "4G" },
   },
   {
-    id: "moto-g84", tipo: "celular", marca: "Motorola", nombre: "Moto G84 5G", precio: 799000, antes: null, disponible: true,
+    id: "moto-g84", colores: ["#6d0b2b", "#c22b56"], tipo: "celular", marca: "Motorola", nombre: "Moto G84 5G", precio: 799000, antes: null, disponible: true,
     resumen: "Android sencillo, 12 GB de RAM y 256 GB para guardar.",
     texto: "Liviano, sin aplicaciones de sobra y con espacio para fotos, videos y juegos.",
     datos: { Pantalla: "6,5 pulgadas, pOLED, 120 Hz", Almacenamiento: "256 GB", "Memoria RAM": "12 GB", "Cámara principal": "50 MP", Batería: "5.000 mAh", Red: "5G" },

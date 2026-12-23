@@ -118,23 +118,4 @@
     }
   }
   $$("[data-circuito]").forEach((c) => new Circuito(c));
-
-  /* ---------- Letras que se ensanchan al pasar por el centro de la pantalla ---------- */
-  const letras = $$(".rotulos__texto");
-  if (letras.length && !quieto) {
-    let pide = false;
-    const medir = () => {
-      pide = false;
-      for (const t of letras) {
-        const r = t.parentElement.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > innerHeight + 100) continue;
-        const c = Math.max(0, 1 - Math.abs(r.top + r.height / 2 - innerHeight * .52) / (innerHeight * .5));
-        t.style.fontStretch = `${(62 + 63 * c * c * (3 - 2 * c)).toFixed(1)}%`;
-      }
-    };
-    const pedir = () => { if (!pide) { pide = true; requestAnimationFrame(medir); } };
-    addEventListener("scroll", pedir, { passive: true });
-    addEventListener("resize", pedir);
-    medir();
-  }
 }

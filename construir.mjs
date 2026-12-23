@@ -22,7 +22,9 @@ for (const p of productos) {
   if (!["celular", "tablet", "accesorio"].includes(p.tipo)) errores.push(`${n}: el tipo debe ser celular, tablet o accesorio.`);
   if (!Number.isInteger(p.precio) || p.precio <= 0) errores.push(`${n}: el precio debe ser un número sin puntos ni comillas.`);
   if (p.antes && p.antes <= p.precio) errores.push(`${n}: el precio anterior debe ser mayor que el actual.`);
-  p.fotos ??= [`img/productos/${p.id}-1.webp`, `img/productos/${p.id}-2.webp`];
+  // Sin fotos propias todavía: sale con el logo
+  if (!p.fotos?.length) p.fotos = [1, 2, 3, 4].flatMap((k) => ["webp", "jpg", "jpeg", "png"].map((x) => `img/productos/${p.id}-${k}.${x}`)).filter((f) => existsSync(f));
+  if (!p.fotos.length) p.fotos = ["img/productos/sin-foto.webp"];
   for (const f of p.fotos) if (!existsSync(f)) errores.push(`${n}: no existe la foto ${f}.`);
 }
 if (tienda.whatsapp && !/^\d{11,13}$/.test(tienda.whatsapp)) errores.push("whatsapp: escribe código de país y número, solo dígitos. Ejemplo: 573001234567.");
@@ -53,18 +55,45 @@ const ficha = (p, r, medidas) => {
 const de = (tipo) => productos.filter((p) => p.tipo === tipo);
 const notaPrecios = tienda.preciosConfirmados ? "" : '<p class="nota">Los precios son de referencia. Te confirmamos precio y disponibilidad antes de que pagues.</p>';
 
+const desde = (tipo) => { const l = de(tipo).map((p) => p.precio); return l.length ? `Desde ${pesos(Math.min(...l))}` : ""; };
+
+// Los celulares con imágenes en img/vitrina/ giran en el carrusel; los demás usan su foto normal.
+const gira = (p) => existsSync(`img/vitrina/${p.id}-0.webp`);
+const grande = (p) => (gira(p) ? `img/vitrina/${p.id}-2.webp` : p.fotos[0]);
+const TONOS = [["#0c2f73", "#2f6fd6"], ["#101b34", "#3b5488"], ["#063d74", "#1f8fe0"]];
+
 const bloques = (r) => ({
   raiz: r,
   marcas: leer("paginas/_marcas-lista.html"),
   cotizar: leer("paginas/_cotizar.html"),
   preguntas: leer("paginas/_preguntas.html"),
   despiece: leer("paginas/_despiece.html"),
+  consejos: leer("paginas/_consejos.html"),
   rotulo: leer("paginas/_rotulo.html").trim(),
   celulares: `<ul class="rejilla rejilla--deslizar">${de("celular").slice(0, 4).map((p) => ficha(p, r)).join("")}</ul>`,
   tablets: `<ul class="rejilla rejilla--tablets">${de("tablet").slice(0, 3).map((p) => ficha(p, r, "(max-width: 700px) 100vw, 400px")).join("")}</ul>`,
- rotulos: `<nav class="rotulos ancho" aria-label="Categorías">${[["Celulares", "tienda.html?tipo=celular", "celular"], ["Tablets", "tienda.html?tipo=tablet", "tablet"], ["Accesorios", "tienda.html?tipo=accesorio", "accesorio"], ["Reparaciones", "reparaciones.html", ""]].map(([t, h, tipo]) => `<a href="${r}${h}"><span class="rotulos__texto">${t}</span><span class="rotulos__dato">${tipo ? `Desde ${pesos(Math.min(...de(tipo).map((p) => p.precio)))}` : "Cotiza por aquí"}</span></a>`).join("")}</nav>`,
+  categorias: `<nav class="ancho categorias" aria-label="Categorías">
+  <a class="categoria categoria--celulares" href="${r}tienda.html?tipo=celular"><strong>Celulares</strong><span>${desde("celular")}</span><img src="${r}img/categorias/celulares.webp" alt="" width="1000" height="760" loading="lazy"></a>
+  <a class="categoria categoria--tablets" href="${r}tienda.html?tipo=tablet"><strong>Tablets</strong><span>${desde("tablet")}</span><img src="${r}img/categorias/tablets.webp" alt="" width="900" height="720" loading="lazy"></a>
+  <a class="categoria categoria--accesorios" href="${r}tienda.html?tipo=accesorio"><strong>Accesorios</strong><span>${desde("accesorio")}</span><img src="${r}img/categorias/accesorios.webp" alt="" width="800" height="752" loading="lazy"></a>
+  <a class="categoria categoria--reparar" href="${r}reparaciones.html" data-circuito="tarjeta"><canvas class="circuito" aria-hidden="true"></canvas><strong>Reparaciones</strong><span>Cotiza o agenda tu cita</span><img src="${r}img/categorias/reparar.webp" alt="" width="1000" height="800" loading="lazy"></a>
+</nav>`,
+  vitrina: de("celular").filter((p) => p.disponible).slice(0, 6).map((p, i) => `<li class="lamina${gira(p) ? "" : " lamina--foto"}" style="--color:${(p.colores || TONOS[i % TONOS.length])[0]};--claro:${(p.colores || TONOS[i % TONOS.length])[1]}"${gira(p) ? ` data-vitrina="${p.id}"` : ""}>
+    <div class="lamina__texto"><h3>${e(p.nombre)}</h3><p>${e(p.resumen)}</p><p class="lamina__precio">${precio(p)}</p><a class="boton boton--claro" href="${r}producto/${p.id}.html" aria-label="Ver celular ${e(p.nombre)}">Ver celular</a></div>
+    <div class="lamina__foto"><img src="${r}${gira(p) ? `img/vitrina/${p.id}-6.webp` : p.fotos[0]}" alt="${e(p.nombre)}" loading="lazy"></div></li>`).join(""),
+  combo: (() => {
+    const cels = de("celular").filter((p) => p.disponible).slice(0, 6), extras = ["vidrio-templado", "forro-antigolpes", "cargador-25w", "audifonos-inalambricos"].map((id) => productos.find((p) => p.id === id && p.disponible)).filter(Boolean);
+    if (!cels.length || !extras.length) return "";
+    return `<form class="ancho seccion combo" id="combo">
+  <div class="combo__vista"><img id="comboFoto" src="${r}${grande(cels[0])}" alt="" loading="lazy"><div class="combo__extras" id="comboExtras" aria-hidden="true"></div></div>
+  <div class="combo__datos"><h2>Arma tu combo</h2>
+    <fieldset><legend>Celular</legend><div class="opciones">${cels.map((p, i) => `<label class="opcion"><input type="radio" name="celular" value="${p.id}"${i ? "" : " checked"}><span>${e(p.nombre)}</span></label>`).join("")}</div></fieldset>
+    <fieldset><legend>Agrégale</legend>${extras.map((p, i) => `<label class="combo__extra"><img src="${r}${chica(p.fotos[0])}" alt="" width="60" height="60" loading="lazy"><strong>${e(p.nombre)}</strong>${precio(p)}<input type="checkbox" role="switch" name="extra" value="${p.id}"${i < 2 ? " checked" : ""}></label>`).join("")}</fieldset>
+    <div class="combo__total"><output id="comboTotal" aria-live="polite"></output><button class="boton">Agregar combo al carrito</button></div>
+  </div></form>`;
+  })(),
   audifonos: (() => { const p = productos.find((x) => x.id === "audifonos-inalambricos"); return p ? precio(p) : ""; })(),
-  accesorios: `<ul class="riel" tabindex="0" aria-label="Accesorios">${de("accesorio").map((p) => ficha(p, r)).join("")}</ul>`,
+  accesorios: `<ul class="riel carrusel__pista" tabindex="0" aria-label="Accesorios">${de("accesorio").map((p) => ficha(p, r)).join("")}</ul>`,
   catalogo: `<ul class="rejilla" id="catalogo">${productos.map((p) => ficha(p, r)).join("")}</ul>`,
   filtroMarcas: [...new Set(productos.map((p) => p.marca).filter(Boolean))].sort().map((m) => `<option>${e(m)}</option>`).join(""),
   notaPrecios,
@@ -208,7 +237,7 @@ rmSync(SALIDA, { recursive: true, force: true });
 mkdirSync(`${SALIDA}/producto`, { recursive: true });
 for (const f of ["css", "js", "img", "manifest.webmanifest", ".nojekyll"]) cpSync(f, `${SALIDA}/${f}`, { recursive: true });
 const { whatsapp, horario, horarioConfirmado, cerrados, preciosConfirmados, envios, pagoEnLinea, direccion, ciudad, mapa, correo } = tienda;
-const datosJs = `const TIENDA = ${JSON.stringify({ whatsapp, horario, horarioConfirmado, cerrados, envios, pagoEnLinea: pagoEnLinea && preciosConfirmados, direccion, ciudad, mapa, correo })};\nconst PRODUCTOS = ${JSON.stringify(Object.fromEntries(productos.filter((p) => p.disponible).map((p) => [p.id, { nombre: p.nombre, precio: p.precio, foto: chica(p.fotos[0]), tipo: TIPOS[p.tipo], marca: p.marca }])))};\n`;
+const datosJs = `const TIENDA = ${JSON.stringify({ whatsapp, horario, horarioConfirmado, cerrados, envios, pagoEnLinea: pagoEnLinea && preciosConfirmados, direccion, ciudad, mapa, correo })};\nconst PRODUCTOS = ${JSON.stringify(Object.fromEntries(productos.filter((p) => p.disponible).map((p) => [p.id, { nombre: p.nombre, precio: p.precio, foto: chica(p.fotos[0]), tipo: TIPOS[p.tipo], marca: p.marca, base: [...Object.values(p.opciones || {}).map((x) => x[0])].join(", "), pide: !!p.pregunta, ...(p.tipo === "celular" && { grande: grande(p) }) }])))};\n`;
 writeFileSync(`${SALIDA}/js/datos.js`, datosJs);
 v.datos = createHash("sha1").update(datosJs).digest("hex").slice(0, 8);
 

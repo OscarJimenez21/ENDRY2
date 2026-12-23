@@ -1,7 +1,7 @@
 <!--
 titulo: Tecnology Glass | Celulares, tablets y reparación
 descripcion: Compra celulares, tablets y accesorios, o cotiza la reparación de tu equipo y agenda tu cita.
-guiones: circuito.js escenas.js giro.js
+guiones: circuito.js escenas.js portada.js
 -->
 <section class="portada" id="portada" data-circuito="portada">
   <canvas class="circuito" aria-hidden="true"></canvas>
@@ -12,15 +12,35 @@ guiones: circuito.js escenas.js giro.js
   </div>
 </section>
 
-{{rotulos}}
+{{categorias}}
 
-<section class="ancho seccion seccion--celulares">
-  <div class="titulo"><h2>Celulares</h2><a href="tienda.html?tipo=celular">Ver todos</a></div>
-  {{celulares}}
-  {{notaPrecios}}
+<section class="vitrina carrusel" data-carrusel aria-label="Celulares">
+  <div class="ancho titulo"><h2>Encuentra el tuyo</h2><div class="titulo__lado"><a href="tienda.html?tipo=celular">Ver todos</a><div class="flechas"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div></div>
+  <ul class="carrusel__pista" id="vitrina">{{vitrina}}</ul>
+  <div class="puntitos" aria-label="Elegir celular"></div>
+  <div class="ancho">{{notaPrecios}}</div>
 </section>
 
 {{despiece}}
+
+<section class="proceso" id="proceso">
+  <div class="ancho">
+    <h2>Así reparamos tu equipo</h2>
+    <div class="proceso__camino">
+      <svg class="proceso__ancho" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48H270L294 24H570L594 48H870L894 24H1240"/><path pathLength="1" d="M0 48H270L294 24H570L594 48H870L894 24H1240"/></svg>
+      <svg class="proceso__alto" viewBox="0 0 52 300" preserveAspectRatio="none" aria-hidden="true"><path d="M18 0V80L34 92V180L18 192V280L34 292V300"/><path pathLength="1" d="M18 0V80L34 92V180L18 192V280L34 292V300"/></svg>
+      <ol>
+        <li><strong>Nos cuentas la falla</strong><p>Por la página o trayendo el equipo.</p></li>
+        <li><strong>Lo revisamos</strong><p>Te decimos qué tiene y cuánto vale. El diagnóstico no tiene costo.</p></li>
+        <li><strong>Lo reparamos</strong><p>Solo si apruebas el precio.</p></li>
+        <li><strong>Lo entregamos probado</strong><p>Con la garantía por escrito.</p></li>
+      </ol>
+    </div>
+    <div class="acciones"><a href="reparaciones.html#agendar" class="boton boton--claro">Agendar cita</a></div>
+  </div>
+</section>
+
+{{combo}}
 
 <section class="ancho seccion">
   <div class="titulo"><h2>Tablets</h2><a href="tienda.html?tipo=tablet">Ver todas</a></div>
@@ -36,9 +56,14 @@ guiones: circuito.js escenas.js giro.js
   </div>
 </section>
 
-<section class="seccion seccion--riel">
-  <div class="ancho titulo"><h2>Accesorios</h2><a href="tienda.html?tipo=accesorio">Ver todos</a></div>
+<section class="seccion carrusel" data-carrusel aria-label="Accesorios">
+  <div class="ancho titulo"><h2>Accesorios</h2><div class="titulo__lado"><a href="tienda.html?tipo=accesorio">Ver todos</a><div class="flechas"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div></div>
   {{accesorios}}
+</section>
+
+<section class="consejos carrusel" data-carrusel id="consejos" aria-label="Consejos">
+  <div class="ancho titulo"><h2>Haz que tu celular dure más</h2><div class="flechas"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div>
+  <ul class="carrusel__pista">{{consejos}}</ul>
 </section>
 
 <section class="ancho seccion compra">
