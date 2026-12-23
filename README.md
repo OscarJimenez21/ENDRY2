@@ -10,7 +10,7 @@ Está hecho solo con HTML, CSS y JavaScript: no necesita programas, servidores n
 - **Ofertas del mes** con cuenta regresiva y porcentaje de descuento calculado solo.
 - **Catálogo** de celulares y tablets con filtro y ventana de **detalles** con colores.
 - **Servicio técnico**, **cotizador** de reparaciones, **agenda de citas** (días y horas según el horario) y comparador **antes/después**.
-- Accesorios, cifras, opiniones, preguntas frecuentes, contacto y mapa.
+- Accesorios, **consejos de cuidado** (tarjetas que giran), cifras, opiniones, preguntas frecuentes, contacto y mapa.
 - Todos los botones abren **WhatsApp** con el mensaje ya escrito.
 - Página de **garantía y políticas** (`garantia.html`) y página de error (`404.html`).
 - Funciona en celular, tablet y computador. Puntajes de Lighthouse: velocidad 92 en celular (98 en computador), y 100 en accesibilidad, buenas prácticas y SEO.

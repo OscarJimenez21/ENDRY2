@@ -340,7 +340,7 @@ const animateCount = (el) => {
 };
 
 // Retraso escalonado para los elementos de una misma cuadrícula
-$$(".products, .services, .accessories__grid, .testimonials, .offers, .faq, .steps, .stats").forEach((grid) => {
+$$(".products, .services, .accessories__grid, .testimonials, .offers, .faq, .steps, .stats, .tips").forEach((grid) => {
   $$(":scope > *", grid).forEach((child, i) => child.style.setProperty("--stagger", `${Math.min(i, 8) * 70}ms`));
 });
 
@@ -748,6 +748,17 @@ if (hero && !reduceMotion) {
     if (!pending) { requestAnimationFrame(parallax); pending = true; }
   }, { passive: true });
 }
+
+/* Tarjetas de consejos: girar al tocar (celular) o con teclado */
+$$(".tip").forEach((tip) => {
+  const btn = $(".tip__inner", tip);
+  btn.addEventListener("click", (e) => {
+    // Con mouse ya gira al pasar por encima; el clic solo cuenta en pantallas táctiles o con teclado (detail = 0)
+    if (finePointer && e.detail > 0) return;
+    const on = tip.classList.toggle("is-flipped");
+    btn.setAttribute("aria-expanded", on);
+  });
+});
 
 /* Año actual en el pie de página */
 const year = $("#year");
