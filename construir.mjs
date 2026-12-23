@@ -43,7 +43,7 @@ const LOGOS = JSON.parse(leer("datos/marcas.json"));
 const logo = (m, alto, extra = "") => { const { vb, svg } = LOGOS[m], a = alto * (vb[2] / vb[3] < 1.5 ? 1.45 : vb[2] / vb[3] < 2.4 ? 1.25 : 1); return `<svg viewBox="${vb.join(" ")}" width="${Math.round(a * vb[2] / vb[3])}" height="${Math.round(a)}" ${extra}>${svg}</svg>`; };
 const cintaMarcas = () => {
   const lista = [...new Set(productos.map((p) => p.marca))].map((m) => `<li>${LOGOS[m] ? logo(m, 21, `role="img" aria-label="${e(m)}"`) : `<span class="marca-texto">${e(m)}</span>`}</li>`).join("");
-  return `<div class="marcas__cinta"><ul>${lista}</ul><ul aria-hidden="true">${lista}</ul></div>`;
+  return `<div class="marcas__cinta"><ul>${lista}</ul></div>`;
 };
 const sinFoto = (m) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><rect width="400" height="400" fill="#f1f3f6"/>${LOGOS[m] ? (() => { const { vb, svg } = LOGOS[m], k = Math.min(170 / vb[2], 62 / vb[3]); return `<g fill="#8a95a8" transform="translate(${200 - vb[2] * k / 2} ${190 - vb[3] * k / 2}) scale(${k}) translate(${-vb[0]} ${-vb[1]})">${svg}</g>`; })() : `<text x="200" y="206" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="44" fill="#8a95a8">${e(m)}</text>`}<text x="200" y="262" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6b7689">Foto pendiente</text></svg>`;
 
@@ -91,11 +91,11 @@ const bloques = (r) => ({
   relojes: `<ul class="rejilla rejilla--deslizar">${de("reloj").slice(0, 4).map((p) => ficha(p, r)).join("")}</ul>`,
   tablets: `<ul class="rejilla rejilla--deslizar">${de("tablet").slice(0, 4).map((p) => ficha(p, r, "(max-width: 700px) 100vw, 400px")).join("")}</ul>`,
   categorias: `<nav class="ancho categorias" aria-label="Categorías">
-  <a class="categoria categoria--celulares" href="${r}tienda.html?tipo=celular"><strong>Celulares</strong><span>${desde("celular")}</span><img src="${r}img/categorias/celulares.webp" alt="" width="1150" height="1093" loading="lazy"></a>
-  <a class="categoria categoria--tablets" href="${r}tienda.html?tipo=tablet"><strong>Tablets</strong><span>${desde("tablet")}</span><img src="${r}img/categorias/tablets.webp" alt="" width="900" height="607" loading="lazy"></a>
-  <a class="categoria categoria--relojes" href="${r}tienda.html?tipo=reloj"><strong>Relojes</strong><span>${desde("reloj")}</span><img src="${r}img/categorias/relojes.webp" alt="" width="760" height="647" loading="lazy"></a>
+  <a class="categoria categoria--celulares" href="${r}tienda.html?tipo=celular"><strong>Celulares</strong><span>${desde("celular")}</span><img src="${r}img/categorias/celulares.webp" alt="" width="960" height="912" loading="lazy"></a>
+  <a class="categoria categoria--tablets" href="${r}tienda.html?tipo=tablet"><strong>Tablets</strong><span>${desde("tablet")}</span><img src="${r}img/categorias/tablets.webp" alt="" width="800" height="540" loading="lazy"></a>
+  <a class="categoria categoria--relojes" href="${r}tienda.html?tipo=reloj"><strong>Relojes</strong><span>${desde("reloj")}</span><img src="${r}img/categorias/relojes.webp" alt="" width="640" height="545" loading="lazy"></a>
   <a class="categoria categoria--audifonos" href="${r}tienda.html?tipo=audifono"><strong>Audífonos</strong><span>${desde("audifono")}</span><img src="${r}img/categorias/audifonos.webp" alt="" width="630" height="640" loading="lazy"></a>
-  <a class="categoria categoria--reparar" href="${r}reparaciones.html"><strong>Reparaciones</strong><span>Cotiza o agenda tu cita</span><img src="${r}img/categorias/reparar.webp" alt="" width="1400" height="933" loading="lazy"></a>
+  <a class="categoria categoria--reparar" href="${r}reparaciones.html"><strong>Reparaciones</strong><span>Cotiza o agenda tu cita</span><img src="${r}img/categorias/reparar.webp" alt="" width="1100" height="733" loading="lazy"></a>
 </nav>`,
   vitrina: de("celular").filter((p) => p.disponible).slice(0, 6).map((p) => `<li class="lamina${/-t\.webp$/.test(suelta(p)) ? "" : " lamina--foto"}" style="--color:${tono(p)[0]};--claro:${tono(p)[1]}">
     <div class="lamina__texto"><h3>${e(p.nombre)}</h3><p>${e(resumen(p))}</p><p class="lamina__precio">${precio(p)}</p><a class="boton boton--claro" href="${r}producto/${p.id}.html" aria-label="Ver celular ${e(p.nombre)}">Ver celular</a></div>

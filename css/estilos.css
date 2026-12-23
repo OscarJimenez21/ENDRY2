@@ -225,7 +225,7 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.12; }
 
 /* Marcas */
 .marcas { padding-block: clamp(2.5rem, 5vw, 4rem); overflow: clip; mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-.marcas__cinta { display: flex; width: max-content; animation: cinta var(--dura, 90s) linear infinite; }
+.marcas__cinta { display: flex; width: max-content; } .marcas__cinta.corre { animation: cinta var(--dura, 90s) linear infinite; }
 .marcas__cinta:hover { animation-play-state: paused; }
 .marcas ul { display: flex; flex: none; align-items: center; gap: 4rem; padding-right: 4rem; }
 .marcas svg { fill: var(--gris); max-width: none; display: block; } .marca-texto { color: var(--gris); font-weight: 700; font-size: 1.55rem; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }

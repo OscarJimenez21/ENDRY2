@@ -187,6 +187,7 @@ const Carrito = {
       cinta.style.setProperty("--dura", `${Math.round(ancho / 45)}s`);
     };
     llenar();
+    cinta.classList.add("corre");
     document.fonts?.ready.then(llenar);
     addEventListener("resize", llenar);
   }
