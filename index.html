@@ -548,29 +548,24 @@
     </section>
 
     <!-- ===================== OPINIONES ===================== -->
+    <!-- Las opiniones se generan desde la lista OPINIONES en js/main.js. Reemplaza las de ejemplo por reales. -->
     <section class="section section--alt" id="opiniones">
       <div class="container">
         <div class="section__head reveal">
           <span class="eyebrow">Opiniones</span>
           <h2 class="section__title">Lo que dicen nuestros clientes</h2>
-          <p class="section__subtitle">Reemplaza estos ejemplos por opiniones reales de tus clientes.</p>
+          <p class="section__subtitle">Tu experiencia nos importa. ¿Ya nos visitaste? Cuéntanos cómo te fue.</p>
         </div>
-        <div class="testimonials">
-          <figure class="testimonial reveal">
-            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            <blockquote>“Me cambiaron la pantalla del celular el mismo día y quedó como nuevo. Muy recomendados.”</blockquote>
-            <figcaption><span class="avatar">A</span><div><strong>Cliente de ejemplo</strong><span>Cambio de pantalla</span></div></figcaption>
-          </figure>
-          <figure class="testimonial reveal">
-            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            <blockquote>“Compré una tablet para mi hijo y me asesoraron muy bien. Excelente precio.”</blockquote>
-            <figcaption><span class="avatar">B</span><div><strong>Cliente de ejemplo</strong><span>Compra de tablet</span></div></figcaption>
-          </figure>
-          <figure class="testimonial reveal">
-            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            <blockquote>“Mi celular no cargaba y lo arreglaron rápido. Atención de primera.”</blockquote>
-            <figcaption><span class="avatar">C</span><div><strong>Cliente de ejemplo</strong><span>Puerto de carga</span></div></figcaption>
-          </figure>
+        <div class="carousel reveal" id="reviews" aria-roledescription="carrusel" aria-label="Opiniones de clientes">
+          <div class="carousel__track testimonials" id="reviewTrack" tabindex="0"></div>
+          <div class="carousel__controls">
+            <button type="button" class="carousel__btn" id="reviewPrev" aria-label="Opinión anterior">‹</button>
+            <div class="carousel__dots" id="reviewDots"></div>
+            <button type="button" class="carousel__btn" id="reviewNext" aria-label="Opinión siguiente">›</button>
+          </div>
+        </div>
+        <div class="reviews__cta reveal">
+          <a href="#" class="btn btn--ghost" data-whatsapp="Hola Tecnology Glass, quiero dejar mi opinión sobre el servicio: ">⭐ Dejar mi opinión</a>
         </div>
       </div>
     </section>
@@ -581,7 +576,8 @@
         <div class="section__head reveal">
           <span class="eyebrow">Preguntas frecuentes</span>
           <h2 class="section__title">Resolvemos tus dudas</h2>
-          <p class="section__subtitle">Ajusta estas respuestas a las políticas reales de la tienda.</p>
+          <!-- Ajusta estas respuestas a las políticas reales de la tienda. -->
+          <p class="section__subtitle">Respuestas rápidas a lo que más nos preguntan.</p>
         </div>
         <div class="faq">
           <details class="faq__item reveal">

@@ -71,6 +71,21 @@ const OFERTAS = [
   { nombre: "Tablet 10\" para estudio", detalle: "Ideal para clases virtuales, lectura y series.", precio: 529900, precioAntes: 599900, icono: "📲", etiqueta: "Últimas unidades", desde: false },
 ];
 
+/* =========================================================
+   ⭐ OPINIONES — edita aquí las opiniones de tus clientes
+   ---------------------------------------------------------
+   ⚠️ Las de abajo son de EJEMPLO: reemplázalas por opiniones reales
+   (con permiso del cliente). Deja la lista vacía [] para ocultar el carrusel.
+   ========================================================= */
+const OPINIONES = [
+  { nombre: "Cliente de ejemplo", servicio: "Cambio de pantalla", estrellas: 5, texto: "Me cambiaron la pantalla del celular el mismo día y quedó como nuevo. Muy recomendados." },
+  { nombre: "Cliente de ejemplo", servicio: "Compra de tablet", estrellas: 5, texto: "Compré una tablet para mi hijo y me asesoraron muy bien. Excelente precio." },
+  { nombre: "Cliente de ejemplo", servicio: "Puerto de carga", estrellas: 5, texto: "Mi celular no cargaba y lo arreglaron rápido. Atención de primera." },
+  { nombre: "Cliente de ejemplo", servicio: "Cambio de batería", estrellas: 5, texto: "La batería ya no me duraba nada. Ahora me dura todo el día. Muy amables." },
+  { nombre: "Cliente de ejemplo", servicio: "Vidrio templado", estrellas: 4, texto: "Me instalaron el vidrio templado en minutos y quedó perfecto, sin burbujas." },
+  { nombre: "Cliente de ejemplo", servicio: "Compra de celular", estrellas: 5, texto: "Me explicaron las diferencias entre modelos y me pasaron todos mis datos al nuevo." },
+];
+
 /* Fecha de fin de las ofertas. null = último día del mes actual a las 11:59 p. m. */
 const FIN_OFERTAS = null; // ejemplo: "2027-01-31T23:59:59-05:00"
 
@@ -230,6 +245,81 @@ if (productGrid) {
     const t = e.target.closest("[data-detail]");
     if (t) abrir(+t.dataset.detail);
   });
+}
+
+/* =========================================================
+   Carrusel de opiniones
+   ========================================================= */
+const reviews = $("#reviews");
+if (reviews) {
+  const track = $("#reviewTrack");
+  const dotsBox = $("#reviewDots");
+  if (!OPINIONES.length) {
+    reviews.hidden = true;
+  } else {
+    const estrellas = (n) =>
+      Array.from({ length: 5 }, (_, k) => `<span class="star${k < n ? " is-on" : ""}" style="--i:${k}">★</span>`).join("");
+    track.innerHTML = OPINIONES.map((o, i) => `
+      <figure class="testimonial" role="group" aria-roledescription="opinión" aria-label="${i + 1} de ${OPINIONES.length}">
+        <div class="stars" role="img" aria-label="${o.estrellas} de 5 estrellas">${estrellas(o.estrellas)}</div>
+        <blockquote>“${escapeHTML(o.texto)}”</blockquote>
+        <figcaption><span class="avatar">${escapeHTML((o.nombre || "?").trim()[0].toUpperCase())}</span><div><strong>${escapeHTML(o.nombre)}</strong><span>${escapeHTML(o.servicio || "")}</span></div></figcaption>
+      </figure>`).join("");
+    dotsBox.innerHTML = OPINIONES.map((_, i) =>
+      `<button type="button" class="carousel__dot" aria-label="Ir a la opinión ${i + 1}" data-i="${i}"></button>`).join("");
+
+    const cards = $$(".testimonial", track);
+    const dots = $$(".carousel__dot", dotsBox);
+    const paso = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+    const indice = () => Math.round(track.scrollLeft / paso());
+    const ir = (i) => {
+      const max = track.scrollWidth - track.clientWidth;
+      const destino = Math.min(i * paso(), max);
+      track.scrollTo({ left: destino, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    const marcar = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      // Al llegar al final, marca el último punto
+      const i = track.scrollLeft >= max - 4 ? cards.length - 1 : indice();
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+    };
+    let scrollT;
+    track.addEventListener("scroll", () => { clearTimeout(scrollT); scrollT = setTimeout(marcar, 60); }, { passive: true });
+    marcar();
+
+    const siguiente = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= max - 4) ir(0); else ir(indice() + 1);
+    };
+    $("#reviewNext").addEventListener("click", () => { siguiente(); pausar(8000); });
+    $("#reviewPrev").addEventListener("click", () => {
+      const i = indice();
+      ir(i <= 0 ? cards.length - 1 : i - 1); pausar(8000);
+    });
+    dots.forEach((d) => d.addEventListener("click", () => { ir(+d.dataset.i); pausar(8000); }));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); $("#reviewNext").click(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); $("#reviewPrev").click(); }
+    });
+
+    // Avance automático: se detiene al pasar el mouse, tocar o enfocar, y cuando no está a la vista
+    let timer = null, enVista = false, pausaHasta = 0, interaccion = false;
+    const tick = () => {
+      if (enVista && !interaccion && Date.now() > pausaHasta && !document.hidden) siguiente();
+    };
+    const pausar = (ms) => { pausaHasta = Date.now() + ms; };
+    if (!reduceMotion) {
+      timer = setInterval(tick, 5000);
+      reviews.addEventListener("pointerenter", () => (interaccion = true));
+      reviews.addEventListener("pointerleave", () => { interaccion = false; pausar(2500); });
+      reviews.addEventListener("touchstart", () => pausar(9000), { passive: true });
+      reviews.addEventListener("focusin", () => (interaccion = true));
+      reviews.addEventListener("focusout", () => (interaccion = false));
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([e]) => (enVista = e.isIntersecting), { threshold: 0.4 }).observe(reviews);
+      } else enVista = true;
+    }
+  }
 }
 
 /* =========================================================
