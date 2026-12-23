@@ -1477,3 +1477,199 @@ button.product__img { width: 100%; border: 0; padding: 0; cursor: zoom-in; font:
   .tile__caption span { font-size: .72rem; }
   .tile--wide .art .device--phone { width: 44px; height: 86px; }
 }
+
+/* =====================================================================
+   REDISEÑO LIMPIO
+   Tipografía más clara, menos brillos, tarjetas sobrias y secciones
+   claras y oscuras alternadas. Estas reglas reemplazan a las anteriores.
+   ===================================================================== */
+:root {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --bg: #050d24;
+  --bg-2: #081534;
+  --surface: #0c1a3d;
+  --border: rgba(148, 178, 230, .14);
+  --border-strong: rgba(90, 160, 255, .38);
+  --muted: #a3b2cf;
+  --radius: 16px;
+  --shadow-sm: 0 1px 2px rgba(2, 8, 23, .2), 0 4px 14px rgba(2, 8, 23, .18);
+  --shadow-md: 0 10px 30px rgba(2, 8, 23, .28);
+}
+body { font-size: 16.5px; }
+
+/* Íconos */
+.ico { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.22em; }
+.service__icon, .acc__icon, .contact__icon, .offer__icon, .tip__icon, .legal-card__icon {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 1rem;
+  background: rgba(61, 162, 255, .12); color: var(--cyan); border: 0; box-shadow: none;
+}
+.service__icon .ico, .acc__icon .ico, .contact__icon .ico, .offer__icon .ico, .tip__icon .ico, .legal-card__icon .ico { width: 24px; height: 24px; }
+
+/* Tipografía */
+.logo__text { font-family: "Orbitron", var(--font-display); }
+h1, h2, h3, h4 { letter-spacing: -.02em; }
+.hero__title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.3rem, 4.8vw, 3.9rem); line-height: 1.05; letter-spacing: -.03em; }
+.section__title, .quote__title, .modal__title, .lightbox__title, .tip__title, .legal-card h2, .legal-hero__title, .process__title, .notfound__title {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -.025em;
+}
+.section__title { font-size: clamp(1.85rem, 3.3vw, 2.6rem); line-height: 1.1; }
+.section__title::after, .offers__head .section__title::after { display: none !important; }
+.section__subtitle { font-size: 1.05rem; line-height: 1.6; max-width: 600px; margin-inline: auto; }
+.section__head { margin-bottom: 2.8rem; }
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: .95rem; font-weight: 600; color: var(--cyan); margin-bottom: .6rem; }
+.badge { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.offer__price, .product__price, .modal__price, .countdown__grid span, .day__num, .step__num, .stat__num, .quote__step, .legal-steps li::before, .notfound__code {
+  font-family: var(--font-display); font-variant-numeric: tabular-nums;
+}
+.countdown__label, .brands__label, .legal__toc-title { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.footer__col h3 { font-family: var(--font-display); text-transform: none; letter-spacing: 0; font-size: 1rem; }
+
+/* Menos efectos */
+.process::before, .quote::before, .offer::before, .hero__logo-wrap::after, .spotlight::after { display: none !important; }
+.circuit--soft, .offers__bg { display: none; }
+.hero .circuit { opacity: .25; }
+.hero__circuits { opacity: .55; }
+.offer__badge, .product .device, .device--big, .hero__glow { animation: none; }
+.btn { translate: none !important; }
+.btn--primary { box-shadow: 0 6px 18px rgba(30, 123, 255, .32); }
+.btn--primary:hover { box-shadow: 0 8px 24px rgba(30, 123, 255, .45); }
+.progress { box-shadow: none; }
+
+/* Secciones */
+.section { padding: clamp(4rem, 7vw, 6rem) 0; }
+.section--dark, .section--alt { background: var(--bg-2); }
+.section--offers { background: linear-gradient(180deg, var(--bg), var(--bg-2)); }
+.section--gallery, .section--tips { background: var(--bg); }
+
+/* Tarjetas sobrias */
+.product, .service, .acc, .offer, .testimonial, .faq__item, .tip__face, .legal-card, .stat {
+  border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.product, .service, .acc, .testimonial, .legal-card { background: var(--surface); }
+.offer { background: var(--surface); }
+.product:hover, .service:hover, .acc:hover, .offer:hover {
+  transform: translateY(-4px); border-color: var(--border-strong); box-shadow: var(--shadow-md);
+}
+.service { padding: 1.5rem; }
+.service h3, .acc strong { font-family: var(--font-display); font-weight: 700; }
+
+/* Hero */
+.hero { min-height: min(100vh, 920px); }
+.hero__chips { gap: .5rem 1.4rem; }
+.hero__chips li { display: inline-flex; align-items: center; gap: .45rem; }
+.hero__chips .ico { color: var(--cyan); }
+.hero__logo-wrap { box-shadow: 0 30px 70px rgba(0, 0, 0, .5); }
+.float-card { background: rgba(8, 21, 52, .92); box-shadow: var(--shadow-md); }
+.float-card__ico { width: 26px; height: 26px; color: var(--cyan); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.float-card span { font-size: 1rem; }
+
+/* Panel con pestañas: cotizar / agendar */
+.panel {
+  margin-top: 3rem; border-radius: 22px; overflow: hidden;
+  background: var(--bg); border: 1px solid var(--border); box-shadow: var(--shadow-md);
+}
+.panel__tabs { display: flex; gap: .4rem; padding: .5rem; background: rgba(148, 178, 230, .06); border-bottom: 1px solid var(--border); }
+.panel__tab {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 48px;
+  font: 600 1rem var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 12px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.panel__tab:hover { color: var(--text); background: rgba(148, 178, 230, .08); }
+.panel__tab.is-active { color: #fff; background: var(--blue); box-shadow: 0 4px 14px rgba(30, 123, 255, .35); }
+.panel .quote, .panel .booking { margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.booking__perks li { display: flex; align-items: center; gap: .55rem; }
+.booking__perks .ico { color: var(--cyan); }
+.process { margin-top: 3rem; background: transparent; border: 0; padding: 0; }
+.process__title { font-size: 1.4rem; margin-bottom: 1.8rem; }
+.step__num { box-shadow: none; }
+.step:not(:last-child)::after { background: linear-gradient(90deg, rgba(61, 162, 255, .5), transparent); }
+
+/* Productos, ofertas, galería */
+.product__more { display: inline-flex; align-items: center; gap: .35rem; }
+.product__more .ico { width: 1em; height: 1em; transition: transform .2s; }
+.product__more:hover .ico { transform: translateX(3px); }
+.product__cta-icon { width: 56px; height: 56px; margin: 0 auto .8rem; display: grid; place-items: center; border-radius: 14px; background: rgba(255, 255, 255, .14); }
+.product__cta-icon .ico { width: 26px; height: 26px; }
+.offer__icon { margin-bottom: 1rem; }
+.offer__price { text-shadow: none; }
+.art__icon { color: #cfe9ff; }
+.art__icon .ico { width: 26px; height: 26px; }
+.tile--big .art__icon .ico, .art--big .art__icon .ico { width: 44px; height: 44px; }
+.art__ring { display: none; }
+.tip__icon { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 1rem; }
+.tip__icon .ico { width: 34px; height: 34px; }
+.tip__hint { display: inline-flex; align-items: center; gap: .4rem; text-transform: none; }
+.tip__hint .ico { width: 1em; height: 1em; }
+.tip__front { background: var(--surface); }
+.reviews__empty { text-align: center; color: var(--muted); max-width: 520px; margin: 0 auto; }
+.reviews__cta .btn { display: inline-flex; align-items: center; gap: .5rem; }
+.reviews__cta .ico { color: #f5b301; }
+.map__pin { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 1rem; box-shadow: 0 10px 24px rgba(30, 123, 255, .45); }
+.map__pin .ico { width: 28px; height: 28px; }
+.footer__col a, .footer__col span { display: inline-flex; align-items: center; gap: .5rem; }
+.footer__col .ico { color: var(--cyan); }
+.legal__toc a { display: block; }
+
+/* =====================================================================
+   SECCIONES CLARAS
+   Las variables se redefinen dentro de la sección, así los componentes
+   cambian de color solos.
+   ===================================================================== */
+.theme-light {
+  --text: #0b1530; --muted: #56637f; --silver: #26344f; --silver-dim: #6a7895;
+  --surface: #ffffff; --border: #e2e8f2; --border-strong: #b9d0f5;
+  --cyan: #1565e0; --blue-bright: #1565e0;
+  --shadow-sm: 0 1px 2px rgba(15, 30, 70, .05), 0 4px 16px rgba(15, 30, 70, .06);
+  --shadow-md: 0 14px 34px rgba(15, 30, 70, .12);
+  background: #f3f6fb; color: var(--text);
+}
+.theme-light .section__title, .theme-light h3, .theme-light strong { color: var(--text); }
+.theme-light .service__icon, .theme-light .acc__icon, .theme-light .contact__icon { background: #e8f0fe; }
+.theme-light .product__img { background: radial-gradient(circle at 50% 60%, rgba(30, 123, 255, .16), transparent 65%), #eef3fb; }
+.theme-light .product__tag { background: #e6efff; color: #1565e0; }
+.theme-light .product__tag--tablet { background: #eeeafd; color: #5b46c9; }
+.theme-light .product--cta { background: linear-gradient(150deg, #1e7bff, #0b3d9a); border-color: transparent; color: #fff; }
+.theme-light .product--cta .product__name, .theme-light .product--cta strong { color: #fff; }
+.theme-light .product--cta .product__desc { color: rgba(255, 255, 255, .85); }
+.theme-light .product--cta .btn--primary { background: #fff; color: #0b3d9a; box-shadow: none; }
+.theme-light .filter { background: #fff; border-color: var(--border); color: var(--muted); }
+.theme-light .filter.is-active { background: var(--blue); color: #fff; border-color: transparent; }
+.theme-light .btn--ghost { color: var(--text); background: #fff; border-color: var(--border); }
+.theme-light .btn--ghost:hover { border-color: var(--border-strong); background: #f7faff; }
+.theme-light .btn--outline { border-color: #b9d0f5; }
+.theme-light .form { background: #fff; border-color: var(--border); box-shadow: var(--shadow-md); }
+.theme-light .field span { color: var(--silver); }
+.theme-light .field input, .theme-light .field select, .theme-light .field textarea { background: #f6f8fc; border-color: var(--border); color: var(--text); }
+.theme-light .field input::placeholder, .theme-light .field textarea::placeholder { color: #8a96ad; }
+.theme-light .field select option { background: #fff; color: var(--text); }
+.theme-light .field input:focus, .theme-light .field select:focus, .theme-light .field textarea:focus { background: #fff; }
+.theme-light .status { background: #e7f8ef; border-color: #b6e8cc; color: #0a7a47; }
+.theme-light .status.is-closed { background: #fdecec; border-color: #f5c2c2; color: #b42323; }
+.theme-light .status--inline { background: none; border: 0; }
+.theme-light .map { background: #fff; border-color: var(--border); }
+.theme-light .map__bar { border-color: var(--border); }
+.theme-light .carousel__btn { background: #fff; border-color: var(--border); color: var(--text); }
+.theme-light .carousel__btn:hover { background: var(--blue); color: #fff; }
+.theme-light .carousel__dot { background: #c6d2e6; }
+.theme-light .star { color: #d4dbe7; }
+.theme-light .star.is-on { color: #f5b301; text-shadow: none; }
+.theme-light .avatar { color: #fff; }
+.theme-light .checklist li { color: var(--text); }
+.theme-light .ba-wrap__content p { color: var(--muted); }
+.theme-light .ba-phone { box-shadow: 0 30px 60px rgba(15, 30, 70, .25); }
+.theme-light .form__status.is-ok { color: #0a7a47; }
+.theme-light .form__status.is-error { color: #b42323; }
+
+@media (max-width: 560px) {
+  .panel__tab { font-size: .92rem; gap: .4rem; }
+  .panel { margin-top: 2.2rem; border-radius: 18px; }
+}
+.panel { scroll-margin-top: calc(var(--header-h) + 16px); }
+.hero__title { letter-spacing: -.015em; }
+.header.is-scrolled { background: rgba(5, 13, 36, .94); }
+.product__tag, .offer__tag, .product__ribbon { text-transform: none; letter-spacing: 0; font-size: .75rem; }
+.hero__badges .badge { letter-spacing: 0; }
+@media (max-width: 560px) {
+  .hero__badges .badge { display: none; }
+  .hide-sm { display: none; }
+}

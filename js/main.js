@@ -60,30 +60,27 @@ const PRODUCTOS = [
 /* =========================================================
    🔥 OFERTAS — edita aquí las promociones
    ---------------------------------------------------------
+   icono: nombre del ícono (shield, battery, phone, tablet, tag…).
    precio y precioAntes: números sin puntos. El descuento (%) se calcula solo.
    desde: true muestra "Desde" antes del precio.
    ⚠️ Los precios de abajo son de EJEMPLO: cámbialos por los reales.
    ========================================================= */
 const OFERTAS = [
-  { nombre: "Combo protección", detalle: "Vidrio templado + forro antigolpes + instalación.", precio: 39900, precioAntes: 55000, icono: "🛡️", etiqueta: "Más pedido", desde: false },
-  { nombre: "Cambio de batería", detalle: "Para iPhone y Android. Incluye revisión general.", precio: 89900, precioAntes: 120000, icono: "🔋", etiqueta: null, desde: true },
-  { nombre: "Celular gama media 128 GB", detalle: "Pantalla grande, buena cámara y batería para todo el día.", precio: 649900, precioAntes: 749900, icono: "📱", etiqueta: null, desde: false },
-  { nombre: "Tablet 10\" para estudio", detalle: "Ideal para clases virtuales, lectura y series.", precio: 529900, precioAntes: 599900, icono: "📲", etiqueta: "Últimas unidades", desde: false },
+  { nombre: "Combo protección", detalle: "Vidrio templado + forro antigolpes + instalación.", precio: 39900, precioAntes: 55000, icono: "shield", etiqueta: "Más pedido", desde: false },
+  { nombre: "Cambio de batería", detalle: "Para iPhone y Android. Incluye revisión general.", precio: 89900, precioAntes: 120000, icono: "battery", etiqueta: null, desde: true },
+  { nombre: "Celular gama media 128 GB", detalle: "Pantalla grande, buena cámara y batería para todo el día.", precio: 649900, precioAntes: 749900, icono: "phone", etiqueta: null, desde: false },
+  { nombre: "Tablet 10\" para estudio", detalle: "Ideal para clases virtuales, lectura y series.", precio: 529900, precioAntes: 599900, icono: "tablet", etiqueta: "Últimas unidades", desde: false },
 ];
 
 /* =========================================================
    ⭐ OPINIONES — edita aquí las opiniones de tus clientes
    ---------------------------------------------------------
-   ⚠️ Las de abajo son de EJEMPLO: reemplázalas por opiniones reales
-   (con permiso del cliente). Deja la lista vacía [] para ocultar el carrusel.
+   Pon solo opiniones reales (con permiso del cliente). Mientras la lista
+   esté vacía, la sección muestra una invitación a dejar la primera opinión.
    ========================================================= */
 const OPINIONES = [
-  { nombre: "Cliente de ejemplo", servicio: "Cambio de pantalla", estrellas: 5, texto: "Me cambiaron la pantalla del celular el mismo día y quedó como nuevo. Muy recomendados." },
-  { nombre: "Cliente de ejemplo", servicio: "Compra de tablet", estrellas: 5, texto: "Compré una tablet para mi hijo y me asesoraron muy bien. Excelente precio." },
-  { nombre: "Cliente de ejemplo", servicio: "Puerto de carga", estrellas: 5, texto: "Mi celular no cargaba y lo arreglaron rápido. Atención de primera." },
-  { nombre: "Cliente de ejemplo", servicio: "Cambio de batería", estrellas: 5, texto: "La batería ya no me duraba nada. Ahora me dura todo el día. Muy amables." },
-  { nombre: "Cliente de ejemplo", servicio: "Vidrio templado", estrellas: 4, texto: "Me instalaron el vidrio templado en minutos y quedó perfecto, sin burbujas." },
-  { nombre: "Cliente de ejemplo", servicio: "Compra de celular", estrellas: 5, texto: "Me explicaron las diferencias entre modelos y me pasaron todos mis datos al nuevo." },
+  // Agrega aquí opiniones reales, por ejemplo:
+  // { nombre: "Ana P.", servicio: "Cambio de pantalla", estrellas: 5, texto: "Me cambiaron la pantalla el mismo día y quedó como nuevo." },
 ];
 
 /* =========================================================
@@ -92,19 +89,19 @@ const OPINIONES = [
    titulo:   lo que se ve en la tarjeta
    detalle:  texto corto que aparece al verla en grande
    equipo:   "celular" o "tablet" (para el dibujo)
-   icono:    emoji del dibujo
+   icono:    nombre del ícono (screen, battery, plug, tablet, camera, sparkle, drop, chip…)
    imagen:   ruta de una foto real (ej. "img/trabajos/pantalla-a54.jpg") o null para el dibujo
    grande:   true para una tarjeta grande (2×2); ancho: true para una tarjeta ancha (2×1)
    ========================================================= */
 const TRABAJOS = [
-  { titulo: "Cambio de pantalla", detalle: "Pantallas rotas, manchas o táctil que no responde.", equipo: "celular", icono: "📱", imagen: null, grande: true },
-  { titulo: "Cambio de batería", detalle: "Para equipos que se descargan rápido o se apagan solos.", equipo: "celular", icono: "🔋", imagen: null, grande: false },
-  { titulo: "Puerto de carga", detalle: "Cuando no carga, carga lento o hay que mover el cable.", equipo: "celular", icono: "🔌", imagen: null, grande: false },
-  { titulo: "Pantallas de tablet", detalle: "Vidrio y display para tablets de todas las marcas.", equipo: "tablet", icono: "📲", imagen: null, grande: false },
-  { titulo: "Cámaras", detalle: "Lentes rotos, cámaras borrosas o que no enfocan.", equipo: "celular", icono: "📷", imagen: null, grande: false },
-  { titulo: "Tapa trasera", detalle: "Cambio de vidrio o tapa trasera quebrada.", equipo: "celular", icono: "✨", imagen: null, ancho: true },
-  { titulo: "Daño por líquidos", detalle: "Limpieza interna y recuperación de equipos mojados.", equipo: "celular", icono: "💧", imagen: null },
-  { titulo: "Software y respaldo", detalle: "Lentitud, fallas del sistema y copia de tu información.", equipo: "celular", icono: "⚙️", imagen: null },
+  { titulo: "Cambio de pantalla", detalle: "Pantallas rotas, manchas o táctil que no responde.", equipo: "celular", icono: "screen", imagen: null, grande: true },
+  { titulo: "Cambio de batería", detalle: "Para equipos que se descargan rápido o se apagan solos.", equipo: "celular", icono: "battery", imagen: null, grande: false },
+  { titulo: "Puerto de carga", detalle: "Cuando no carga, carga lento o hay que mover el cable.", equipo: "celular", icono: "plug", imagen: null, grande: false },
+  { titulo: "Pantallas de tablet", detalle: "Vidrio y display para tablets de todas las marcas.", equipo: "tablet", icono: "tablet", imagen: null, grande: false },
+  { titulo: "Cámaras", detalle: "Lentes rotos, cámaras borrosas o que no enfocan.", equipo: "celular", icono: "camera", imagen: null, grande: false },
+  { titulo: "Tapa trasera", detalle: "Cambio de vidrio o tapa trasera quebrada.", equipo: "celular", icono: "sparkle", imagen: null, ancho: true },
+  { titulo: "Daño por líquidos", detalle: "Limpieza interna y recuperación de equipos mojados.", equipo: "celular", icono: "drop", imagen: null },
+  { titulo: "Software y respaldo", detalle: "Lentitud, fallas del sistema y copia de tu información.", equipo: "celular", icono: "chip", imagen: null },
 ];
 
 /* Fecha de fin de las ofertas. null = último día del mes actual a las 11:59 p. m. */
@@ -123,6 +120,8 @@ const escapeHTML = (t) =>
   String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pesos = (n) =>
   new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(n);
+
+const ico = (id, cls = "ico") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
 const bindWhatsApp = (root = document) => {
   $$("[data-whatsapp]", root).forEach((el) => {
@@ -152,13 +151,13 @@ if (productGrid) {
         <h3 class="product__name">${escapeHTML(p.nombre)}</h3>
         <p class="product__desc">${escapeHTML(p.descripcion)}</p>
         ${precio}
-        <button type="button" class="product__more" data-detail="${i}">Ver detalles <span aria-hidden="true">→</span></button>
+        <button type="button" class="product__more" data-detail="${i}">Ver detalles ${ico("arrow")}</button>
         <a href="#" class="btn btn--outline btn--full" data-whatsapp="${escapeHTML(msg)}">${p.precio ? "Lo quiero" : "Consultar precio"}</a>
       </article>`;
   });
   cards.push(`
       <article class="product product--cta reveal" data-category="todos">
-        <div class="product__cta-icon">🔎</div>
+        <div class="product__cta-icon">${ico("search")}</div>
         <h3 class="product__name">¿Buscas otro modelo?</h3>
         <p class="product__desc">Dinos cuál quieres y te lo conseguimos.</p>
         <a href="#" class="btn btn--primary btn--full" data-whatsapp="Hola, estoy buscando un modelo específico de celular/tablet.">Escríbenos</a>
@@ -175,7 +174,7 @@ if (offerGrid) {
       <article class="offer reveal">
         ${dto > 0 ? `<span class="offer__badge">-${dto}%</span>` : ""}
         ${o.etiqueta ? `<span class="offer__tag">${escapeHTML(o.etiqueta)}</span>` : ""}
-        <div class="offer__icon" aria-hidden="true">${o.icono || "⭐"}</div>
+        <div class="offer__icon" aria-hidden="true">${ico(o.icono || "tag")}</div>
         <h3 class="offer__name">${escapeHTML(o.nombre)}</h3>
         <p class="offer__detail">${escapeHTML(o.detalle)}</p>
         <div class="offer__prices">
@@ -277,6 +276,8 @@ if (reviews) {
   const dotsBox = $("#reviewDots");
   if (!OPINIONES.length) {
     reviews.hidden = true;
+    const vacio = $("#reviewsEmpty");
+    if (vacio) vacio.hidden = false;
   } else {
     const estrellas = (n) =>
       Array.from({ length: 5 }, (_, k) => `<span class="star${k < n ? " is-on" : ""}" style="--i:${k}">★</span>`).join("");
@@ -352,7 +353,7 @@ if (galleryGrid) {
     ? `<img src="${escapeHTML(t.imagen)}" alt="${escapeHTML(t.titulo)}" loading="lazy">`
     : `<span class="art${big ? " art--big" : ""}" aria-hidden="true">
          <span class="device device--${t.equipo === "tablet" ? "tablet" : "phone"}"></span>
-         <span class="art__icon">${t.icono || "🛠️"}</span>
+         <span class="art__icon">${ico(t.icono || "wrench")}</span>
          <span class="art__ring"></span>
        </span>`;
   if (!TRABAJOS.length) {
@@ -432,6 +433,45 @@ if (galleryGrid) {
       x0 = null;
     });
   }
+}
+
+/* =========================================================
+   Pestañas: cotizar reparación / agendar cita
+   ========================================================= */
+const panel = $("#cotizar");
+if (panel) {
+  const tabs = $$(".panel__tab", panel);
+  const activar = (id, foco = false) => {
+    tabs.forEach((t) => {
+      const on = t.getAttribute("aria-controls") === id;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      if (on && foco) t.focus();
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => activar(t.getAttribute("aria-controls")));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+      activar(next.getAttribute("aria-controls"), true);
+    });
+  });
+  // Enlaces a #cotizador o #agendar abren la pestaña correcta
+  const irA = (id) => {
+    activar(id);
+    panel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href="#cotizador"], a[href="#agendar"]');
+    if (!a) return;
+    e.preventDefault();
+    irA(a.getAttribute("href").slice(1));
+    history.replaceState(null, "", a.getAttribute("href"));
+  });
+  if (location.hash === "#agendar" || location.hash === "#cotizador") setTimeout(() => irA(location.hash.slice(1)), 50);
 }
 
 /* =========================================================
@@ -568,24 +608,6 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 /* =========================================================
    Animaciones del hero
    ========================================================= */
-// Texto que se escribe y se borra
-const rotator = $(".rotator");
-if (rotator && !reduceMotion) {
-  const words = JSON.parse(rotator.dataset.words);
-  let w = 0, i = words[0].length, deleting = true;
-  rotator.classList.add("is-typing");
-  const step = () => {
-    const word = words[w];
-    i += deleting ? -1 : 1;
-    rotator.textContent = word.slice(0, i);
-    let delay = deleting ? 45 : 85;
-    if (!deleting && i === word.length) { deleting = true; delay = 2200; }
-    else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
-    setTimeout(step, delay);
-  };
-  setTimeout(step, 2600);
-}
-
 // Inclinación 3D del logo siguiendo el mouse
 const tilt = $("#tilt");
 if (tilt && finePointer && !reduceMotion) {
@@ -604,29 +626,6 @@ if (tilt && finePointer && !reduceMotion) {
     tilt.style.setProperty("--rx", "0deg");
     tilt.style.setProperty("--ry", "0deg");
     tilt.classList.remove("is-tilting");
-  });
-}
-
-// Luz que sigue al mouse sobre las tarjetas
-if (finePointer && !reduceMotion) {
-  $$(".product, .service, .acc, .offer, .stat, .testimonial, .faq__item, .step").forEach((card) => {
-    card.classList.add("spotlight");
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  });
-
-  // Botones "magnéticos"
-  $$(".btn--primary").forEach((btn) => {
-    btn.addEventListener("pointermove", (e) => {
-      const r = btn.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.18;
-      const y = (e.clientY - r.top - r.height / 2) * 0.3;
-      btn.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-    });
-    btn.addEventListener("pointerleave", () => (btn.style.translate = ""));
   });
 }
 
