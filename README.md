@@ -14,7 +14,7 @@ Tienda y taller de celulares y tablets. Publicada en https://oscarjimenez21.gith
 
 En GitHub: abre el archivo, toca el lápiz (**Edit this file**), haz el cambio y toca **Commit changes**. En uno o dos minutos la página se actualiza sola. Si un dato quedó mal escrito, no se publica y la página sigue como estaba; el motivo aparece en la pestaña **Actions**.
 
-Cada producto de `datos/productos.mjs` crea su propia página. Para agregar uno, copia un bloque completo, cambia el `id` y sube sus fotos como `img/productos/<id>-1.webp` y `<id>-2.webp`, o escribe otras rutas en `fotos`. Si un celular tiene imágenes en `img/giro/`, su página permite girarlo; para mostrar solo tus fotos, borra las de ese celular en `img/giro/` y en `img/giro/m/`.
+Cada producto de `datos/productos.mjs` crea su propia página y entra solo a los carruseles, las categorías, el buscador y el combo. Para agregar uno, copia un bloque completo, cambia el `id` y sube sus fotos como `img/productos/<id>-1.jpg`, `<id>-2.jpg`. Sin fotos sale con el logo. Si un celular tiene imágenes en `img/giro/` su página permite girarlo, y si las tiene en `img/vitrina/` gira en el carrusel; al poner fotos reales, borra las de ese celular en `img/giro/`, `img/giro/m/` y `img/vitrina/`.
 
 ## Cómo funciona el carrito
 
