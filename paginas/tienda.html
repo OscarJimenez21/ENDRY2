@@ -1,0 +1,18 @@
+<!--
+titulo: Tienda de celulares, tablets y accesorios | Tecnology Glass
+descripcion: Mira los celulares, tablets y accesorios de Tecnology Glass, con precio y características de cada uno.
+guiones: tienda.js
+-->
+<div class="ancho catalogo">
+  <h1 id="tituloTienda">Todos los productos</h1>
+  <div class="filtros">
+    <div class="opciones" id="filtroTipo" role="group" aria-label="Tipo de producto">
+      <button type="button" class="opcion" data-tipo="" aria-pressed="true">Todos</button><button type="button" class="opcion" data-tipo="celular" aria-pressed="false">Celulares</button><button type="button" class="opcion" data-tipo="tablet" aria-pressed="false">Tablets</button><button type="button" class="opcion" data-tipo="accesorio" aria-pressed="false">Accesorios</button>
+    </div>
+    <label>Marca<select id="filtroMarca"><option value="">Todas</option>{{filtroMarcas}}</select></label>
+    <label>Orden<select id="orden"><option value="">Recomendado</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select></label>
+  </div>
+  {{catalogo}}
+  <p class="vacio" id="sinResultados" hidden>No hay productos con ese filtro. <button type="button" class="enlace" id="quitarFiltros">Ver todos</button></p>
+  {{notaPrecios}}
+</div>

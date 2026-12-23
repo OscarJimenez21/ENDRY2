@@ -1,0 +1,40 @@
+<!--
+titulo: Tecnology Glass | Celulares, tablets y reparación
+descripcion: Compra celulares, tablets y accesorios, o cotiza la reparación de tu equipo y agenda tu cita.
+guiones: despiece.js
+-->
+<section class="portada">
+  <picture><source media="(max-width: 700px)" srcset="img/inicio-m.webp" width="1000" height="940"><img src="img/inicio.webp" alt="Celulares, tablet, audífonos y batería portátil sobre fondo azul" width="2200" height="980" fetchpriority="high"></picture>
+  <div class="ancho portada__texto">
+    <h1>Compra tu próximo celular o repara el que ya tienes</h1>
+    <div class="acciones"><a href="tienda.html" class="boton boton--claro">Ver la tienda</a><a href="reparaciones.html" class="boton boton--borde">Reparar mi equipo</a></div>
+  </div>
+</section>
+
+<section class="ancho seccion">
+  <div class="titulo"><h2>Celulares</h2><a href="tienda.html?tipo=celular">Ver todos los celulares</a></div>
+  {{celulares}}
+  {{notaPrecios}}
+</section>
+
+<section class="taller"><div class="ancho">{{despiece}}</div></section>
+
+<section class="ancho seccion">
+  <div class="titulo"><h2>Tablets para estudiar y trabajar</h2><a href="tienda.html?tipo=tablet">Ver todas las tablets</a></div>
+  {{tablets}}
+</section>
+
+<section class="seccion seccion--riel">
+  <div class="ancho titulo"><h2>Accesorios</h2><a href="tienda.html?tipo=accesorio">Ver todos los accesorios</a></div>
+  {{accesorios}}
+</section>
+
+<section class="mesa">
+  <img src="img/mesa.webp" alt="Mesa de trabajo con un celular abierto, destornilladores y tornillos" width="1800" height="1000" loading="lazy">
+  <div class="ancho mesa__fila">
+    <h2>Lo que vendemos, también lo sabemos arreglar</h2>
+    <div><p>Tecnology Glass es tienda y taller. Si tu equipo falla después de la compra, lo traes al mismo lugar.</p><a href="nosotros.html">Conoce la tienda</a></div>
+  </div>
+</section>
+
+<section class="marcas" aria-label="Marcas que vendemos y reparamos"><div class="marcas__cinta"><ul>{{marcas}}</ul></div></section>

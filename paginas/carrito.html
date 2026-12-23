@@ -1,0 +1,43 @@
+<!--
+titulo: Tu carrito | Tecnology Glass
+descripcion: Revisa tus productos y termina tu pedido.
+indexar: no
+guiones: carrito.js
+-->
+<div class="ancho">
+  <h1>Tu carrito</h1>
+  <div class="vacio" id="carritoVacio"><p>Todavía no has agregado productos.</p><a href="tienda.html" class="boton">Ver la tienda</a></div>
+  <div class="pedido" id="pedido" hidden>
+    <div>
+      <ul class="lineas" id="lineas"></ul>
+      <form id="datosPedido" novalidate>
+        <h2>Tus datos</h2>
+        <div class="campos">
+          <label class="campo">Nombre completo<input name="nombre" autocomplete="name" required></label>
+          <label class="campo">Celular<input name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567" required></label>
+          <label class="campo campo--ancho">Correo<input name="correo" type="email" autocomplete="email"></label>
+        </div>
+        <fieldset id="entrega"><legend>Entrega</legend>
+          <label class="eleccion"><input type="radio" name="entrega" value="tienda" checked><span>Recoger en la tienda<small>Sin costo</small></span></label>
+          <label class="eleccion" id="opcionEnvio"><input type="radio" name="entrega" value="envio"><span>Envío a domicilio<small id="costoEnvio"></small></span></label>
+        </fieldset>
+        <div class="campos" id="direccion" hidden>
+          <label class="campo">Ciudad<input name="ciudad" autocomplete="address-level2"></label>
+          <label class="campo">Dirección<input name="direccion" autocomplete="street-address" placeholder="Calle, número, barrio, apartamento"></label>
+        </div>
+        <fieldset id="pagos" hidden><legend>Pago</legend>
+          <label class="eleccion"><input type="radio" name="pago" value="linea" checked><span>Pagar en línea<small>Tarjeta, PSE o Nequi, con Wompi</small></span></label>
+          <label class="eleccion"><input type="radio" name="pago" value="acordar"><span>Acordar el pago por WhatsApp<small>Efectivo o transferencia</small></span></label>
+        </fieldset>
+        <label class="acepta"><input type="checkbox" name="acepta" required><span>Acepto los <a href="terminos.html">términos</a> y el <a href="privacidad.html">tratamiento de mis datos</a> para gestionar este pedido.</span></label>
+      </form>
+    </div>
+    <aside class="resumen" aria-label="Resumen del pedido">
+      <h2>Resumen</h2>
+      <dl id="totales"></dl>
+      <p class="falta" id="pedidoError" role="alert"></p>
+      <button type="submit" form="datosPedido" class="boton" id="terminar">Enviar pedido por WhatsApp</button>
+      {{notaPrecios}}
+    </aside>
+  </div>
+</div>

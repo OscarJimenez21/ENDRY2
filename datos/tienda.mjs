@@ -1,0 +1,35 @@
+// =====================================================================
+// DATOS DE LA TIENDA
+// Lo que se deje vacío ("") no aparece en la página.
+// =====================================================================
+export const tienda = {
+  nombre: "Tecnology Glass",
+  url: "https://oscarjimenez21.github.io/ENDRY2/",
+
+  whatsapp: "",           // Código de país + número, solo dígitos: "573001234567"
+  correo: "",
+  direccion: "",          // "Calle 10 # 20-30, local 5"
+  ciudad: "",
+  mapa: "",               // Enlace de Google Maps
+  instagram: "",          // Enlace completo del perfil
+  facebook: "",           // Enlace completo de la página
+  razonSocial: "",
+  nit: "",
+
+  // 0 = domingo ... 6 = sábado. [abre, cierra] en 24 horas, o null si no abre.
+  horario: { 0: null, 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
+  horarioConfirmado: false,   // true cuando el horario sea el real
+  cerrados: ["2026-12-25", "2027-01-01"],
+
+  // true cuando los precios de productos.mjs sean los reales.
+  // Mientras sea false, la tienda avisa que son de referencia y no se puede cobrar en línea.
+  preciosConfirmados: false,
+
+  envios: {
+    activos: true,
+    costo: null,          // Valor fijo del envío, 0 si es gratis, o null si se confirma con cada cliente
+  },
+
+  // true cuando la cuenta de Wompi esté lista y las llaves estén en Cloudflare (ver README).
+  pagoEnLinea: false,
+};
