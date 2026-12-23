@@ -5,8 +5,8 @@
   "nombre": "",
   "cargo": "",
   "whatsapp": "+57 300 000 0000",
-  "direccion": "Dirección del local",
-  "ciudad": "Ciudad",
+  "direccion": "Calle 13 # 14-61, local 13",
+  "ciudad": "Bogotá",
   "instagram": "Instagram",
   "facebook": "Facebook",
   "web": "oscarjimenez21.github.io/ENDRY2",
@@ -14,8 +14,6 @@
   "nit": "NIT 000.000.000-0",
   "pendiente": [
     "whatsapp",
-    "direccion",
-    "ciudad",
     "instagram",
     "facebook",
     "nit"

@@ -8,12 +8,12 @@ export const tienda = {
 
   whatsapp: "",           // Código de país + número, solo dígitos: "573001234567"
   correo: "",
-  direccion: "",          // "Calle 10 # 20-30, local 5"
-  ciudad: "",
-  mapa: "",               // Enlace de Google Maps
+  direccion: "Calle 13 # 14-61, local 13",          // "Calle 10 # 20-30, local 5"
+  ciudad: "Bogotá",
+  mapa: "https://www.google.com/maps/search/?api=1&query=Calle%2013%20%2314-61%2C%20Bogot%C3%A1%2C%20Colombia",               // Enlace de Google Maps
   instagram: "",          // Enlace completo del perfil
   facebook: "",           // Enlace completo de la página
-  razonSocial: "",
+  razonSocial: "Tecnology Glass",
   nit: "",
 
   // 0 = domingo ... 6 = sábado. [abre, cierra] en 24 horas, o null si no abre.
