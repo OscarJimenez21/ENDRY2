@@ -1,6 +1,6 @@
 /* Tecnology Glass. Las fotos llevan el color; la página se queda en blanco, tinta y cobalto. */
 :root {
-  --tinta: #0d1a33; --gris: #55627a; --linea: #d9dee6; --foto: #f1f3f6; --taller: #e5e9ec;
+  --tinta: #0d1a33; --gris: #55627a; --linea: #d9dee6; --foto: #f1f3f6; --taller: #e6e8ec;
   --cobalto: #0b4fd8; --cobalto-2: #083fae; --rojo: #b3261e; --barra: 68px;
   --curva: cubic-bezier(.22, .8, .24, 1);
 }
