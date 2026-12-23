@@ -4,11 +4,11 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, rea
 import { createHash } from "node:crypto";
 import { tienda } from "./datos/tienda.mjs";
 import { productos, vendibles } from "./datos/catalogo.mjs";
-import { ilustrar } from "./ilustraciones.mjs";
 
 const SALIDA = "_site";
 const leer = (f) => readFileSync(new URL(f, import.meta.url), "utf8");
 const e = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "");
 const pesos = (n) => "$\u00a0" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const url = tienda.url.replace(/\/?$/, "/");
 const hoy = new Date().toISOString().slice(0, 10);
@@ -29,18 +29,27 @@ for (const p of productos) {
     if (vistos.has(v.id) && v.id !== p.id) errores.push(`${n}: hay dos versiones iguales (${v.nombre}).`);
     vistos.add(v.id);
   }
-  // Sin fotos propias todavía: sale la ilustración
+  // Sin foto todavía: sale una ficha con la marca
   if (!p.fotos?.length) p.fotos = [1, 2, 3, 4].flatMap((k) => ["webp", "jpg", "jpeg", "png"].map((x) => `img/productos/${p.id}-${k}.${x}`)).filter((f) => existsSync(f));
   for (const f of p.fotos) if (!existsSync(f)) errores.push(`${n}: no existe la foto ${f}.`);
-  p.dibujo = !p.fotos.length;
-  if (p.dibujo) p.fotos = [`img/ilustraciones/${p.id}.svg`];
+  p.sinFoto = !p.fotos.length;
+  if (p.sinFoto) p.fotos = [`img/sin-foto/${slug(p.marca)}.svg`];
 }
 if (tienda.whatsapp && !/^\d{11,13}$/.test(tienda.whatsapp)) errores.push("whatsapp: escribe código de país y número, solo dígitos. Ejemplo: 573001234567.");
 if (errores.length) { console.error("No se publicó. Corrige esto:\n- " + errores.join("\n- ")); process.exit(1); }
 
+/* ---------- Marcas: logo oficial, o el nombre escrito si no hay ---------- */
+const LOGOS = JSON.parse(leer("datos/marcas.json"));
+const logo = (m, alto, extra = "") => { const { vb, svg } = LOGOS[m], a = alto * (vb[2] / vb[3] < 1.5 ? 1.45 : vb[2] / vb[3] < 2.4 ? 1.25 : 1); return `<svg viewBox="${vb.join(" ")}" width="${Math.round(a * vb[2] / vb[3])}" height="${Math.round(a)}" ${extra}>${svg}</svg>`; };
+const cintaMarcas = () => {
+  const lista = [...new Set(productos.map((p) => p.marca))].map((m) => `<li>${LOGOS[m] ? logo(m, 21, `role="img" aria-label="${e(m)}"`) : `<span class="marca-texto">${e(m)}</span>`}</li>`).join("");
+  return `<div class="marcas__cinta"><ul>${lista}</ul><ul aria-hidden="true">${lista}</ul></div>`;
+};
+const sinFoto = (m) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400"><rect width="400" height="400" fill="#f1f3f6"/>${LOGOS[m] ? (() => { const { vb, svg } = LOGOS[m], k = Math.min(170 / vb[2], 62 / vb[3]); return `<g fill="#8a95a8" transform="translate(${200 - vb[2] * k / 2} ${190 - vb[3] * k / 2}) scale(${k}) translate(${-vb[0]} ${-vb[1]})">${svg}</g>`; })() : `<text x="200" y="206" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="44" fill="#8a95a8">${e(m)}</text>`}<text x="200" y="262" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#6b7689">Foto pendiente</text></svg>`;
+
 /* ---------- Piezas que se repiten ---------- */
 // Recorte sin fondo para el carrusel y el combo de la portada: <id>-t.webp
-const suelta = (p) => p.dibujo ? `img/ilustraciones/${p.id}-t.svg` : existsSync(`img/productos/${p.id}-t.webp`) ? `img/productos/${p.id}-t.webp` : p.fotos[0];
+const suelta = (p) => existsSync(`img/productos/${p.id}-t.webp`) ? `img/productos/${p.id}-t.webp` : p.fotos[0];
 const chica = (f) => { const s = f.replace(/\.webp$/, "-s.webp"); return existsSync(s) ? s : f; };
 const foto = (p, r, i = 0, { grande = false, prioridad = false, medidas = "(max-width: 700px) 50vw, 290px" } = {}) => {
   const f = p.fotos[i], s = chica(f);
@@ -61,7 +70,7 @@ const ficha = (p, r, medidas) => `<li class="ficha" data-tipo="${p.tipo}" data-m
     ${precio(p)}
   </a>
 </li>`;
-const de = (tipo) => productos.filter((p) => p.tipo === tipo).sort((a, b) => !!b.destacado - !!a.destacado);
+const de = (tipo) => productos.filter((p) => p.tipo === tipo).sort((a, b) => !!a.sinFoto - !!b.sinFoto || !!b.destacado - !!a.destacado); // sin foto, al final
 const ordenados = Object.keys(TIPOS).flatMap(de);
 const ACCESORIOS = ["cargador", "apple", "forro"];
 const notaPrecios = tienda.preciosConfirmados ? '<p class="nota">Te confirmamos color y disponibilidad antes de que pagues.</p>' : '<p class="nota">Los precios son de referencia. Te confirmamos precio y disponibilidad antes de que pagues.</p>';
@@ -73,7 +82,7 @@ const tono = (p) => TONOS[p.marca] || ["#0c2f73", "#2f6fd6"];
 
 const bloques = (r) => ({
   raiz: r,
-  marcas: leer("paginas/_marcas-lista.html"),
+  marcas: cintaMarcas(),
   cotizar: leer("paginas/_cotizar.html"),
   preguntas: leer("paginas/_preguntas.html"),
   despiece: leer("paginas/_despiece.html"),
@@ -82,13 +91,13 @@ const bloques = (r) => ({
   relojes: `<ul class="rejilla rejilla--deslizar">${de("reloj").slice(0, 4).map((p) => ficha(p, r)).join("")}</ul>`,
   tablets: `<ul class="rejilla rejilla--deslizar">${de("tablet").slice(0, 4).map((p) => ficha(p, r, "(max-width: 700px) 100vw, 400px")).join("")}</ul>`,
   categorias: `<nav class="ancho categorias" aria-label="Categorías">
-  <a class="categoria categoria--celulares" href="${r}tienda.html?tipo=celular"><strong>Celulares</strong><span>${desde("celular")}</span><img src="${r}img/categorias/celulares.webp" alt="" width="1000" height="760" loading="lazy"></a>
-  <a class="categoria categoria--tablets" href="${r}tienda.html?tipo=tablet"><strong>Tablets</strong><span>${desde("tablet")}</span><img src="${r}img/categorias/tablets.webp" alt="" width="900" height="720" loading="lazy"></a>
-  <a class="categoria categoria--relojes" href="${r}tienda.html?tipo=reloj"><strong>Relojes</strong><span>${desde("reloj")}</span><img src="${r}img/categorias/relojes.webp" alt="" width="661" height="695" loading="lazy"></a>
-  <a class="categoria categoria--audifonos" href="${r}tienda.html?tipo=audifono"><strong>Audífonos</strong><span>${desde("audifono")}</span><img src="${r}img/categorias/audifonos.webp" alt="" width="452" height="698" loading="lazy"></a>
-  <a class="categoria categoria--reparar" href="${r}reparaciones.html" data-circuito="tarjeta"><canvas class="circuito" aria-hidden="true"></canvas><strong>Reparaciones</strong><span>Cotiza o agenda tu cita</span><img src="${r}img/categorias/reparar.webp" alt="" width="1000" height="800" loading="lazy"></a>
+  <a class="categoria categoria--celulares" href="${r}tienda.html?tipo=celular"><strong>Celulares</strong><span>${desde("celular")}</span><img src="${r}img/categorias/celulares.webp" alt="" width="1150" height="1093" loading="lazy"></a>
+  <a class="categoria categoria--tablets" href="${r}tienda.html?tipo=tablet"><strong>Tablets</strong><span>${desde("tablet")}</span><img src="${r}img/categorias/tablets.webp" alt="" width="900" height="607" loading="lazy"></a>
+  <a class="categoria categoria--relojes" href="${r}tienda.html?tipo=reloj"><strong>Relojes</strong><span>${desde("reloj")}</span><img src="${r}img/categorias/relojes.webp" alt="" width="760" height="647" loading="lazy"></a>
+  <a class="categoria categoria--audifonos" href="${r}tienda.html?tipo=audifono"><strong>Audífonos</strong><span>${desde("audifono")}</span><img src="${r}img/categorias/audifonos.webp" alt="" width="630" height="640" loading="lazy"></a>
+  <a class="categoria categoria--reparar" href="${r}reparaciones.html"><strong>Reparaciones</strong><span>Cotiza o agenda tu cita</span><img src="${r}img/categorias/reparar.webp" alt="" width="1400" height="933" loading="lazy"></a>
 </nav>`,
-  vitrina: de("celular").filter((p) => p.disponible).slice(0, 6).map((p) => `<li class="lamina${/\.svg$|-t\.webp$/.test(suelta(p)) ? "" : " lamina--foto"}" style="--color:${tono(p)[0]};--claro:${tono(p)[1]}">
+  vitrina: de("celular").filter((p) => p.disponible).slice(0, 6).map((p) => `<li class="lamina${/-t\.webp$/.test(suelta(p)) ? "" : " lamina--foto"}" style="--color:${tono(p)[0]};--claro:${tono(p)[1]}">
     <div class="lamina__texto"><h3>${e(p.nombre)}</h3><p>${e(resumen(p))}</p><p class="lamina__precio">${precio(p)}</p><a class="boton boton--claro" href="${r}producto/${p.id}.html" aria-label="Ver celular ${e(p.nombre)}">Ver celular</a></div>
     <div class="lamina__foto"><img src="${r}${suelta(p)}" alt="" width="400" height="400" loading="lazy"></div></li>`).join(""),
   combo: (() => {
@@ -141,7 +150,7 @@ const FUENTE = "https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@
 const huella = (f) => createHash("sha1").update(leer(f)).digest("hex").slice(0, 8);
 const v = { css: huella("css/estilos.css"), sitio: huella("js/sitio.js") };
 
-const pagina = ({ ruta, titulo, descripcion, cuerpo, r = "", clase = "", indexar = true, extra = "", imagen = "img/og-image.jpg", guiones = [], simbolos = false }) => {
+const pagina = ({ ruta, titulo, descripcion, cuerpo, r = "", clase = "", indexar = true, extra = "", imagen = "img/og-image.jpg", guiones = []}) => {
   const actual = ruta.replace(/^index\.html$/, "");
   return `<!DOCTYPE html>
 <html lang="es-CO">
@@ -169,7 +178,7 @@ ${indexar ? `<link rel="canonical" href="${url}${actual}">` : '<meta name="robot
 <link rel="stylesheet" href="${r}css/estilos.css?v=${v.css}">
 ${extra}</head>
 <body${clase ? ` class="${clase}"` : ""} data-raiz="${r}">
-${leer("paginas/_letras.svg")}${simbolos ? leer("paginas/_marcas.svg") : ""}
+${leer("paginas/_letras.svg")}
 <a href="#contenido" class="saltar">Saltar al contenido</a>
 <header class="cabecera" id="cabecera">
   <div class="ancho cabecera__fila">
@@ -226,7 +235,7 @@ const producto = (p) => {
     <div class="galeria" id="galeria">
       <div class="galeria__principal">${p.fotos.map((_, i) => foto(p, r, i, { grande: true, prioridad: !i, medidas: "(max-width: 900px) 100vw, 640px" }).replace("<img", `<img${i ? " hidden" : ""}`)).join("")}</div>
       ${p.fotos.length > 1 ? `<div class="galeria__miniaturas">${p.fotos.map((f, i) => `<button type="button" aria-pressed="${!i}" aria-label="Ver foto ${i + 1}"><img src="${r}${chica(f)}" alt="" width="500" height="500"></button>`).join("")}</div>` : ""}
-      <p class="nota">${p.dibujo ? "Ilustración. Pídenos fotos reales del equipo antes de comprar." : "Imagen de la marca. El color puede variar: confírmalo con nosotros antes de comprar."}</p>
+      <p class="nota">${p.sinFoto ? "Todavía no tenemos foto de este producto. Pídenosla antes de comprar." : "Imagen de la marca. El color puede variar: confírmalo con nosotros antes de comprar."}</p>
     </div>
     <div class="producto__info">
       <h1>${e(p.nombre)}</h1>
@@ -246,19 +255,16 @@ const producto = (p) => {
   <section class="seccion"><h2>También te puede servir</h2><ul class="rejilla">${parecidos.map((x) => ficha(x, r)).join("")}</ul></section>
 </div>`;
   const descripcion = `${p.nombre}${resumen(p) ? `, ${resumen(p)}` : ""}. ${p.versiones.length > 1 ? "Desde" : "Precio:"} ${pesos(p.precio).replace("\u00a0", "")} en ${tienda.nombre}, ${tienda.ciudad || "Colombia"}.`;
-  const ld = { "@context": "https://schema.org", "@type": "Product", name: p.nombre, description: descripcion, ...(!p.dibujo && { image: p.fotos.map((f) => url + f) }), ...(p.marca && { brand: { "@type": "Brand", name: p.marca } }), ...(tienda.preciosConfirmados && { offers: { "@type": "AggregateOffer", lowPrice: p.precio, highPrice: Math.max(...p.versiones.map((v) => v.precio)), offerCount: p.versiones.length, priceCurrency: "COP", availability: `https://schema.org/${p.disponible ? "InStock" : "OutOfStock"}`, url: `${url}producto/${p.id}.html` } }) };
-  return pagina({ ruta: `producto/${p.id}.html`, r, titulo: `${p.nombre} | ${tienda.nombre}`, descripcion, cuerpo: rellenar(cuerpo, piezas(r)), ...(!p.dibujo && { imagen: p.fotos[0] }), guiones: ["producto.js"], extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` });
+  const ld = { "@context": "https://schema.org", "@type": "Product", name: p.nombre, description: descripcion, ...(!p.sinFoto && { image: p.fotos.map((f) => url + f) }), ...(p.marca && { brand: { "@type": "Brand", name: p.marca } }), ...(tienda.preciosConfirmados && { offers: { "@type": "AggregateOffer", lowPrice: p.precio, highPrice: Math.max(...p.versiones.map((v) => v.precio)), offerCount: p.versiones.length, priceCurrency: "COP", availability: `https://schema.org/${p.disponible ? "InStock" : "OutOfStock"}`, url: `${url}producto/${p.id}.html` } }) };
+  return pagina({ ruta: `producto/${p.id}.html`, r, titulo: `${p.nombre} | ${tienda.nombre}`, descripcion, cuerpo: rellenar(cuerpo, piezas(r)), ...(!p.sinFoto && { imagen: p.fotos[0] }), guiones: ["producto.js"], extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` });
 };
 
 /* ---------- Escribir todo ---------- */
 rmSync(SALIDA, { recursive: true, force: true });
 mkdirSync(`${SALIDA}/producto`, { recursive: true });
 for (const f of ["css", "js", "img", "manifest.webmanifest", ".nojekyll"]) cpSync(f, `${SALIDA}/${f}`, { recursive: true });
-mkdirSync(`${SALIDA}/img/ilustraciones`, { recursive: true });
-for (const p of productos.filter((p) => p.dibujo)) {
-  writeFileSync(`${SALIDA}/img/ilustraciones/${p.id}.svg`, ilustrar(p));
-  if (p.tipo === "celular") writeFileSync(`${SALIDA}/img/ilustraciones/${p.id}-t.svg`, ilustrar(p, true));
-}
+mkdirSync(`${SALIDA}/img/sin-foto`, { recursive: true });
+for (const m of new Set(productos.filter((p) => p.sinFoto).map((p) => p.marca))) writeFileSync(`${SALIDA}/img/sin-foto/${slug(m)}.svg`, sinFoto(m));
 const { whatsapp, horario, horarioConfirmado, cerrados, preciosConfirmados, envios, pagoEnLinea, direccion, ciudad, mapa, correo } = tienda;
 const datosJs = `const TIENDA = ${JSON.stringify({ whatsapp, horario, horarioConfirmado, cerrados, envios, pagoEnLinea: pagoEnLinea && preciosConfirmados, direccion, ciudad, mapa, correo })};\nconst PRODUCTOS = ${JSON.stringify(Object.fromEntries(vendibles.filter((v) => v.disponible).map(({ id, nombre, precio, producto: p }) => [id, { nombre: p.nombre, version: nombre, precio, foto: chica(p.fotos[0]), pagina: p.id, tipo: TIPOS[p.tipo], marca: p.marca, ...(p.tipo === "celular" && { grande: suelta(p) }) }])))};\n`;
 writeFileSync(`${SALIDA}/js/datos.js`, datosJs);
@@ -271,7 +277,7 @@ for (const f of readdirSync("paginas").filter((f) => /^[^_].*\.html$/.test(f))) 
   let cuerpo = rellenar(t.replace(/^<!--[\s\S]*?-->\s*/, ""), piezas(r));
   if (cab.documento) cuerpo = `<div class="ancho documento"><h1>${cab.documento}</h1>\n<div class="documento__texto">${cuerpo}</div></div>`;
   const indexar = cab.indexar !== "no";
-  writeFileSync(`${SALIDA}/${f}`, pagina({ ruta: f, r, titulo: cab.titulo, descripcion: cab.descripcion, cuerpo, indexar, clase: cab.clase, simbolos: /#b-/.test(cuerpo), guiones: (cab.guiones || "").split(/\s+/).filter(Boolean),
+  writeFileSync(`${SALIDA}/${f}`, pagina({ ruta: f, r, titulo: cab.titulo, descripcion: cab.descripcion, cuerpo, indexar, clase: cab.clase, guiones: (cab.guiones || "").split(/\s+/).filter(Boolean),
     extra: f === "index.html" ? `<link rel="preload" as="image" href="img/logo/g.webp" imagesrcset="img/logo/g-m.webp 720w, img/logo/g.webp 1220w" imagesizes="(max-width: 640px) 70vw, 470px" fetchpriority="high">\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MobilePhoneStore", name: tienda.nombre, url, image: `${url}img/og-image.jpg`, ...(tienda.whatsapp && { telephone: `+${tienda.whatsapp}` }), ...(tienda.direccion && { address: { "@type": "PostalAddress", streetAddress: tienda.direccion, addressLocality: tienda.ciudad, addressCountry: "CO" } }) })}</script>\n` : "" }));
   if (indexar) mapaSitio.push(f === "index.html" ? "" : f);
 }
