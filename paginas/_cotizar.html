@@ -1,0 +1,22 @@
+<div class="panel">
+          <div class="pestanas" role="tablist" aria-label="Cotizar o agendar">
+            <button type="button" role="tab" id="tab-cotizador" aria-controls="cotizador" aria-selected="true">Cotizar</button>
+            <button type="button" role="tab" id="tab-agendar" aria-controls="agendar" aria-selected="false" tabindex="-1">Agendar cita</button>
+          </div>
+          <div id="cotizador" role="tabpanel" aria-labelledby="tab-cotizador"><form>
+            <fieldset><legend>Equipo</legend><div class="opciones" data-name="tipo" data-single><button type="button" class="opcion" aria-pressed="true" data-value="Celular">Celular</button><button type="button" class="opcion" aria-pressed="false" data-value="Tablet">Tablet</button></div></fieldset>
+            <fieldset><legend>Marca</legend><div class="opciones" data-name="marca" data-single><button type="button" class="opcion" aria-pressed="false" data-value="Apple">Apple</button><button type="button" class="opcion" aria-pressed="false" data-value="Samsung">Samsung</button><button type="button" class="opcion" aria-pressed="false" data-value="Xiaomi">Xiaomi</button><button type="button" class="opcion" aria-pressed="false" data-value="Motorola">Motorola</button><button type="button" class="opcion" aria-pressed="false" data-value="Huawei">Huawei</button><button type="button" class="opcion" aria-pressed="false" data-value="Otra">Otra</button></div></fieldset>
+            <fieldset><legend>¿Qué le pasa? Puedes elegir varias.</legend><div class="opciones" data-name="falla"><button type="button" class="opcion" aria-pressed="false" data-value="Pantalla">Pantalla rota</button><button type="button" class="opcion" aria-pressed="false" data-value="Batería">Batería</button><button type="button" class="opcion" aria-pressed="false" data-value="Puerto de carga">No carga</button><button type="button" class="opcion" aria-pressed="false" data-value="Cámara">Cámara</button><button type="button" class="opcion" aria-pressed="false" data-value="Tapa trasera">Tapa trasera</button><button type="button" class="opcion" aria-pressed="false" data-value="Se mojó">Se mojó</button><button type="button" class="opcion" aria-pressed="false" data-value="Placa o software">No enciende o va lento</button><button type="button" class="opcion" aria-pressed="false" data-value="Audio o botones">Audio o botones</button></div></fieldset>
+            <label class="campo">Modelo, si lo sabes<input type="text" name="modelo" id="cotModelo" placeholder="Galaxy A54" autocomplete="off"></label>
+            <p class="resumen" id="cotResumen" aria-live="polite"></p>
+            <button type="submit" class="boton">Pedir cotización</button>
+          </form></div>
+          <div id="agendar" role="tabpanel" aria-labelledby="tab-agendar" hidden><form novalidate>
+            <fieldset><legend>Día</legend><div class="dias" id="dias"></div></fieldset>
+            <fieldset><legend>Hora</legend><div class="opciones" id="horas"><p class="ayuda">Elige primero un día.</p></div></fieldset>
+            <label class="campo">Tu nombre<input type="text" name="nombre" id="citaNombre" autocomplete="name"></label>
+            <label class="campo">Equipo y falla<input type="text" name="equipo" id="citaEquipo" placeholder="iPhone 11, no carga"></label>
+            <p class="resumen" id="citaResumen" aria-live="polite"></p>
+            <button type="submit" class="boton">Agendar cita</button>
+          </form></div>
+        </div>

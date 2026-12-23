@@ -1,4 +1,4 @@
-# Publica la web en GitHub Pages cada vez que cambia la rama main.
+# Arma la web y la publica en GitHub Pages cada vez que cambia la rama main.
 name: Publicar en GitHub Pages
 
 on:
@@ -16,20 +16,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 1. Prepara y sube los archivos de la web
+  # 1. Revisa los datos, arma las páginas y las sube
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el código
         uses: actions/checkout@v4
 
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Probar el cálculo de los pagos
+        run: node --test pruebas/*.test.mjs
+
+      - name: Armar las páginas
+        run: node construir.mjs
+
       - name: Configurar Pages
         uses: actions/configure-pages@v5
-
-      - name: Preparar los archivos de la web
-        run: |
-          mkdir -p _site
-          cp -r index.html garantia.html 404.html robots.txt sitemap.xml manifest.webmanifest .nojekyll css js img _site/
 
       - name: Subir la web
         uses: actions/upload-pages-artifact@v3

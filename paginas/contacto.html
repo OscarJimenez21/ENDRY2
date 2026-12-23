@@ -1,0 +1,15 @@
+<!--
+titulo: Contacto | Tecnology Glass
+descripcion: Escríbenos para comprar, reparar tu equipo o usar tu garantía.
+guiones: contacto.js
+-->
+<div class="ancho reparar contacto">
+  <div><h1>Escríbenos</h1><p>Cuéntanos qué necesitas y te respondemos por WhatsApp.</p><dl class="tabla" id="contactoDatos"></dl></div>
+  <form id="contactoForm" class="panel" novalidate>
+    <label class="campo">Tu nombre<input name="nombre" autocomplete="name"></label>
+    <label class="campo">¿Qué necesitas?<select name="motivo"><option>Reparar un equipo</option><option>Comprar un producto</option><option>Usar mi garantía</option><option>Devolver una compra</option><option>Mis datos personales</option></select></label>
+    <label class="campo">Mensaje<textarea name="mensaje" rows="5"></textarea></label>
+    <p class="falta" id="contactoError" role="alert"></p>
+    <button class="boton">Enviar mensaje</button>
+  </form>
+</div>

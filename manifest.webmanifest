@@ -1,22 +1,64 @@
 {
-  "name": "Tecnology Glass — Celulares, tablets y servicio técnico",
+  "name": "Tecnology Glass",
   "short_name": "Tecnology Glass",
-  "description": "Venta de celulares y tablets, accesorios y servicio técnico de reparación. Cotiza y agenda por WhatsApp.",
+  "description": "Venta y reparación de celulares y tablets.",
   "lang": "es-CO",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07142e",
-  "theme_color": "#07142e",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
-    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Cotizar reparación", "short_name": "Cotizar", "url": "./#cotizador", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Agendar cita", "short_name": "Agendar", "url": "./#agendar", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Ofertas del mes", "short_name": "Ofertas", "url": "./#ofertas", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "Ver la tienda",
+      "url": "./tienda.html",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Cotizar reparación",
+      "url": "./reparaciones.html#cotizador",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Agendar cita",
+      "url": "./reparaciones.html#agendar",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://oscarjimenez21.github.io/ENDRY2/sitemap.xml
