@@ -16,15 +16,45 @@ const WHATSAPP_NUMBER = "0000000000";
    precio:      número sin puntos (ej. 1299000) o null para "Consultar precio"
    imagen:      ruta de una foto (ej. "img/productos/iphone-15.jpg") o null para el dibujo
    etiqueta:    texto destacado opcional (ej. "Nuevo", "Más vendido") o null
+   detalles:    lista de puntos que se ven en la ventana "Ver detalles"
+   colores:     colores disponibles: [nombre, código de color]. ⚠️ De ejemplo: pon los reales.
    ========================================================= */
 const PRODUCTOS = [
-  { nombre: "iPhone", categoria: "celular", descripcion: "Varios modelos y capacidades disponibles.", precio: null, imagen: null, etiqueta: "Más vendido" },
-  { nombre: "Samsung Galaxy", categoria: "celular", descripcion: "Gama alta, media y de entrada.", precio: null, imagen: null, etiqueta: null },
-  { nombre: "Xiaomi / Redmi", categoria: "celular", descripcion: "Excelente relación calidad-precio.", precio: null, imagen: null, etiqueta: null },
-  { nombre: "Motorola", categoria: "celular", descripcion: "Resistentes, con gran batería.", precio: null, imagen: null, etiqueta: null },
-  { nombre: "iPad", categoria: "tablet", descripcion: "Para estudiar, trabajar y crear.", precio: null, imagen: null, etiqueta: null },
-  { nombre: "Samsung Galaxy Tab", categoria: "tablet", descripcion: "Pantallas grandes para todo el día.", precio: null, imagen: null, etiqueta: "Nuevo" },
-  { nombre: "Lenovo / Xiaomi Pad", categoria: "tablet", descripcion: "Ideales para clases y entretenimiento.", precio: null, imagen: null, etiqueta: null },
+  {
+    nombre: "iPhone", categoria: "celular", descripcion: "Varios modelos y capacidades disponibles.", precio: null, imagen: null, etiqueta: "Más vendido",
+    detalles: ["Varias capacidades de almacenamiento", "Te ayudamos a pasar tus fotos y contactos", "Entregado probado y con garantía"],
+    colores: [["Negro", "#1d2129"], ["Blanco", "#eef1f6"], ["Azul", "#3b6fe0"], ["Rosado", "#e8b4c3"]],
+  },
+  {
+    nombre: "Samsung Galaxy", categoria: "celular", descripcion: "Gama alta, media y de entrada.", precio: null, imagen: null, etiqueta: null,
+    detalles: ["Modelos de gama alta, media y de entrada", "Configuración inicial incluida", "Entregado probado y con garantía"],
+    colores: [["Negro", "#1d2129"], ["Azul", "#3b6fe0"], ["Verde", "#7fa89a"], ["Morado", "#8b7bd8"]],
+  },
+  {
+    nombre: "Xiaomi / Redmi", categoria: "celular", descripcion: "Excelente relación calidad-precio.", precio: null, imagen: null, etiqueta: null,
+    detalles: ["Muy buena relación calidad-precio", "Carga rápida en la mayoría de modelos", "Entregado probado y con garantía"],
+    colores: [["Negro", "#1d2129"], ["Azul", "#3b6fe0"], ["Verde", "#7fa89a"]],
+  },
+  {
+    nombre: "Motorola", categoria: "celular", descripcion: "Resistentes, con gran batería.", precio: null, imagen: null, etiqueta: null,
+    detalles: ["Batería de larga duración", "Android sencillo y fluido", "Entregado probado y con garantía"],
+    colores: [["Negro", "#1d2129"], ["Azul", "#3b6fe0"], ["Gris", "#6b7280"]],
+  },
+  {
+    nombre: "iPad", categoria: "tablet", descripcion: "Para estudiar, trabajar y crear.", precio: null, imagen: null, etiqueta: null,
+    detalles: ["Ideal para estudiar, trabajar y dibujar", "Compatible con teclado y lápiz (según modelo)", "Entregado probado y con garantía"],
+    colores: [["Gris", "#6b7280"], ["Plata", "#c3cad6"], ["Azul", "#3b6fe0"], ["Rosado", "#e8b4c3"]],
+  },
+  {
+    nombre: "Samsung Galaxy Tab", categoria: "tablet", descripcion: "Pantallas grandes para todo el día.", precio: null, imagen: null, etiqueta: "Nuevo",
+    detalles: ["Pantalla grande para series y clases", "Batería para todo el día", "Entregado probado y con garantía"],
+    colores: [["Gris", "#6b7280"], ["Plata", "#c3cad6"], ["Morado", "#8b7bd8"]],
+  },
+  {
+    nombre: "Lenovo / Xiaomi Pad", categoria: "tablet", descripcion: "Ideales para clases y entretenimiento.", precio: null, imagen: null, etiqueta: null,
+    detalles: ["Perfecta para clases virtuales", "Gran pantalla a buen precio", "Entregado probado y con garantía"],
+    colores: [["Gris", "#6b7280"], ["Azul", "#3b6fe0"]],
+  },
 ];
 
 /* =========================================================
@@ -71,7 +101,7 @@ const bindWhatsApp = (root = document) => {
    ========================================================= */
 const productGrid = $("#productGrid");
 if (productGrid) {
-  const cards = PRODUCTOS.map((p) => {
+  const cards = PRODUCTOS.map((p, i) => {
     const tablet = p.categoria === "tablet";
     const media = p.imagen
       ? `<img src="${escapeHTML(p.imagen)}" alt="${escapeHTML(p.nombre)}" loading="lazy">`
@@ -81,11 +111,12 @@ if (productGrid) {
     return `
       <article class="product reveal" data-category="${tablet ? "tablet" : "celular"}">
         ${p.etiqueta ? `<span class="product__ribbon">${escapeHTML(p.etiqueta)}</span>` : ""}
-        <div class="product__img">${media}</div>
+        <button type="button" class="product__img" data-detail="${i}" aria-label="Ver detalles de ${escapeHTML(p.nombre)}">${media}</button>
         <span class="product__tag${tablet ? " product__tag--tablet" : ""}">${tablet ? "Tablet" : "Celular"}</span>
         <h3 class="product__name">${escapeHTML(p.nombre)}</h3>
         <p class="product__desc">${escapeHTML(p.descripcion)}</p>
         ${precio}
+        <button type="button" class="product__more" data-detail="${i}">Ver detalles <span aria-hidden="true">→</span></button>
         <a href="#" class="btn btn--outline btn--full" data-whatsapp="${escapeHTML(msg)}">${p.precio ? "Lo quiero" : "Consultar precio"}</a>
       </article>`;
   });
@@ -121,6 +152,85 @@ if (offerGrid) {
 }
 
 bindWhatsApp();
+
+/* =========================================================
+   Ventana de detalle de producto
+   ========================================================= */
+if (productGrid) {
+  const modal = document.createElement("dialog");
+  modal.className = "modal";
+  modal.id = "productModal";
+  modal.setAttribute("aria-labelledby", "modalTitle");
+  document.body.appendChild(modal);
+  let actual = null, colorSel = null;
+
+  const waBtn = () => $(".modal__wa", modal);
+  const actualizarWa = () => {
+    const p = PRODUCTOS[actual];
+    const color = colorSel !== null && p.colores ? p.colores[colorSel][0] : null;
+    const msg = `Hola, quiero información y precio de ${p.nombre}${color ? ` en color ${color.toLowerCase()}` : ""}.`;
+    waBtn().href = waLink(msg);
+    waBtn().textContent = color ? `Lo quiero en ${color.toLowerCase()}` : (p.precio ? "Lo quiero" : "Consultar precio");
+  };
+
+  const abrir = (i) => {
+    actual = i; colorSel = null;
+    const p = PRODUCTOS[i];
+    const tablet = p.categoria === "tablet";
+    const colores = p.colores || [];
+    modal.innerHTML = `
+      <div class="modal__box">
+        <button type="button" class="modal__close" aria-label="Cerrar">✕</button>
+        <div class="modal__media">
+          ${p.imagen
+            ? `<img src="${escapeHTML(p.imagen)}" alt="${escapeHTML(p.nombre)}">`
+            : `<div class="device device--${tablet ? "tablet" : "phone"} device--big"></div>`}
+        </div>
+        <div class="modal__info">
+          <span class="product__tag${tablet ? " product__tag--tablet" : ""}">${tablet ? "Tablet" : "Celular"}</span>
+          <h2 class="modal__title" id="modalTitle">${escapeHTML(p.nombre)}</h2>
+          <p class="modal__desc">${escapeHTML(p.descripcion)}</p>
+          ${p.detalles && p.detalles.length ? `<ul class="checklist modal__list">${p.detalles.map((d) => `<li>${escapeHTML(d)}</li>`).join("")}</ul>` : ""}
+          ${colores.length ? `
+            <p class="modal__label">Colores <span id="colorName"></span></p>
+            <div class="swatches" role="radiogroup" aria-label="Colores">
+              ${colores.map(([n, hex], k) => `<button type="button" class="swatch" role="radio" aria-checked="false" aria-label="${escapeHTML(n)}" title="${escapeHTML(n)}" data-k="${k}" style="--c:${escapeHTML(hex)}"></button>`).join("")}
+            </div>` : ""}
+          <p class="modal__price">${p.precio ? pesos(p.precio) : "Precio según modelo y capacidad"}</p>
+          <a class="btn btn--primary btn--full modal__wa" target="_blank" rel="noopener" href="#"></a>
+          <p class="modal__note">Te respondemos por WhatsApp con modelos, precios y disponibilidad.</p>
+        </div>
+      </div>`;
+    actualizarWa();
+    $(".modal__close", modal).addEventListener("click", cerrar);
+    $$(".swatch", modal).forEach((b) => b.addEventListener("click", () => {
+      colorSel = +b.dataset.k;
+      $$(".swatch", modal).forEach((x) => { x.classList.toggle("is-selected", x === b); x.setAttribute("aria-checked", x === b); });
+      const dev = $(".device--big", modal);
+      if (dev) dev.style.setProperty("--device-color", colores[colorSel][1]);
+      $("#colorName", modal).textContent = `· ${colores[colorSel][0]}`;
+      actualizarWa();
+    }));
+    document.body.classList.add("no-scroll");
+    modal.showModal();
+    $(".modal__close", modal).focus();
+  };
+
+  const cerrar = () => {
+    if (!modal.open) return;
+    if (reduceMotion) { modal.close(); return; }
+    modal.classList.add("is-closing");
+    setTimeout(() => { modal.classList.remove("is-closing"); modal.close(); }, 200);
+  };
+  modal.addEventListener("close", () => document.body.classList.remove("no-scroll"));
+  modal.addEventListener("cancel", (e) => { e.preventDefault(); cerrar(); }); // tecla Escape
+  modal.addEventListener("click", (e) => { if (e.target === modal) cerrar(); }); // clic fuera
+
+  productGrid.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-detail]");
+    if (t) abrir(+t.dataset.detail);
+  });
+}
 
 /* =========================================================
    Menú móvil y encabezado
