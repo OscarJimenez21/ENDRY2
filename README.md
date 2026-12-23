@@ -10,17 +10,26 @@ Tienda y taller de celulares y tablets. Publicada en https://oscarjimenez21.gith
 | Productos, precios, colores, agotados | `datos/productos.mjs` |
 | Garantía, devoluciones, privacidad, quiénes somos | `paginas/` |
 | Fotos de productos | `img/productos/` |
-| Celulares que giran | `img/giro/` |
 
 En GitHub: abre el archivo, toca el lápiz (**Edit this file**), haz el cambio y toca **Commit changes**. En uno o dos minutos la página se actualiza sola. Si un dato quedó mal escrito, no se publica y la página sigue como estaba; el motivo aparece en la pestaña **Actions**.
 
-Cada producto de `datos/productos.mjs` crea su propia página y entra solo a los carruseles, las categorías, el buscador y el combo. Para agregar uno, copia un bloque completo, cambia el `id` y sube sus fotos como `img/productos/<id>-1.jpg`, `<id>-2.jpg`. Sin fotos sale con el logo. Si un celular tiene imágenes en `img/giro/` su página permite girarlo, y si las tiene en `img/vitrina/` gira en el carrusel; al poner fotos reales, borra las de ese celular en `img/giro/`, `img/giro/m/` y `img/vitrina/`.
+Cada producto es una línea de `datos/productos.mjs`. Crea su propia página y entra solo a la tienda, el menú, el buscador y la portada.
+
+```js
+{ id: "galaxy-a07", tipo: "celular", marca: "Samsung", nombre: "Galaxy A07", forma: "celular", versiones: [["64 GB, 4G", 479900], ["128 GB, 4 GB de RAM, 4G", 509900]] },
+```
+
+- **Cambiar un precio:** edita el número, sin puntos.
+- **Marcar una versión agotada:** `["64 GB, 4G", 479900, "agotada"]`.
+- **Poner fotos:** súbelas como `img/productos/galaxy-a07-1.jpg`, `galaxy-a07-2.jpg`. Reemplazan la ilustración.
+
+No escribas aquí los costos de los proveedores: este repositorio es público.
 
 ## Cómo funciona el carrito
 
 El cliente agrega productos, escribe sus datos y envía el pedido por WhatsApp. El carrito queda guardado en su navegador. Mientras `whatsapp` esté vacío, el pedido se copia y la página avisa que el número se activa pronto.
 
-Cuando los precios sean los reales, pon `preciosConfirmados: true`. Así desaparece el aviso de precios de referencia.
+Con `preciosConfirmados: false` la página avisa que los precios son de referencia.
 
 ## Activar el pago en línea
 
@@ -40,6 +49,7 @@ El total se calcula en el servidor (`functions/api/pago.js`) con los precios de 
 
 ```
 construir.mjs     Arma el sitio en _site/ (node construir.mjs)
+ilustraciones.mjs Dibujos para los productos sin foto
 paginas/          Texto de cada página; las que empiezan por _ son piezas repetidas
 css/ js/ img/     Diseño, funcionamiento e imágenes (img/logo tiene el logo por capas)
 functions/api/    Pago en línea, para Cloudflare Pages
@@ -51,4 +61,4 @@ marca/            Tarjetas y stickers para imprimir
 
 Descarga todo en un ZIP: https://github.com/OscarJimenez21/ENDRY2/archive/refs/heads/main.zip
 
-Los logos de las marcas vienen de [Simple Icons](https://simpleicons.org) y pertenecen a cada fabricante. Las fotos de productos son ilustraciones 3D de referencia.
+Los logos de las marcas vienen de [Simple Icons](https://simpleicons.org) y pertenecen a cada fabricante. Los productos sin foto muestran una ilustración.

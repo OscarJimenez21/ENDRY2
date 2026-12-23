@@ -26,25 +26,6 @@
     medir();
   });
 
-  /* ---------- Vitrina: el celular gira mientras se pasa de uno a otro ---------- */
-  const vitrina = $("#vitrina"), N = 9;
-  if (vitrina && !quieto) {
-    const hojas = $$("[data-vitrina]", vitrina).map((el) => ({ el, img: $("img", el), rutas: [] }));
-    const girar = (h, x) => { const s = h.rutas[Math.max(0, Math.min(N - 1, Math.round(x)))]; if (s && h.img.src !== s) h.img.src = s; };
-    const mover = () => { const v = vitrina.getBoundingClientRect(); hojas.forEach((h) => { if (h.raton) return; const r = h.el.getBoundingClientRect(); girar(h, 6 - (r.left - v.left - parseFloat(getComputedStyle(vitrina).paddingLeft)) / r.width * 6); }); };
-    new IntersectionObserver(([en], o) => {
-      if (!en.isIntersecting) return;
-      o.disconnect();
-      hojas.forEach((h) => { for (let i = 0; i < N; i++) { const m = new Image(); m.onload = () => { h.rutas[i] = m.src; }; m.src = `${raiz}img/vitrina/${h.el.dataset.vitrina}-${i}.webp`; } });
-    }, { rootMargin: "600px" }).observe(vitrina);
-    let pide = false;
-    vitrina.addEventListener("scroll", () => { if (!pide) { pide = true; requestAnimationFrame(() => { pide = false; mover(); }); } }, { passive: true });
-    if (matchMedia("(hover: hover)").matches) hojas.forEach((h) => {
-      h.el.addEventListener("pointermove", (e) => { const r = h.el.getBoundingClientRect(); h.raton = true; girar(h, (e.clientX - r.left) / r.width * (N - 1)); });
-      h.el.addEventListener("pointerleave", () => { h.raton = false; mover(); });
-    });
-  }
-
   /* ---------- Pasos: el circuito se enciende al bajar ---------- */
   const proceso = $("#proceso");
   if (proceso) {
@@ -72,13 +53,13 @@
       if (new URL(src, location.href).href !== foto.src) { foto.src = src; if (!quieto) foto.animate([{ opacity: 0, transform: "translateX(40px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,.8,.24,1)" }); }
       $$("img", cajas).forEach((i) => ex.includes(i.dataset.id) || i.remove());
       ex.forEach((id) => $(`[data-id="${id}"]`, cajas) || cajas.insertAdjacentHTML("beforeend", `<img data-id="${id}" src="${raiz}${seguro(PRODUCTOS[id].foto)}" alt="" width="84" height="84">`));
+      $("#comboVersion").textContent = PRODUCTOS[cel].version;
       $("#comboTotal").textContent = pesos([cel, ...ex].reduce((s, id) => s + PRODUCTOS[id].precio, 0));
     };
     combo.addEventListener("change", pintar);
     combo.addEventListener("submit", (e) => {
       e.preventDefault();
-      const cel = combo.elements.celular.value;
-      [cel, ...elegidos()].forEach((id) => { const p = PRODUCTOS[id]; Carrito.agregar(id, [p.base, p.pide && `para ${PRODUCTOS[cel].nombre}`].filter(Boolean).join(", "), 1); });
+      [combo.elements.celular.value, ...elegidos()].forEach((id) => Carrito.agregar(id, "", 1));
       Carrito.abrir();
     });
     pintar();

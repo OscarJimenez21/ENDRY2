@@ -33,7 +33,7 @@ document.addEventListener("click", (e) => {
 const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 {
   const cab = $("#cabecera"), menu = $("#menu"), boton = $("#menuBoton"), secciones = $$(".menu__boton");
-  const grande = matchMedia("(min-width: 961px)");
+  const grande = matchMedia("(min-width: 1101px)");
   let reloj, abiertoA = 0;
   const seccion = (b) => {
     clearTimeout(reloj);
@@ -82,7 +82,7 @@ const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036
   caja.innerHTML = `<form class="ancho" role="search"><label for="buscarTexto" class="oculto">Buscar</label><input id="buscarTexto" type="text" role="searchbox" placeholder="Busca un celular, un cargador, una reparación" autocomplete="off" enterkeyhint="search"><button type="button" class="enlace" data-cerrar>Cerrar</button></form><div class="ancho"><ul id="buscarLista"></ul><p id="buscarNada" role="status"></p></div>`;
   const texto = $("#buscarTexto"), lista = $("#buscarLista"), nada = $("#buscarNada");
   const PAGINAS = [["Reparar pantalla", "reparaciones.html?falla=Pantalla#cotizador", "vidrio roto display tactil arreglar"], ["Cambiar batería", "reparaciones.html?falla=Bater%C3%ADa#cotizador", "bateria descarga inflada arreglar reparar"], ["Reparar puerto de carga", "reparaciones.html?falla=Puerto%20de%20carga#cotizador", "no carga pin arreglar"], ["Reparar cámara", "reparaciones.html?falla=C%C3%A1mara#cotizador", "lente arreglar"], ["Agendar una cita", "reparaciones.html#agendar", "taller reparar turno"], ["Garantía", "garantia.html", "reclamo"], ["Envíos y entregas", "envios.html", "domicilio"], ["Cambios y devoluciones", "devoluciones.html", "retracto dinero"], ["Contacto", "contacto.html", "direccion telefono whatsapp horario"]];
-  const todo = [...Object.entries(PRODUCTOS).map(([id, p]) => ({ t: p.nombre, h: `producto/${id}.html`, k: `${p.marca} ${p.tipo}`, d: pesos(p.precio), f: p.foto })), ...PAGINAS.map(([t, h, k]) => ({ t, h, k }))].map((x) => ({ ...x, k: sinTildes(`${x.t} ${x.k}`) }));
+  const todo = [...Object.values(PRODUCTOS).filter((p, i, l) => l.findIndex((x) => x.pagina === p.pagina) === i).map((p) => ({ t: p.nombre, h: `producto/${p.pagina}.html`, k: `${p.marca} ${p.tipo}`, d: pesos(p.precio), f: p.foto })), ...PAGINAS.map(([t, h, k]) => ({ t, h, k }))].map((x) => ({ ...x, k: sinTildes(`${x.t} ${x.k}`) }));
   const pintar = () => {
     const q = sinTildes(texto.value).split(/\s+/).filter(Boolean).map((w) => (w.length > 4 ? w.replace(/(es|s)$/, "") : w));
     const r = (q.length ? todo.filter((x) => q.every((w) => x.k.includes(w))) : todo.filter((x) => x.f).slice(0, 4)).slice(0, 7);
@@ -122,7 +122,7 @@ const Carrito = {
   html() {
     return this.leer().map((x, i) => {
       const p = PRODUCTOS[x.id], n = seguro(p.nombre);
-      return `<li class="linea" data-i="${i}"><img src="${raiz}${seguro(p.foto)}" alt="" width="88" height="88"><h3><a href="${raiz}producto/${x.id}.html">${n}</a>${x.detalle ? `<small>${seguro(x.detalle)}</small>` : ""}</h3><span class="linea__total">${pesos(p.precio * x.n)}</span>
+      return `<li class="linea" data-i="${i}"><img src="${raiz}${seguro(p.foto)}" alt="" width="88" height="88"><h3><a href="${raiz}producto/${p.pagina}.html">${n}</a>${p.version ? `<small>${seguro(p.version)}</small>` : ""}</h3><span class="linea__total">${pesos(p.precio * x.n)}</span>
         <div class="linea__acciones"><div class="cantidad"><button type="button" data-mas="-1" aria-label="Quitar un ${n}"${x.n === 1 ? " disabled" : ""}>−</button><input type="number" value="${x.n}" min="1" max="${this.MAXIMO}" inputmode="numeric" aria-label="Cantidad de ${n}"><button type="button" data-mas="1" aria-label="Agregar un ${n}"${x.n === this.MAXIMO ? " disabled" : ""}>+</button></div><button type="button" class="enlace" data-quitar aria-label="Quitar ${n} del carrito">Quitar</button></div></li>`;
     }).join("");
   },

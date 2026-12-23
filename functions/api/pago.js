@@ -5,11 +5,11 @@
 //   WOMPI_PUBLICA     llave pública (pub_test_... o pub_prod_...)
 //   WOMPI_INTEGRIDAD  secreto de integridad
 import { tienda } from "../../datos/tienda.mjs";
-import { productos } from "../../datos/productos.mjs";
+import { vendibles } from "../../datos/catalogo.mjs";
 
 const responder = (datos, status = 200) => new Response(JSON.stringify(datos), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
-export const calcular = (pedido, catalogo = productos, envios = tienda.envios) => {
+export const calcular = (pedido, catalogo = vendibles, envios = tienda.envios) => {
   if (!Array.isArray(pedido?.productos) || !pedido.productos.length || pedido.productos.length > 50) throw new Error("El carrito está vacío.");
   let total = 0;
   for (const { id, n } of pedido.productos) {

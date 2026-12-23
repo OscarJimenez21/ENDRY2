@@ -14,7 +14,7 @@ export const tienda = {
   instagram: "",          // Enlace completo del perfil
   facebook: "",           // Enlace completo de la página
   razonSocial: "Tecnology Glass",
-  nit: "",
+  nit: "1126126463-7",
 
   // 0 = domingo ... 6 = sábado. [abre, cierra] en 24 horas, o null si no abre.
   horario: { 0: null, 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
@@ -23,7 +23,7 @@ export const tienda = {
 
   // true cuando los precios de productos.mjs sean los reales.
   // Mientras sea false, la tienda avisa que son de referencia y no se puede cobrar en línea.
-  preciosConfirmados: false,
+  preciosConfirmados: true,
 
   envios: {
     activos: true,

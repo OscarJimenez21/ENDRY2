@@ -6,23 +6,22 @@
     minis.forEach((m, k) => m.setAttribute("aria-pressed", k === i));
   }));
 
-  const form = $("#comprar"), cantidad = form.elements.cantidad, pregunta = form.elements.pregunta, error = $("#comprarError");
+  const form = $("#comprar"), cantidad = form.elements.cantidad;
   const leerCantidad = () => Math.min(Carrito.MAXIMO, Math.max(1, Math.floor(+cantidad.value) || 1));
   form.addEventListener("click", (e) => {
     const b = e.target.closest("[data-paso]");
     if (b) cantidad.value = Math.min(Carrito.MAXIMO, Math.max(1, leerCantidad() + +b.dataset.paso));
   });
-  pregunta?.addEventListener("input", () => { error.textContent = ""; pregunta.removeAttribute("aria-invalid"); });
+  // Cada versión tiene su precio
+  form.addEventListener("change", (e) => {
+    if (e.target.name !== "version") return;
+    form.dataset.id = e.target.value;
+    $("#precio").textContent = pesos(e.target.dataset.precio);
+  });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!cantidad) return;
-    if (pregunta && !pregunta.value.trim()) {
-      error.textContent = "Escribe el modelo del celular para enviarte el correcto.";
-      pregunta.setAttribute("aria-invalid", "true");
-      return pregunta.focus();
-    }
-    const detalle = [...$$("input:checked", form).map((x) => x.value), pregunta && `para ${pregunta.value.trim()}`].filter(Boolean).join(", ");
-    Carrito.agregar(form.dataset.id, detalle, leerCantidad());
+    Carrito.agregar(form.dataset.id, "", leerCantidad());
     cantidad.value = 1;
     Carrito.abrir();
   });
