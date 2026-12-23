@@ -9,7 +9,7 @@ Está hecho solo con HTML, CSS y JavaScript: no necesita programas, servidores n
 - Inicio con circuitos animados, texto que se escribe solo, logo con efecto 3D y aviso de **abierto/cerrado** en vivo (hora de Colombia).
 - **Ofertas del mes** con cuenta regresiva y porcentaje de descuento calculado solo.
 - **Catálogo** de celulares y tablets con filtro y ventana de **detalles** con colores.
-- **Servicio técnico**, **cotizador** de reparaciones, **agenda de citas** (días y horas según el horario) y comparador **antes/después**.
+- **Servicio técnico**, **cotizador** de reparaciones, **agenda de citas** (días y horas según el horario), comparador **antes/después** y **galería** con vista ampliada.
 - Accesorios, **consejos de cuidado** (tarjetas que giran), cifras, opiniones en **carrusel automático**, preguntas frecuentes, contacto y mapa.
 - Todos los botones abren **WhatsApp** con el mensaje ya escrito.
 - Página de **garantía y políticas** (`garantia.html`) y página de error (`404.html`).
@@ -46,6 +46,7 @@ Todo se edita con cualquier editor de texto. En GitHub puedes abrir el archivo, 
 | Datos del negocio para Google | `index.html` | Bloque `application/ld+json` al inicio |
 | Redes sociales | `index.html` y `garantia.html` | Pie de página, enlaces de Instagram, Facebook y TikTok |
 | Cifras (equipos reparados, clientes) | `index.html` | Sección **POR QUÉ NOSOTROS**, atributos `data-count` |
+| **Galería** (agrega fotos reales de tus trabajos) | `js/main.js` | Lista `TRABAJOS`: pon la ruta de la foto en `imagen` (súbela a `img/trabajos/`) |
 | **Opiniones de clientes** (las actuales son de ejemplo) | `js/main.js` | Lista `OPINIONES`. Déjala vacía `[]` para ocultar el carrusel |
 | Preguntas frecuentes | `index.html` | Sección **PREGUNTAS FRECUENTES** |
 | Condiciones de garantía | `garantia.html` | Todo el contenido |

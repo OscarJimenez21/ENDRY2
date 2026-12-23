@@ -86,6 +86,27 @@ const OPINIONES = [
   { nombre: "Cliente de ejemplo", servicio: "Compra de celular", estrellas: 5, texto: "Me explicaron las diferencias entre modelos y me pasaron todos mis datos al nuevo." },
 ];
 
+/* =========================================================
+   🖼️ GALERÍA — tipos de reparación (o fotos de tus trabajos)
+   ---------------------------------------------------------
+   titulo:   lo que se ve en la tarjeta
+   detalle:  texto corto que aparece al verla en grande
+   equipo:   "celular" o "tablet" (para el dibujo)
+   icono:    emoji del dibujo
+   imagen:   ruta de una foto real (ej. "img/trabajos/pantalla-a54.jpg") o null para el dibujo
+   grande:   true para una tarjeta grande (2×2); ancho: true para una tarjeta ancha (2×1)
+   ========================================================= */
+const TRABAJOS = [
+  { titulo: "Cambio de pantalla", detalle: "Pantallas rotas, manchas o táctil que no responde.", equipo: "celular", icono: "📱", imagen: null, grande: true },
+  { titulo: "Cambio de batería", detalle: "Para equipos que se descargan rápido o se apagan solos.", equipo: "celular", icono: "🔋", imagen: null, grande: false },
+  { titulo: "Puerto de carga", detalle: "Cuando no carga, carga lento o hay que mover el cable.", equipo: "celular", icono: "🔌", imagen: null, grande: false },
+  { titulo: "Pantallas de tablet", detalle: "Vidrio y display para tablets de todas las marcas.", equipo: "tablet", icono: "📲", imagen: null, grande: false },
+  { titulo: "Cámaras", detalle: "Lentes rotos, cámaras borrosas o que no enfocan.", equipo: "celular", icono: "📷", imagen: null, grande: false },
+  { titulo: "Tapa trasera", detalle: "Cambio de vidrio o tapa trasera quebrada.", equipo: "celular", icono: "✨", imagen: null, ancho: true },
+  { titulo: "Daño por líquidos", detalle: "Limpieza interna y recuperación de equipos mojados.", equipo: "celular", icono: "💧", imagen: null },
+  { titulo: "Software y respaldo", detalle: "Lentitud, fallas del sistema y copia de tu información.", equipo: "celular", icono: "⚙️", imagen: null },
+];
+
 /* Fecha de fin de las ofertas. null = último día del mes actual a las 11:59 p. m. */
 const FIN_OFERTAS = null; // ejemplo: "2027-01-31T23:59:59-05:00"
 
@@ -323,6 +344,97 @@ if (reviews) {
 }
 
 /* =========================================================
+   Galería con vista ampliada (lightbox)
+   ========================================================= */
+const galleryGrid = $("#galleryGrid");
+if (galleryGrid) {
+  const arte = (t, big = false) => t.imagen
+    ? `<img src="${escapeHTML(t.imagen)}" alt="${escapeHTML(t.titulo)}" loading="lazy">`
+    : `<span class="art${big ? " art--big" : ""}" aria-hidden="true">
+         <span class="device device--${t.equipo === "tablet" ? "tablet" : "phone"}"></span>
+         <span class="art__icon">${t.icono || "🛠️"}</span>
+         <span class="art__ring"></span>
+       </span>`;
+  if (!TRABAJOS.length) {
+    $("#galeria").hidden = true;
+  } else {
+    galleryGrid.innerHTML = TRABAJOS.map((t, i) => `
+      <button type="button" class="tile reveal${t.grande ? " tile--big" : t.ancho ? " tile--wide" : ""}" data-i="${i}" aria-label="Ver en grande: ${escapeHTML(t.titulo)}">
+        <span class="tile__media">${arte(t)}</span>
+        <span class="tile__caption"><strong>${escapeHTML(t.titulo)}</strong><span>Ver en grande ⤢</span></span>
+      </button>`).join("");
+
+    const box = document.createElement("dialog");
+    box.className = "lightbox";
+    box.setAttribute("aria-label", "Galería");
+    box.innerHTML = `
+      <div class="lightbox__inner">
+        <button type="button" class="modal__close lightbox__close" aria-label="Cerrar">✕</button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Anterior">‹</button>
+        <figure class="lightbox__figure">
+          <div class="lightbox__media"></div>
+          <figcaption class="lightbox__caption">
+            <span class="lightbox__count"></span>
+            <strong class="lightbox__title"></strong>
+            <span class="lightbox__detail"></span>
+            <a class="btn btn--primary btn--sm lightbox__wa" target="_blank" rel="noopener" href="#">Cotizar este arreglo</a>
+          </figcaption>
+        </figure>
+        <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Siguiente">›</button>
+      </div>`;
+    document.body.appendChild(box);
+    let actual = 0;
+
+    const mostrar = (i, dir = 0) => {
+      actual = (i + TRABAJOS.length) % TRABAJOS.length;
+      const t = TRABAJOS[actual];
+      const media = $(".lightbox__media", box);
+      media.innerHTML = arte(t, true);
+      if (!reduceMotion && dir) { media.classList.remove("slide-l", "slide-r"); void media.offsetWidth; media.classList.add(dir > 0 ? "slide-l" : "slide-r"); }
+      $(".lightbox__count", box).textContent = `${actual + 1} / ${TRABAJOS.length}`;
+      $(".lightbox__title", box).textContent = t.titulo;
+      $(".lightbox__detail", box).textContent = t.detalle || "";
+      $(".lightbox__wa", box).href = waLink(`Hola Tecnology Glass, quiero cotizar: ${t.titulo}.`);
+    };
+    const cerrar = () => {
+      if (!box.open) return;
+      if (reduceMotion) { box.close(); return; }
+      box.classList.add("is-closing");
+      setTimeout(() => { box.classList.remove("is-closing"); box.close(); }, 200);
+    };
+
+    galleryGrid.addEventListener("click", (e) => {
+      const tile = e.target.closest(".tile");
+      if (!tile) return;
+      mostrar(+tile.dataset.i);
+      document.body.classList.add("no-scroll");
+      box.showModal();
+      $(".lightbox__close", box).focus();
+    });
+    $(".lightbox__close", box).addEventListener("click", cerrar);
+    $(".lightbox__nav--prev", box).addEventListener("click", () => mostrar(actual - 1, -1));
+    $(".lightbox__nav--next", box).addEventListener("click", () => mostrar(actual + 1, 1));
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") mostrar(actual + 1, 1);
+      if (e.key === "ArrowLeft") mostrar(actual - 1, -1);
+    });
+    box.addEventListener("cancel", (e) => { e.preventDefault(); cerrar(); });
+    box.addEventListener("click", (e) => { if (e.target === box || e.target.classList.contains("lightbox__inner")) cerrar(); });
+    box.addEventListener("close", () => document.body.classList.remove("no-scroll"));
+
+    // Deslizar con el dedo para cambiar de imagen
+    let x0 = null;
+    box.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    box.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      x0 = null;
+    });
+  }
+}
+
+/* =========================================================
    Menú móvil y encabezado
    ========================================================= */
 const header = $("#header");
@@ -430,7 +542,7 @@ const animateCount = (el) => {
 };
 
 // Retraso escalonado para los elementos de una misma cuadrícula
-$$(".products, .services, .accessories__grid, .testimonials, .offers, .faq, .steps, .stats, .tips").forEach((grid) => {
+$$(".products, .services, .accessories__grid, .testimonials, .offers, .faq, .steps, .stats, .tips, .gallery").forEach((grid) => {
   $$(":scope > *", grid).forEach((child, i) => child.style.setProperty("--stagger", `${Math.min(i, 8) * 70}ms`));
 });
 
