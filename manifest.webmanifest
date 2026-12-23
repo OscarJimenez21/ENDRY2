@@ -1,0 +1,22 @@
+{
+  "name": "Tecnology Glass — Celulares, tablets y servicio técnico",
+  "short_name": "Tecnology Glass",
+  "description": "Venta de celulares y tablets, accesorios y servicio técnico de reparación. Cotiza y agenda por WhatsApp.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050d24",
+  "theme_color": "#050d24",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Cotizar reparación", "short_name": "Cotizar", "url": "./#cotizador", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Agendar cita", "short_name": "Agendar", "url": "./#agendar", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Ofertas del mes", "short_name": "Ofertas", "url": "./#ofertas", "icons": [{ "src": "img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -25,6 +25,8 @@ css/styles.css    Colores, tamaños, diseño y animaciones
 js/main.js        Productos, ofertas, WhatsApp, horario y animaciones
 img/              Logos, íconos e imagen para redes sociales
 robots.txt        Permiso para que Google lea la página
+sitemap.xml       Lista de páginas para Google
+manifest.webmanifest  Datos para instalar la web como app en el celular
 .nojekyll         Le indica a GitHub Pages que publique los archivos tal cual
 ```
 
@@ -82,6 +84,17 @@ En `js/main.js`, dentro de `OFERTAS`:
 ### Colores
 
 Están al inicio de `css/styles.css`, en `:root`. Por ejemplo, `--blue` es el azul principal y `--bg` el fondo.
+
+---
+
+## 📲 Instalar la web como app en el celular
+
+La página se puede instalar en la pantalla de inicio, con el logo como ícono:
+
+- **Android (Chrome):** abre la web, toca el menú ⋮ y elige **Instalar app** o **Agregar a la pantalla principal**. Si dejas presionado el ícono, aparecen accesos directos a Cotizar, Agendar y Ofertas.
+- **iPhone (Safari):** abre la web, toca **Compartir** y elige **Agregar a inicio**.
+
+Si conectas un dominio propio, cambia también la dirección en `sitemap.xml` y en la línea `Sitemap:` de `robots.txt`.
 
 ---
 
