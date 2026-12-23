@@ -1707,3 +1707,109 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 @media (max-width: 560px) { .legal { padding-top: .25rem; } }
 /* Menú móvil: el logo queda visible sobre el fondo del menú abierto */
 @media (max-width: 1100px) { .header .logo { position: relative; z-index: 2; } }
+
+/* =====================================================================
+   TOQUE ELEGANTE + ANIMACIONES NUEVAS
+   Acabado plateado como el logo, detalles finos y movimiento sereno.
+   Ninguna animación usa filtros (rendimiento en celular).
+   ===================================================================== */
+
+/* Título principal con acabado metálico plateado, como el logo */
+.hero__title { color: #eef2f8; }
+.hero__title .w > span, .hero__title:not(.split) {
+  background: linear-gradient(180deg, #ffffff 0%, #e6ebf3 45%, #b9c4d6 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Etiqueta de sección con línea fina */
+.eyebrow { display: inline-flex; align-items: center; gap: .6rem; }
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .7; transform-origin: left; }
+.section__head .eyebrow::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .7; transform-origin: right; }
+.anim-ready .reveal .eyebrow::before, .anim-ready .reveal .eyebrow::after { transform: scaleX(0); transition: transform .8s cubic-bezier(.2,.7,.2,1) .2s; }
+.anim-ready .reveal.is-visible .eyebrow::before, .anim-ready .reveal.is-visible .eyebrow::after { transform: scaleX(1); }
+
+/* Encabezado que se compacta al bajar */
+.header { transition: height .35s ease, background .3s ease, border-color .3s ease; }
+.header.is-scrolled { height: 62px; }
+.logo__img { transition: width .35s ease, height .35s ease; }
+.header.is-scrolled .logo__img { width: 38px; height: 38px; }
+
+/* Botones con un brillo superior sutil */
+.btn--primary { background: linear-gradient(180deg, #3d95ff 0%, #1e7bff 55%, #1668e0 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 6px 18px rgba(30, 123, 255, .3); }
+.btn--primary:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 26px rgba(30, 123, 255, .42); }
+
+/* Entrada del inicio, escalonada */
+.anim-ready .intro { opacity: 0; transform: translateY(18px); animation: intro-in .9s cubic-bezier(.2,.75,.2,1) forwards; animation-delay: var(--d, 0s); }
+.anim-ready .hero__visual.intro { transform: translateY(18px) scale(.96); }
+@keyframes intro-in { to { opacity: 1; transform: none; } }
+
+/* Palabras que suben desde una máscara */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.w > span { display: inline-block; transform: translateY(105%); transition: transform .9s cubic-bezier(.2,.75,.2,1); transition-delay: calc(var(--i) * 55ms); }
+.hero__title.is-in .w > span { transform: none; transition-delay: calc(.12s + var(--i) * 60ms); }
+.reveal.is-visible .w > span { transform: none; }
+
+/* Aurora: luces suaves que se desplazan lentamente en el inicio */
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.aurora span { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; opacity: .5; will-change: transform; }
+.aurora span:nth-child(1) { left: -20vmax; top: -25vmax; background: radial-gradient(circle, rgba(30, 123, 255, .28), transparent 62%); animation: drift-a 22s ease-in-out infinite alternate; }
+.aurora span:nth-child(2) { right: -25vmax; top: 5vmax; background: radial-gradient(circle, rgba(95, 208, 255, .16), transparent 60%); animation: drift-b 26s ease-in-out infinite alternate; }
+.aurora span:nth-child(3) { left: 20vmax; bottom: -35vmax; background: radial-gradient(circle, rgba(120, 140, 255, .14), transparent 60%); animation: drift-c 30s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate(14vmax, 8vmax) scale(1.1); } }
+@keyframes drift-b { to { transform: translate(-12vmax, 10vmax) scale(.92); } }
+@keyframes drift-c { to { transform: translate(-10vmax, -12vmax) scale(1.08); } }
+.hero__glow { display: none; }
+
+/* Reflejo que cruza el logo al cargar y cada cierto tiempo */
+.hero__logo-wrap { overflow: hidden; }
+.hero__sheen { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 25px; overflow: hidden; }
+.hero__sheen::before {
+  content: ""; position: absolute; top: -20%; bottom: -20%; width: 45%; left: -60%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .22), transparent);
+  transform: skewX(-12deg); animation: sheen 9s ease-in-out 1.4s infinite;
+}
+@keyframes sheen { 0% { left: -60%; } 14%, 100% { left: 130%; } }
+
+/* Pestañas: el contenido entra con suavidad */
+.panel [role="tabpanel"]:not([hidden]) { animation: tab-in .45s cubic-bezier(.2,.75,.2,1); }
+@keyframes tab-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Preguntas frecuentes: la respuesta aparece suave */
+.faq__item[open] p { animation: tab-in .4s cubic-bezier(.2,.75,.2,1); }
+
+/* Productos: reflejo que cruza la pantalla del equipo al pasar el mouse */
+.product__img { position: relative; overflow: hidden; }
+.product__img::after {
+  content: ""; position: absolute; top: -30%; bottom: -30%; width: 40%; left: -60%; pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-14deg);
+}
+.product:hover .product__img::after { animation: sheen-once .9s ease; }
+@keyframes sheen-once { from { left: -60%; } to { left: 130%; } }
+
+/* Galería: las tarjetas se descubren como una cortina */
+.anim-ready .tile.reveal { opacity: 1; transform: none; }
+.anim-ready .tile.reveal > * { clip-path: inset(0 0 100% 0); transition: clip-path 1s cubic-bezier(.2,.75,.2,1) var(--stagger, 0ms); }
+.anim-ready .tile.reveal.is-visible > * { clip-path: inset(0 0 0 0); }
+
+/* Aviso de WhatsApp */
+.wa-tip {
+  position: fixed; right: 5.6rem; bottom: 1.9rem; z-index: 61; margin: 0; max-width: 220px;
+  padding: .7rem .95rem; border-radius: 14px 14px 4px 14px; font-size: .88rem; line-height: 1.35;
+  background: #fff; color: #0b1530; box-shadow: 0 12px 30px rgba(2, 8, 23, .35);
+  opacity: 0; transform: translateX(10px) scale(.96); transform-origin: right bottom; transition: opacity .35s ease, transform .35s ease;
+}
+.wa-tip strong { display: block; color: #128c4a; }
+.wa-tip.is-on { opacity: 1; transform: none; }
+.wa-float { transition: transform .2s ease; }
+.wa-tip.is-on + .wa-float { animation: wa-nudge 1.2s ease 2; }
+@keyframes wa-nudge { 0%, 100% { transform: none; } 30% { transform: translateY(-6px); } 60% { transform: translateY(0); } 75% { transform: translateY(-3px); } }
+@media (max-width: 560px) { .wa-tip { right: 4.6rem; bottom: 1.4rem; max-width: 190px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-ready .intro, .aurora span, .hero__sheen::before, .wa-tip.is-on + .wa-float { animation: none !important; opacity: 1; transform: none; }
+  .anim-ready .tile.reveal > * { clip-path: none; }
+}
+/* El título espera a partirse en palabras; si algo falla, aparece igual a los 2,5 s */
+.anim-ready .hero__title.split:not([data-split]) { opacity: 0; animation: intro-in .01s 2.5s forwards; }
+html { scroll-padding-top: 62px; }
+.panel { scroll-margin-top: 78px; }

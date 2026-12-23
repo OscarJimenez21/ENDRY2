@@ -179,7 +179,7 @@ if (offerGrid) {
         <p class="offer__detail">${escapeHTML(o.detalle)}</p>
         <div class="offer__prices">
           ${o.precioAntes ? `<s class="offer__old">${pesos(o.precioAntes)}</s>` : ""}
-          <p class="offer__price">${o.desde ? "<small>Desde</small> " : ""}${pesos(o.precio)}</p>
+          <p class="offer__price">${o.desde ? "<small>Desde</small> " : ""}<span class="offer__num" data-price="${o.precio}">${pesos(o.precio)}</span></p>
         </div>
         <a href="#" class="btn btn--primary btn--full" data-whatsapp="${escapeHTML(msg)}">¡La quiero!</a>
       </article>`;
@@ -967,6 +967,57 @@ if ("IntersectionObserver" in window) {
   const pausador = new IntersectionObserver((entries) =>
     entries.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting)), { rootMargin: "120px 0px" });
   $$(".hero, .brands, .section, .footer").forEach((sec) => pausador.observe(sec));
+}
+
+/* =========================================================
+   Animaciones elegantes
+   ========================================================= */
+// Títulos que aparecen palabra por palabra
+const partirPalabras = (el) => {
+  if (el.dataset.split) return;
+  el.dataset.split = "1";
+  el.setAttribute("aria-label", el.textContent.trim().replace(/\s+/g, " "));
+  const palabras = el.textContent.trim().split(/\s+/);
+  el.innerHTML = palabras
+    .map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${escapeHTML(w)}</span></span>`)
+    .join(" ");
+};
+if (!reduceMotion) {
+  const h1 = $(".hero__title.split");
+  if (h1) { partirPalabras(h1); requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add("is-in"))); }
+  $$(".section__head .section__title, .offers__head .section__title").forEach(partirPalabras);
+  document.documentElement.classList.add("anim-ready");
+}
+
+// Precios de las ofertas que suben contando al aparecer
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const contar = (el) => {
+    const fin = +el.dataset.price, t0 = performance.now(), dur = 1100;
+    const paso = (t) => {
+      const k = Math.min((t - t0) / dur, 1);
+      el.textContent = pesos(Math.round(fin * (1 - Math.pow(1 - k, 3)) / 100) * 100);
+      if (k < 1) requestAnimationFrame(paso); else el.textContent = pesos(fin);
+    };
+    requestAnimationFrame(paso);
+  };
+  const obsPrecios = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    contar(e.target); obsPrecios.unobserve(e.target);
+  }), { threshold: 0.6 });
+  $$(".offer__num").forEach((el) => obsPrecios.observe(el));
+}
+
+// Aviso amable junto al botón de WhatsApp (una vez por visita)
+const waTip = $("#waTip");
+if (waTip && !sessionStorage.getItem("tg-wa-tip")) {
+  setTimeout(() => {
+    if (document.hidden) return;
+    sessionStorage.setItem("tg-wa-tip", "1");
+    waTip.hidden = false;
+    requestAnimationFrame(() => waTip.classList.add("is-on"));
+    setTimeout(() => { waTip.classList.remove("is-on"); setTimeout(() => (waTip.hidden = true), 400); }, 7000);
+  }, 6000);
+  $(".wa-float")?.addEventListener("click", () => { waTip.classList.remove("is-on"); waTip.hidden = true; });
 }
 
 /* Año actual en el pie de página */

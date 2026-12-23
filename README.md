@@ -46,7 +46,7 @@ Todo se edita con cualquier editor de texto. En GitHub puedes abrir el archivo, 
 | Festivos y días sin atención | `js/main.js` | `DIAS_CERRADOS` (formato `"AAAA-MM-DD"`) |
 | Número visible, dirección y horario | `index.html` y `garantia.html` | Sección **CONTACTO** y pie de página |
 | Datos del negocio para Google | `index.html` | Bloque `application/ld+json` al inicio |
-| Redes sociales | `index.html` y `garantia.html` | Pie de página, enlaces de Instagram, Facebook y TikTok |
+| Redes sociales | `index.html` y `garantia.html` | Pie de página, enlaces de Instagram y Facebook |
 | **Galería** (agrega fotos reales de tus trabajos) | `js/main.js` | Lista `TRABAJOS`: pon la ruta de la foto en `imagen` (súbela a `img/trabajos/`) |
 | **Opiniones de clientes** (solo reales) | `js/main.js` | Lista `OPINIONES`. Mientras esté vacía se muestra una invitación a dejar la primera opinión |
 | Preguntas frecuentes | `index.html` | Sección **PREGUNTAS FRECUENTES** |
