@@ -8,7 +8,7 @@ Está hecho solo con HTML, CSS y JavaScript: no necesita programas, servidores n
 
 - Inicio con circuitos animados, texto que se escribe solo, logo con efecto 3D y aviso de **abierto/cerrado** en vivo (hora de Colombia).
 - **Ofertas del mes** con cuenta regresiva y porcentaje de descuento calculado solo.
-- **Catálogo** de celulares y tablets con filtro.
+- **Catálogo** de celulares y tablets con filtro y ventana de **detalles** con colores.
 - **Servicio técnico**, **cotizador** de reparaciones, **agenda de citas** (días y horas según el horario) y comparador **antes/después**.
 - Accesorios, cifras, opiniones, preguntas frecuentes, contacto y mapa.
 - Todos los botones abren **WhatsApp** con el mensaje ya escrito.
@@ -56,13 +56,20 @@ Todo se edita con cualquier editor de texto. En GitHub puedes abrir el archivo, 
 En `js/main.js`, dentro de `PRODUCTOS`, copia una línea y cámbiala:
 
 ```js
-{ nombre: "Samsung Galaxy A55", categoria: "celular", descripcion: "128 GB, cámara de 50 MP.", precio: 1299000, imagen: "img/productos/a55.jpg", etiqueta: "Nuevo" },
+{
+  nombre: "Samsung Galaxy A55", categoria: "celular", descripcion: "128 GB, cámara de 50 MP.",
+  precio: 1299000, imagen: "img/productos/a55.jpg", etiqueta: "Nuevo",
+  detalles: ["128 GB de almacenamiento", "Cámara de 50 MP", "Garantía"],
+  colores: [["Negro", "#1d2129"], ["Azul", "#3b6fe0"]],
+},
 ```
 
 - `categoria`: `"celular"` o `"tablet"`.
 - `precio`: número sin puntos, o `null` para mostrar **Consultar precio**.
 - `imagen`: sube la foto a la carpeta `img/productos/` y escribe su ruta, o usa `null` para el dibujo.
 - `etiqueta`: texto destacado, o `null`.
+- `detalles`: los puntos que se ven al tocar **Ver detalles**.
+- `colores`: nombre y código de color de cada opción. Al elegir uno, el mensaje de WhatsApp incluye el color.
 
 ### Agregar una oferta
 

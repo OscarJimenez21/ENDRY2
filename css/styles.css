@@ -1124,3 +1124,86 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .slot { animation: none; } }
+
+/* =========================================================
+   NUEVO: ventana de detalle de producto
+   ========================================================= */
+button.product__img { width: 100%; border: 0; padding: 0; cursor: zoom-in; font: inherit; color: inherit; }
+.product__more {
+  align-self: flex-start; margin: -.2rem 0 .9rem; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: .88rem; font-weight: 600; color: var(--blue-bright);
+}
+.product__more span { display: inline-block; transition: transform .2s ease; }
+.product__more:hover span { transform: translateX(4px); }
+
+.modal {
+  width: min(880px, 100% - 2rem); max-height: min(92vh, 760px); padding: 0; border: 0; border-radius: 26px;
+  background: transparent; color: var(--text); overflow: visible;
+}
+.modal::backdrop { background: rgba(1, 5, 15, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.modal[open] { animation: modal-in .35s cubic-bezier(.2,.9,.3,1.15); }
+.modal[open]::backdrop { animation: fade-in .3s ease; }
+.modal.is-closing { animation: modal-out .2s ease forwards; }
+.modal.is-closing::backdrop { animation: fade-in .2s ease reverse forwards; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(24px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes modal-out { to { opacity: 0; transform: translateY(16px) scale(.97); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.modal__box {
+  position: relative; display: grid; grid-template-columns: 1fr 1.1fr; overflow: auto; max-height: inherit;
+  border-radius: 26px; background: linear-gradient(160deg, #0b1f4a, #04102b 70%);
+  border: 1px solid var(--border-strong); box-shadow: 0 40px 100px rgba(0, 0, 0, .6), 0 0 60px rgba(30, 123, 255, .2);
+}
+.modal__close {
+  position: absolute; top: 14px; right: 14px; z-index: 3; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; font-size: 1rem; color: var(--text);
+  background: rgba(3, 11, 31, .7); border: 1px solid var(--border-strong); transition: background .2s, transform .2s;
+}
+.modal__close:hover { background: var(--blue); transform: rotate(90deg); }
+.modal__media {
+  display: grid; place-items: center; min-height: 340px; padding: 2rem;
+  background: radial-gradient(circle at 50% 55%, rgba(30, 123, 255, .4), transparent 62%), rgba(1, 5, 15, .5);
+}
+.modal__media img { max-height: 320px; object-fit: contain; }
+.device--big.device--phone { width: 130px; height: 260px; border-radius: 28px; }
+.device--big.device--phone::after { top: 16px; width: 40px; height: 8px; }
+.device--big.device--tablet { width: 250px; height: 186px; border-radius: 22px; }
+.device--big { animation: device-float 4.5s ease-in-out infinite; }
+.modal .device {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--device-color, #e9eef6) 55%, #fff), var(--device-color, #8e9bb3));
+  transition: background .4s ease;
+}
+.modal__info { padding: 2.2rem 2rem 2rem; display: flex; flex-direction: column; }
+.modal__title { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.9rem); margin: .3rem 0 .4rem; }
+.modal__desc { color: var(--muted); }
+.modal__list { margin: .2rem 0 1.3rem; gap: .6rem; font-size: .93rem; }
+.modal__label { margin: 0 0 .5rem; font-weight: 600; font-size: .9rem; color: var(--silver); }
+.modal__label span { color: var(--cyan); font-weight: 500; }
+.swatches { display: flex; gap: .6rem; margin-bottom: 1.3rem; flex-wrap: wrap; }
+.swatch {
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer; background: var(--c);
+  border: 2px solid rgba(255, 255, 255, .25); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.swatch:hover { transform: scale(1.12); }
+.swatch.is-selected { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--cyan); transform: scale(1.08); }
+.modal__price { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--cyan); margin: auto 0 1rem; padding-top: .4rem; }
+.modal__note { margin: .8rem 0 0; color: var(--muted); font-size: .8rem; text-align: center; }
+@media (max-width: 700px) {
+  .modal__box { grid-template-columns: 1fr; }
+  .modal__media { min-height: 220px; padding: 1.5rem; }
+  .device--big.device--phone { width: 90px; height: 180px; border-radius: 22px; }
+  .device--big.device--tablet { width: 190px; height: 142px; }
+  .modal__info { padding: 1.5rem 1.3rem 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .modal[open], .modal[open]::backdrop { animation: none; } }
+@media (max-width: 700px) {
+  .modal { max-height: 88vh; }
+  .modal__media { min-height: 170px; padding: 1rem; }
+  .device--big.device--phone { width: 70px; height: 140px; border-radius: 18px; }
+  .device--big.device--phone::after { top: 10px; width: 24px; height: 5px; }
+  .device--big.device--tablet { width: 160px; height: 120px; border-radius: 16px; }
+  .modal__price { font-size: .95rem; margin-bottom: .8rem; }
+  .modal__list { margin-bottom: 1rem; font-size: .9rem; }
+  .modal__wa { position: sticky; bottom: .8rem; z-index: 2; box-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 8px 24px rgba(30, 123, 255, .35); }
+}
