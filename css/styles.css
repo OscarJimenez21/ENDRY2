@@ -1308,3 +1308,51 @@ button.product__img { width: 100%; border: 0; padding: 0; cursor: zoom-in; font:
   .tip__inner { transition: none; }
   .battery__level { width: 100%; background: #4ee39a; }
 }
+
+/* =========================================================
+   NUEVO: carrusel de opiniones
+   ========================================================= */
+.carousel { position: relative; }
+.carousel__track {
+  display: grid; grid-auto-flow: column; grid-template-columns: none;
+  grid-auto-columns: calc((100% - 2 * 1.4rem) / 3); gap: 1.4rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: .4rem .2rem 1.2rem; margin: 0 -.2rem; scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: var(--radius); }
+.carousel__track .testimonial { scroll-snap-align: start; transition: transform .3s ease, border-color .3s ease; }
+.carousel__track .testimonial:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+.carousel__controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .8rem; }
+.carousel__btn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  font-size: 1.6rem; line-height: 1; color: var(--text); padding-bottom: 3px;
+  background: var(--surface); border: 1px solid var(--border-strong); transition: background .2s, transform .2s;
+}
+.carousel__btn:hover { background: var(--blue); transform: scale(1.06); }
+.carousel__dots { display: flex; gap: .5rem; }
+.carousel__dot {
+  width: 10px; height: 10px; padding: 0; border-radius: 999px; cursor: pointer; border: 0;
+  background: rgba(159, 176, 208, .35); transition: width .3s ease, background .3s ease;
+  position: relative;
+}
+.carousel__dot::before { content: ""; position: absolute; inset: -12px -4px; } /* área táctil más grande */
+.carousel__dot[aria-current="true"] { width: 28px; background: var(--grad); box-shadow: 0 0 10px rgba(61, 162, 255, .6); }
+.reviews__cta { text-align: center; margin-top: 1.8rem; }
+
+/* Estrellas que aparecen una a una */
+.stars { display: flex; gap: .15rem; letter-spacing: 0; font-size: 1.05rem; }
+.star { color: rgba(159, 176, 208, .3); display: inline-block; }
+.star.is-on { color: #ffc94d; text-shadow: 0 0 10px rgba(255, 201, 77, .45); }
+.carousel.reveal .star { opacity: 0; transform: scale(.3) rotate(-30deg); }
+.carousel.is-visible .star { animation: star-pop .45s cubic-bezier(.2,.9,.3,1.5) forwards; animation-delay: calc(.35s + var(--i) * 110ms); }
+@keyframes star-pop { to { opacity: 1; transform: none; } }
+
+@media (max-width: 1100px) { .carousel__track { grid-auto-columns: calc((100% - 1.4rem) / 2); } }
+@media (max-width: 700px) { .carousel__track { grid-auto-columns: 86%; gap: 1rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .carousel.reveal .star { opacity: 1; transform: none; }
+  .carousel.is-visible .star { animation: none; }
+  .carousel__track { scroll-behavior: auto; }
+}
