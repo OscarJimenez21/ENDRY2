@@ -98,7 +98,7 @@ const bloques = (r) => ({
   filtroMarcas: [...new Set(productos.map((p) => p.marca).filter(Boolean))].sort().map((m) => `<option>${e(m)}</option>`).join(""),
   notaPrecios,
   envio: !tienda.envios.activos ? "Por ahora entregamos solo en la tienda." : tienda.envios.costo === 0 ? "El envío es gratis." : tienda.envios.costo ? `El envío cuesta ${pesos(tienda.envios.costo)}.` : "El costo depende de la ciudad. Te lo confirmamos antes de que pagues.",
-  empresa: [tienda.razonSocial && `Razón social: ${e(tienda.razonSocial)}`, tienda.nit && `NIT: ${e(tienda.nit)}`, tienda.direccion && `Dirección: ${e([tienda.direccion, tienda.ciudad].filter(Boolean).join(", "))}`, tienda.correo && `Correo: ${e(tienda.correo)}`].filter(Boolean).map((t) => `<li>${t}</li>`).join(""),
+  empresa: [tienda.razonSocial && `Nombre: ${e(tienda.razonSocial)}`, tienda.nit && `NIT: ${e(tienda.nit)}`, tienda.direccion && `Dirección: ${e([tienda.direccion, tienda.ciudad].filter(Boolean).join(", "))}`, tienda.correo && `Correo: ${e(tienda.correo)}`].filter(Boolean).map((t) => `<li>${t}</li>`).join(""),
 });
 const rellenar = (t, datos) => {
   for (let i = 0; i < 3; i++) t = t.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in datos)) throw new Error(`No existe el bloque {{${k}}}`); return datos[k]; });
@@ -174,6 +174,7 @@ ${cuerpo}
     <div class="pie__marca">
       <p class="nombre" role="img" aria-label="${e(tienda.nombre)}"><img src="${r}img/logo/emblema-s.webp" alt="" width="160" height="143" loading="lazy"><svg class="nombre__letras" viewBox="0 0 1372 198" aria-hidden="true"><use href="#letras-1"/><use href="#letras-2" class="nombre__azul"/></svg></p>
       <p>Venta y reparación de celulares y tablets.</p>
+      ${tienda.direccion ? `<p>${tienda.mapa ? `<a href="${e(tienda.mapa)}" rel="noopener">` : ""}${e(tienda.direccion)}<br>${e(tienda.ciudad)}${tienda.mapa ? "</a>" : ""}</p>` : ""}
       ${[["Instagram", tienda.instagram], ["Facebook", tienda.facebook]].filter(([, u]) => /^https:\/\//.test(u)).map(([n, u]) => `<a href="${e(u)}" rel="noopener">${n}</a>`).join("")}
     </div>
     <nav aria-label="Comprar"><h2>Comprar</h2><a href="${r}tienda.html?tipo=celular">Celulares</a><a href="${r}tienda.html?tipo=tablet">Tablets</a><a href="${r}tienda.html?tipo=accesorio">Accesorios</a><a href="${r}carrito.html">Carrito</a></nav>
