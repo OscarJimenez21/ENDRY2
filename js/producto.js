@@ -1,6 +1,6 @@
 /* Página de un producto: fotos y agregar al carrito */
 {
-  const fotos = $$(".galeria__principal img"), minis = $$(".galeria__miniaturas button");
+  const fotos = $$(".galeria__principal > *"), minis = $$(".galeria__miniaturas button");
   minis.forEach((b, i) => b.addEventListener("click", () => {
     fotos.forEach((f, k) => (f.hidden = k !== i));
     minis.forEach((m, k) => m.setAttribute("aria-pressed", k === i));

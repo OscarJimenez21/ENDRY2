@@ -30,17 +30,69 @@ document.addEventListener("click", (e) => {
 });
 
 /* ---------- Menú ---------- */
+const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 {
-  const menu = $("#menu"), boton = $("#menuBoton");
-  const abrir = (si) => {
-    menu.classList.toggle("abierto", si);
-    boton.setAttribute("aria-expanded", si);
-    boton.textContent = si ? "Cerrar" : "Menú";
+  const cab = $("#cabecera"), menu = $("#menu"), boton = $("#menuBoton"), secciones = $$(".menu__boton");
+  const grande = matchMedia("(min-width: 961px)");
+  let reloj, abiertoA = 0;
+  const seccion = (b) => {
+    clearTimeout(reloj);
+    secciones.forEach((x) => x.setAttribute("aria-expanded", x === b));
+    cab.classList.toggle("abierta", !!b || boton.getAttribute("aria-expanded") === "true");
+    abiertoA = performance.now();
   };
-  boton.addEventListener("click", () => abrir(!menu.classList.contains("abierto")));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.classList.contains("abierto")) { abrir(false); boton.focus(); }
+  const abrir = (si) => {
+    boton.setAttribute("aria-expanded", si);
+    boton.setAttribute("aria-label", si ? "Cerrar menú" : "Menú");
+    document.documentElement.classList.toggle("menu-abierto", si);
+    seccion(null);
+  };
+  boton.addEventListener("click", () => abrir(boton.getAttribute("aria-expanded") !== "true"));
+  secciones.forEach((b) => {
+    b.addEventListener("click", () => {
+      const si = b.getAttribute("aria-expanded") === "true";
+      if (si && grande.matches && performance.now() - abiertoA < 500) return; // se acaba de abrir al pasar el mouse
+      seccion(si ? null : b);
+    });
+    b.parentElement.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && grande.matches) { clearTimeout(reloj); reloj = setTimeout(seccion, cab.classList.contains("abierta") ? 60 : 130, b); } });
   });
+  cab.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && grande.matches) { clearTimeout(reloj); reloj = setTimeout(seccion, 220, null); } });
+  menu.addEventListener("focusout", (e) => { if (grande.matches && e.relatedTarget && !menu.contains(e.relatedTarget)) seccion(null); });
+  document.addEventListener("click", (e) => { if (!cab.contains(e.target)) seccion(null); });
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) abrir(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !cab.classList.contains("abierta")) return;
+    const b = secciones.find((x) => x.getAttribute("aria-expanded") === "true");
+    if (b) { seccion(null); b.focus(); } else { abrir(false); boton.focus(); }
+  });
+  grande.addEventListener("change", () => abrir(false));
+
+  // Sobre la portada oscura la barra también es oscura
+  const portada = $("#portada");
+  if (portada) {
+    new IntersectionObserver(([en]) => cab.classList.toggle("oscura", en.isIntersecting), { rootMargin: "0px 0px -92% 0px" }).observe(portada);
+    // El nombre pequeño aparece cuando el logo grande sale de la pantalla
+    new IntersectionObserver(([en]) => cab.classList.toggle("sin-nombre", en.isIntersecting), { rootMargin: "-70px 0px 0px 0px" }).observe($(".rotulo", portada));
+  }
+}
+
+/* ---------- Buscador ---------- */
+{
+  const caja = $("#buscador");
+  caja.innerHTML = `<form class="ancho" role="search"><label for="buscarTexto" class="oculto">Buscar</label><input id="buscarTexto" type="text" role="searchbox" placeholder="Busca un celular, un cargador, una reparación" autocomplete="off" enterkeyhint="search"><button type="button" class="enlace" data-cerrar>Cerrar</button></form><div class="ancho"><ul id="buscarLista"></ul><p id="buscarNada" role="status"></p></div>`;
+  const texto = $("#buscarTexto"), lista = $("#buscarLista"), nada = $("#buscarNada");
+  const PAGINAS = [["Reparar pantalla", "reparaciones.html?falla=Pantalla#cotizador", "vidrio roto display tactil arreglar"], ["Cambiar batería", "reparaciones.html?falla=Bater%C3%ADa#cotizador", "bateria descarga inflada arreglar reparar"], ["Reparar puerto de carga", "reparaciones.html?falla=Puerto%20de%20carga#cotizador", "no carga pin arreglar"], ["Reparar cámara", "reparaciones.html?falla=C%C3%A1mara#cotizador", "lente arreglar"], ["Agendar una cita", "reparaciones.html#agendar", "taller reparar turno"], ["Garantía", "garantia.html", "reclamo"], ["Envíos y entregas", "envios.html", "domicilio"], ["Cambios y devoluciones", "devoluciones.html", "retracto dinero"], ["Contacto", "contacto.html", "direccion telefono whatsapp horario"]];
+  const todo = [...Object.entries(PRODUCTOS).map(([id, p]) => ({ t: p.nombre, h: `producto/${id}.html`, k: `${p.marca} ${p.tipo}`, d: pesos(p.precio), f: p.foto })), ...PAGINAS.map(([t, h, k]) => ({ t, h, k }))].map((x) => ({ ...x, k: sinTildes(`${x.t} ${x.k}`) }));
+  const pintar = () => {
+    const q = sinTildes(texto.value).split(/\s+/).filter(Boolean).map((w) => (w.length > 4 ? w.replace(/(es|s)$/, "") : w));
+    const r = (q.length ? todo.filter((x) => q.every((w) => x.k.includes(w))) : todo.filter((x) => x.f).slice(0, 4)).slice(0, 7);
+    lista.innerHTML = r.map((x) => `<li><a href="${raiz}${x.h}">${x.f ? `<img src="${raiz}${seguro(x.f)}" alt="" width="64" height="64">` : "<i></i>"}<span>${seguro(x.t)}</span>${x.d ? `<span>${x.d}</span>` : ""}</a></li>`).join("");
+    nada.textContent = r.length ? "" : "No encontramos eso. Prueba con la marca o escríbenos y lo buscamos.";
+  };
+  texto.addEventListener("input", pintar);
+  $("form", caja).addEventListener("submit", (e) => { e.preventDefault(); const a = $("a", lista); if (a && texto.value.trim()) location.href = a.href; });
+  $("#buscarBoton").addEventListener("click", () => { texto.value = ""; pintar(); caja.showModal(); texto.focus(); });
+  caja.addEventListener("click", (e) => { if (e.target === caja || e.target.closest("[data-cerrar], a")) caja.close(); });
 }
 
 /* ---------- Carrito ----------

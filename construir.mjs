@@ -34,14 +34,22 @@ const foto = (p, r, i = 0, { grande = false, prioridad = false, medidas = "(max-
   const f = p.fotos[i], s = chica(f);
   return `<img src="${r}${grande ? f : s}"${s !== f ? ` srcset="${r}${s} 500w, ${r}${f} 1000w" sizes="${medidas}"` : ""} alt="${e(p.nombre)}${i ? ", otra vista" : ""}" width="1000" height="1000"${prioridad ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 };
+// Celulares que se pueden girar: img/giro/<id>-00.webp, -01.webp...
+const cuadrosGiro = (p) => existsSync("img/giro") ? readdirSync("img/giro").filter((f) => f.startsWith(`${p.id}-`) && f.endsWith(".webp")).length : 0;
+const dos = (n) => String(n).padStart(2, "0");
 const precio = (p) => `<span class="precio">${p.antes ? `<s>${pesos(p.antes)}</s> ` : ""}${pesos(p.precio)}</span>`;
-const ficha = (p, r, medidas) => `<li class="ficha" data-tipo="${p.tipo}" data-marca="${e(p.marca)}" data-precio="${p.precio}">
+const ficha = (p, r, medidas) => {
+  const n = cuadrosGiro(p);
+  const imagen = n ? `<img src="${r}img/giro/m/${p.id}-03.webp" alt="${e(p.nombre)}" width="720" height="720" loading="lazy" data-giro="${p.id}" data-n="${n}">` : foto(p, r, 0, { medidas });
+  return `<li class="ficha" data-tipo="${p.tipo}" data-marca="${e(p.marca)}" data-precio="${p.precio}">
   <a href="${r}producto/${p.id}.html">
-    <span class="ficha__foto">${foto(p, r, 0, { medidas })}${p.disponible ? "" : "<em>Agotado</em>"}</span>
+    <span class="ficha__foto">${imagen}${p.disponible ? "" : "<em>Agotado</em>"}</span>
     <span class="ficha__nombre">${e(p.nombre)}</span>
+    <span class="ficha__resumen">${e(p.resumen)}</span>
     ${precio(p)}
   </a>
 </li>`;
+};
 const de = (tipo) => productos.filter((p) => p.tipo === tipo);
 const notaPrecios = tienda.preciosConfirmados ? "" : '<p class="nota">Los precios son de referencia. Te confirmamos precio y disponibilidad antes de que pagues.</p>';
 
@@ -51,8 +59,11 @@ const bloques = (r) => ({
   cotizar: leer("paginas/_cotizar.html"),
   preguntas: leer("paginas/_preguntas.html"),
   despiece: leer("paginas/_despiece.html"),
-  celulares: `<ul class="rejilla">${de("celular").slice(0, 4).map((p) => ficha(p, r)).join("")}</ul>`,
-  tablets: `<ul class="rejilla rejilla--tablets">${de("tablet").slice(0, 3).map((p, i) => ficha(p, r, i ? undefined : "(max-width: 700px) 100vw, 600px")).join("")}</ul>`,
+  rotulo: leer("paginas/_rotulo.html").trim(),
+  celulares: `<ul class="rejilla rejilla--deslizar">${de("celular").slice(0, 4).map((p) => ficha(p, r)).join("")}</ul>`,
+  tablets: `<ul class="rejilla rejilla--tablets">${de("tablet").slice(0, 3).map((p) => ficha(p, r, "(max-width: 700px) 100vw, 400px")).join("")}</ul>`,
+ rotulos: `<nav class="rotulos ancho" aria-label="Categorías">${[["Celulares", "tienda.html?tipo=celular", "celular"], ["Tablets", "tienda.html?tipo=tablet", "tablet"], ["Accesorios", "tienda.html?tipo=accesorio", "accesorio"], ["Reparaciones", "reparaciones.html", ""]].map(([t, h, tipo]) => `<a href="${r}${h}"><span class="rotulos__texto">${t}</span><span class="rotulos__dato">${tipo ? `Desde ${pesos(Math.min(...de(tipo).map((p) => p.precio)))}` : "Cotiza por aquí"}</span></a>`).join("")}</nav>`,
+  audifonos: (() => { const p = productos.find((x) => x.id === "audifonos-inalambricos"); return p ? precio(p) : ""; })(),
   accesorios: `<ul class="riel" tabindex="0" aria-label="Accesorios">${de("accesorio").map((p) => ficha(p, r)).join("")}</ul>`,
   catalogo: `<ul class="rejilla" id="catalogo">${productos.map((p) => ficha(p, r)).join("")}</ul>`,
   filtroMarcas: [...new Set(productos.map((p) => p.marca).filter(Boolean))].sort().map((m) => `<option>${e(m)}</option>`).join(""),
@@ -65,7 +76,21 @@ const rellenar = (t, datos) => {
   return t;
 };
 
-const NAV = [["tienda.html", "Tienda"], ["tienda.html?tipo=celular", "Celulares"], ["tienda.html?tipo=tablet", "Tablets"], ["tienda.html?tipo=accesorio", "Accesorios"], ["reparaciones.html", "Reparaciones"], ["nosotros.html", "Quiénes somos"], ["contacto.html", "Contacto"]];
+const PIEZAS = [["Pantalla", "Pantalla"], ["Batería", "Batería"], ["Puerto de carga", "Puerto de carga"], ["Cámara", "Cámara"], ["Tapa trasera", "Tapa trasera"], ["No enciende o va lento", "Placa o software"]];
+const icono = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const menu = (r, ruta) => {
+  const enlaces = (t, l) => `<div class="submenu__lista"><h3>${t}</h3><ul>${l.map(([x, h]) => `<li><a href="${r}${h}">${x}</a></li>`).join("")}</ul></div>`;
+  const vitrina = (l) => `<ul class="submenu__vitrina">${l.map((p) => `<li><a href="${r}producto/${p.id}.html"><img src="${r}${chica(p.fotos[0])}" alt="" width="500" height="500" loading="lazy"><span><strong>${e(p.nombre)}</strong>${precio(p)}</span></a></li>`).join("")}</ul>`;
+  const marcas = (tipo) => [...new Set(de(tipo).map((p) => p.marca).filter(Boolean))].map((m) => [e(m), `tienda.html?tipo=${tipo}&marca=${encodeURIComponent(m)}`]);
+  const secciones = [
+    ["Celulares", vitrina(de("celular").slice(0, 4)) + enlaces("Comprar por marca", [["Todos los celulares", "tienda.html?tipo=celular"], ...marcas("celular")])],
+    ["Tablets", vitrina(de("tablet").slice(0, 4)) + enlaces("Comprar por marca", [["Todas las tablets", "tienda.html?tipo=tablet"], ...marcas("tablet")])],
+    ["Accesorios", vitrina(de("accesorio").slice(0, 4)) + enlaces("Más accesorios", [["Todos los accesorios", "tienda.html?tipo=accesorio"], ...de("accesorio").slice(4).map((p) => [e(p.nombre), `producto/${p.id}.html`])])],
+    ["Reparaciones", `<a class="submenu__foto" href="${r}reparaciones.html"><img src="${r}img/taller/abierto-m.webp" alt="" width="660" height="528" loading="lazy"><span>Mira tu celular por dentro</span></a>` + enlaces("¿Qué le pasa?", PIEZAS.map(([x, f]) => [x, `reparaciones.html?falla=${encodeURIComponent(f)}#cotizador`])) + enlaces("Taller", [["Cotizar una reparación", "reparaciones.html#cotizador"], ["Agendar una cita", "reparaciones.html#agendar"], ["Garantía", "garantia.html"]])],
+    ["Ayuda", enlaces("Tu compra", [["Envíos y entregas", "envios.html"], ["Cambios y devoluciones", "devoluciones.html"], ["Garantía", "garantia.html"], ["Preguntas frecuentes", "preguntas.html"]]) + enlaces("La tienda", [["Quiénes somos", "nosotros.html"], ["Contacto", "contacto.html"]]) + enlaces("Políticas", [["Tratamiento de datos", "privacidad.html"], ["Términos y condiciones", "terminos.html"]])],
+  ];
+  return `<ul>${secciones.map(([t, c], i) => `<li><button type="button" class="menu__boton" aria-expanded="false" aria-controls="sub-${i}">${t}</button><div class="submenu" id="sub-${i}"><div class="submenu__fila ancho">${c}</div></div></li>`).join("")}</ul>`;
+};
 const FUENTE = "https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,125,800&display=swap";
 const huella = (f) => createHash("sha1").update(leer(f)).digest("hex").slice(0, 8);
 const v = { css: huella("css/estilos.css"), sitio: huella("js/sitio.js") };
@@ -98,23 +123,27 @@ ${indexar ? `<link rel="canonical" href="${url}${actual}">` : '<meta name="robot
 <link rel="stylesheet" href="${r}css/estilos.css?v=${v.css}">
 ${extra}</head>
 <body${clase ? ` class="${clase}"` : ""} data-raiz="${r}">
-${simbolos ? leer("paginas/_marcas.svg") : ""}
+${leer("paginas/_letras.svg")}${simbolos ? leer("paginas/_marcas.svg") : ""}
 <a href="#contenido" class="saltar">Saltar al contenido</a>
-<header class="cabecera">
+<header class="cabecera" id="cabecera">
   <div class="ancho cabecera__fila">
-    <a href="${r}index.html" class="nombre"><img src="${r}img/logo-circulo-96.webp" alt="" width="40" height="40"><span>${e(tienda.nombre)}</span></a>
-    <nav class="menu" id="menu" aria-label="Principal">${NAV.map(([h, t]) => `<a href="${r}${h}"${h === ruta ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
-    <a href="${r}carrito.html" class="carrito-boton" id="carritoBoton">Carrito <span id="carritoCuenta" aria-live="polite"></span></a>
-    <button type="button" class="menu-boton" id="menuBoton" aria-expanded="false" aria-controls="menu">Menú</button>
+    <a href="${r}index.html" class="nombre" aria-label="${e(tienda.nombre)}, inicio"><img src="${r}img/logo/emblema-s.webp" alt="" width="160" height="143"><svg class="nombre__letras" viewBox="0 0 1372 198" aria-hidden="true"><use href="#letras-1"/><use href="#letras-2" class="nombre__azul"/></svg></a>
+    <nav class="menu" id="menu" aria-label="Principal">${menu(r, ruta)}</nav>
+    <div class="cabecera__acciones">
+      <button type="button" class="icono" id="buscarBoton" aria-label="Buscar">${icono('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>')}</button>
+      <a href="${r}carrito.html" class="icono" id="carritoBoton">${icono('<path d="M5 8h14l1 12.5H4L5 8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/>')}<span id="carritoCuenta"></span></a>
+      <button type="button" class="icono icono--menu" id="menuBoton" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i></button>
+    </div>
   </div>
 </header>
 <main id="contenido">
 ${cuerpo}
 </main>
-<footer class="pie">
+<footer class="pie" data-circuito="pie">
+  <canvas class="circuito" aria-hidden="true"></canvas>
   <div class="ancho pie__fila">
     <div class="pie__marca">
-      <p class="nombre"><img src="${r}img/logo-circulo-96.webp" alt="" width="52" height="52" loading="lazy"><span>${e(tienda.nombre)}</span></p>
+      <p class="nombre" role="img" aria-label="${e(tienda.nombre)}"><img src="${r}img/logo/emblema-s.webp" alt="" width="160" height="143" loading="lazy"><svg class="nombre__letras" viewBox="0 0 1372 198" aria-hidden="true"><use href="#letras-1"/><use href="#letras-2" class="nombre__azul"/></svg></p>
       <p>Venta y reparación de celulares y tablets.</p>
       ${[["Instagram", tienda.instagram], ["Facebook", tienda.facebook]].filter(([, u]) => /^https:\/\//.test(u)).map(([n, u]) => `<a href="${e(u)}" rel="noopener">${n}</a>`).join("")}
     </div>
@@ -125,11 +154,12 @@ ${cuerpo}
   </div>
   <div class="ancho pie__legal"><p>© ${new Date().getFullYear()} ${e(tienda.razonSocial || tienda.nombre)}${tienda.nit ? `, NIT ${e(tienda.nit)}` : ""}</p><a href="https://www.sic.gov.co" rel="noopener">Superintendencia de Industria y Comercio</a></div>
 </footer>
+<dialog class="buscador" id="buscador" aria-label="Buscar en la tienda"></dialog>
 <dialog class="cajon" id="cajon" aria-labelledby="cajonTitulo"></dialog>
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 <script src="${r}js/datos.js?v=${v.datos}"></script>
 <script src="${r}js/sitio.js?v=${v.sitio}"></script>
-${guiones.map((g) => `<script src="${r}js/${g}?v=${huella(`js/${g}`)}"></script>`).join("\n")}
+${[...new Set(["circuito.js", ...guiones])].map((g) => `<script src="${r}js/${g}?v=${huella(`js/${g}`)}"></script>`).join("\n")}
 </body>
 </html>
 `;
@@ -145,8 +175,8 @@ const producto = (p) => {
   <nav class="migas" aria-label="Ruta"><a href="${r}tienda.html">Tienda</a><a href="${r}tienda.html?tipo=${p.tipo}">${TIPOS[p.tipo]}</a><span aria-current="page">${e(p.nombre)}</span></nav>
   <div class="producto">
     <div class="galeria" id="galeria">
-      <div class="galeria__principal">${p.fotos.map((_, i) => foto(p, r, i, { grande: true, prioridad: !i, medidas: "(max-width: 900px) 100vw, 640px" }).replace("<img", `<img${i ? " hidden" : ""}`)).join("")}</div>
-      ${p.fotos.length > 1 ? `<div class="galeria__miniaturas">${p.fotos.map((f, i) => `<button type="button" aria-pressed="${!i}" aria-label="Ver foto ${i + 1}"><img src="${r}${chica(f)}" alt="" width="500" height="500"></button>`).join("")}</div>` : ""}
+      <div class="galeria__principal">${cuadrosGiro(p) ? `<div class="giro" id="giro" data-id="${p.id}" data-n="${cuadrosGiro(p)}" role="slider" tabindex="0" aria-label="Girar ${e(p.nombre)}" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><img src="${r}img/giro/${p.id}-00.webp" alt="" width="720" height="720" fetchpriority="high"><canvas width="720" height="720" aria-hidden="true"></canvas><span>Arrastra para girar</span></div>` : ""}${p.fotos.map((_, i) => foto(p, r, i, { grande: true, prioridad: !i && !cuadrosGiro(p), medidas: "(max-width: 900px) 100vw, 640px" }).replace("<img", `<img${i || cuadrosGiro(p) ? " hidden" : ""}`)).join("")}</div>
+      ${p.fotos.length > 1 ? `<div class="galeria__miniaturas">${cuadrosGiro(p) ? `<button type="button" aria-pressed="true" aria-label="Girar el equipo"><img src="${r}img/giro/m/${p.id}-04.webp" alt="" width="500" height="500"></button>` : ""}${p.fotos.map((f, i) => `<button type="button" aria-pressed="${!i && !cuadrosGiro(p)}" aria-label="Ver foto ${i + 1}"><img src="${r}${chica(f)}" alt="" width="500" height="500"></button>`).join("")}</div>` : ""}
     </div>
     <div class="producto__info">
       <h1>${e(p.nombre)}</h1>
@@ -170,7 +200,7 @@ const producto = (p) => {
   <section class="seccion"><h2>También te puede servir</h2><ul class="rejilla">${parecidos.map((x) => ficha(x, r)).join("")}</ul></section>
 </div>`;
   const ld = { "@context": "https://schema.org", "@type": "Product", name: p.nombre, description: p.resumen, image: p.fotos.map((f) => url + f), ...(p.marca && { brand: { "@type": "Brand", name: p.marca } }), ...(tienda.preciosConfirmados && { offers: { "@type": "Offer", price: p.precio, priceCurrency: "COP", availability: `https://schema.org/${p.disponible ? "InStock" : "OutOfStock"}`, url: `${url}producto/${p.id}.html` } }) };
-  return pagina({ ruta: `producto/${p.id}.html`, r, titulo: `${p.nombre} | ${tienda.nombre}`, descripcion: p.resumen, cuerpo: rellenar(cuerpo, bloques(r)), imagen: p.fotos[0], guiones: ["producto.js"], extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` });
+  return pagina({ ruta: `producto/${p.id}.html`, r, titulo: `${p.nombre} | ${tienda.nombre}`, descripcion: p.resumen, cuerpo: rellenar(cuerpo, bloques(r)), imagen: p.fotos[0], guiones: [...(cuadrosGiro(p) ? ["giro.js"] : []), "producto.js"], extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` });
 };
 
 /* ---------- Escribir todo ---------- */
@@ -178,7 +208,7 @@ rmSync(SALIDA, { recursive: true, force: true });
 mkdirSync(`${SALIDA}/producto`, { recursive: true });
 for (const f of ["css", "js", "img", "manifest.webmanifest", ".nojekyll"]) cpSync(f, `${SALIDA}/${f}`, { recursive: true });
 const { whatsapp, horario, horarioConfirmado, cerrados, preciosConfirmados, envios, pagoEnLinea, direccion, ciudad, mapa, correo } = tienda;
-const datosJs = `const TIENDA = ${JSON.stringify({ whatsapp, horario, horarioConfirmado, cerrados, envios, pagoEnLinea: pagoEnLinea && preciosConfirmados, direccion, ciudad, mapa, correo })};\nconst PRODUCTOS = ${JSON.stringify(Object.fromEntries(productos.filter((p) => p.disponible).map((p) => [p.id, { nombre: p.nombre, precio: p.precio, foto: chica(p.fotos[0]) }])))};\n`;
+const datosJs = `const TIENDA = ${JSON.stringify({ whatsapp, horario, horarioConfirmado, cerrados, envios, pagoEnLinea: pagoEnLinea && preciosConfirmados, direccion, ciudad, mapa, correo })};\nconst PRODUCTOS = ${JSON.stringify(Object.fromEntries(productos.filter((p) => p.disponible).map((p) => [p.id, { nombre: p.nombre, precio: p.precio, foto: chica(p.fotos[0]), tipo: TIPOS[p.tipo], marca: p.marca }])))};\n`;
 writeFileSync(`${SALIDA}/js/datos.js`, datosJs);
 v.datos = createHash("sha1").update(datosJs).digest("hex").slice(0, 8);
 
@@ -190,7 +220,7 @@ for (const f of readdirSync("paginas").filter((f) => /^[^_].*\.html$/.test(f))) 
   if (cab.documento) cuerpo = `<div class="ancho documento"><h1>${cab.documento}</h1>\n<div class="documento__texto">${cuerpo}</div></div>`;
   const indexar = cab.indexar !== "no";
   writeFileSync(`${SALIDA}/${f}`, pagina({ ruta: f, r, titulo: cab.titulo, descripcion: cab.descripcion, cuerpo, indexar, clase: cab.clase, simbolos: /#b-/.test(cuerpo), guiones: (cab.guiones || "").split(/\s+/).filter(Boolean),
-    extra: f === "index.html" ? `<link rel="preload" as="image" href="img/inicio.webp" media="(min-width: 701px)" fetchpriority="high">\n<link rel="preload" as="image" href="img/inicio-m.webp" media="(max-width: 700px)" fetchpriority="high">\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MobilePhoneStore", name: tienda.nombre, url, image: `${url}img/og-image.jpg`, ...(tienda.whatsapp && { telephone: `+${tienda.whatsapp}` }), ...(tienda.direccion && { address: { "@type": "PostalAddress", streetAddress: tienda.direccion, addressLocality: tienda.ciudad, addressCountry: "CO" } }) })}</script>\n` : "" }));
+    extra: f === "index.html" ? `<link rel="preload" as="image" href="img/logo/g.webp" imagesrcset="img/logo/g-m.webp 720w, img/logo/g.webp 1220w" imagesizes="(max-width: 640px) 70vw, 470px" fetchpriority="high">\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "MobilePhoneStore", name: tienda.nombre, url, image: `${url}img/og-image.jpg`, ...(tienda.whatsapp && { telephone: `+${tienda.whatsapp}` }), ...(tienda.direccion && { address: { "@type": "PostalAddress", streetAddress: tienda.direccion, addressLocality: tienda.ciudad, addressCountry: "CO" } }) })}</script>\n` : "" }));
   if (indexar) mapaSitio.push(f === "index.html" ? "" : f);
 }
 for (const p of productos) { writeFileSync(`${SALIDA}/producto/${p.id}.html`, producto(p)); mapaSitio.push(`producto/${p.id}.html`); }

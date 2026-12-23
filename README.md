@@ -10,10 +10,11 @@ Tienda y taller de celulares y tablets. Publicada en https://oscarjimenez21.gith
 | Productos, precios, colores, agotados | `datos/productos.mjs` |
 | Garantía, devoluciones, privacidad, quiénes somos | `paginas/` |
 | Fotos de productos | `img/productos/` |
+| Celulares que giran | `img/giro/` |
 
 En GitHub: abre el archivo, toca el lápiz (**Edit this file**), haz el cambio y toca **Commit changes**. En uno o dos minutos la página se actualiza sola. Si un dato quedó mal escrito, no se publica y la página sigue como estaba; el motivo aparece en la pestaña **Actions**.
 
-Cada producto de `datos/productos.mjs` crea su propia página. Para agregar uno, copia un bloque completo, cambia el `id` y sube sus fotos como `img/productos/<id>-1.webp` y `<id>-2.webp`, o escribe otras rutas en `fotos`.
+Cada producto de `datos/productos.mjs` crea su propia página. Para agregar uno, copia un bloque completo, cambia el `id` y sube sus fotos como `img/productos/<id>-1.webp` y `<id>-2.webp`, o escribe otras rutas en `fotos`. Si un celular tiene imágenes en `img/giro/`, su página permite girarlo; para mostrar solo tus fotos, borra las de ese celular en `img/giro/` y en `img/giro/m/`.
 
 ## Cómo funciona el carrito
 
@@ -40,7 +41,7 @@ El total se calcula en el servidor (`functions/api/pago.js`) con los precios de 
 ```
 construir.mjs     Arma el sitio en _site/ (node construir.mjs)
 paginas/          Texto de cada página; las que empiezan por _ son piezas repetidas
-css/ js/ img/     Diseño, funcionamiento e imágenes
+css/ js/ img/     Diseño, funcionamiento e imágenes (img/logo tiene el logo por capas)
 functions/api/    Pago en línea, para Cloudflare Pages
 pruebas/          node --test pruebas/*.test.mjs
 marca/            Tarjetas y stickers para imprimir
