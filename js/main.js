@@ -499,6 +499,7 @@ if (toggle && nav) {
     document.body.classList.toggle("no-scroll", open);
   });
   $$("a", nav).forEach((a) => a.addEventListener("click", closeMenu));
+  $$(".header .logo").forEach((a) => a.addEventListener("click", closeMenu));
   document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
 }
 
