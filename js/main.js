@@ -151,7 +151,7 @@ if (productGrid) {
         <h3 class="product__name">${escapeHTML(p.nombre)}</h3>
         <p class="product__desc">${escapeHTML(p.descripcion)}</p>
         ${precio}
-        <button type="button" class="product__more" data-detail="${i}">Ver detalles ${ico("arrow")}</button>
+        <button type="button" class="product__more" data-detail="${i}">Ver detalles</button>
         <a href="#" class="btn btn--outline btn--full" data-whatsapp="${escapeHTML(msg)}">${p.precio ? "Lo quiero" : "Consultar precio"}</a>
       </article>`;
   });
@@ -243,7 +243,7 @@ if (productGrid) {
       $$(".swatch", modal).forEach((x) => { x.classList.toggle("is-selected", x === b); x.setAttribute("aria-checked", x === b); });
       const dev = $(".device--big", modal);
       if (dev) dev.style.setProperty("--device-color", colores[colorSel][1]);
-      $("#colorName", modal).textContent = `· ${colores[colorSel][0]}`;
+      $("#colorName", modal).textContent = `(${colores[colorSel][0]})`;
       actualizarWa();
     }));
     document.body.classList.add("no-scroll");
@@ -609,27 +609,6 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 /* =========================================================
    Animaciones del hero
    ========================================================= */
-// Inclinación 3D del logo siguiendo el mouse
-const tilt = $("#tilt");
-if (tilt && finePointer && !reduceMotion) {
-  const area = tilt.closest(".hero__visual") || tilt;
-  area.addEventListener("pointermove", (e) => {
-    const r = tilt.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    tilt.style.setProperty("--rx", `${(-y * 14).toFixed(2)}deg`);
-    tilt.style.setProperty("--ry", `${(x * 16).toFixed(2)}deg`);
-    tilt.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
-    tilt.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(1)}%`);
-    tilt.classList.add("is-tilting");
-  });
-  area.addEventListener("pointerleave", () => {
-    tilt.style.setProperty("--rx", "0deg");
-    tilt.style.setProperty("--ry", "0deg");
-    tilt.classList.remove("is-tilting");
-  });
-}
-
 /* =========================================================
    Cuenta regresiva de las ofertas
    ========================================================= */
@@ -777,15 +756,15 @@ const updateStatus = () => {
 
   let texto;
   if (abierto) {
-    texto = `Abierto ahora · cierra a las ${horaTexto(hoy[1])}`;
+    texto = `Abierto ahora. Cierra a las ${horaTexto(hoy[1])}`;
   } else if (hoy && ahora < hoy[0]) {
-    texto = `Cerrado · abre hoy a las ${horaTexto(hoy[0])}`;
+    texto = `Cerrado. Abre hoy a las ${horaTexto(hoy[0])}`;
   } else {
     let d = dia, extra = 0;
     do { d = (d + 1) % 7; extra++; } while (!HORARIO[d] && extra < 7);
     const nombres = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
     const cuando = extra === 1 ? "mañana" : `el ${nombres[d]}`;
-    texto = HORARIO[d] ? `Cerrado · abre ${cuando} a las ${horaTexto(HORARIO[d][0])}` : "Cerrado";
+    texto = HORARIO[d] ? `Cerrado. Abre ${cuando} a las ${horaTexto(HORARIO[d][0])}` : "Cerrado";
   }
 
   $$("[data-status]").forEach((el) => {
@@ -935,9 +914,7 @@ if (ba && baRange) {
 const hero = $(".hero");
 if (hero && !reduceMotion) {
   const layers = [
-    [$(".hero__visual", hero), 0.18],
-    [$(".float-card--a", hero), -0.12],
-    [$(".float-card--b", hero), 0.1],
+    [$(".hero__visual", hero), 0.12],
     [$(".hero__circuits", hero), 0.08],
   ].filter(([el]) => el);
   let pending = false;
@@ -1018,6 +995,36 @@ if (waTip && !sessionStorage.getItem("tg-wa-tip")) {
     setTimeout(() => { waTip.classList.remove("is-on"); setTimeout(() => (waTip.hidden = true), 400); }, 7000);
   }, 6000);
   $(".wa-float")?.addEventListener("click", () => { waTip.classList.remove("is-on"); waTip.hidden = true; });
+}
+
+/* =========================================================
+   Inicio: pantalla rota que queda como nueva y chat para cotizar
+   ========================================================= */
+const phone = $("#heroPhone");
+if (phone) {
+  const replay = $("#phoneReplay");
+  // Hora real de Colombia en la pantalla de bloqueo
+  const reloj = () => {
+    const now = new Date();
+    $("#lockTime").textContent = new Intl.DateTimeFormat("es-CO", { timeZone: ZONA, hour: "2-digit", minute: "2-digit", hour12: false }).format(now);
+    const fecha = new Intl.DateTimeFormat("es-CO", { timeZone: ZONA, weekday: "long", day: "numeric", month: "long" }).format(now);
+    $("#lockDate").textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+  };
+  reloj();
+  const fases = ["is-lock", "is-cracked", "is-repairing", "is-chat"];
+  let timers = [];
+  const correr = () => {
+    timers.forEach(clearTimeout); timers = [];
+    phone.classList.remove(...fases, "is-done");
+    void phone.offsetWidth;                       // reinicia las animaciones
+    if (replay) replay.hidden = true;
+    if (reduceMotion) { phone.classList.add("is-chat", "is-done"); return; }
+    const plan = [[150, "is-lock"], [1100, "is-cracked"], [2500, "is-repairing"], [3700, "is-chat"]];
+    plan.forEach(([t, c]) => timers.push(setTimeout(() => phone.classList.add(c), t)));
+    timers.push(setTimeout(() => { phone.classList.add("is-done"); if (replay) replay.hidden = false; }, 3700 + 6200));
+  };
+  correr();
+  replay && replay.addEventListener("click", correr);
 }
 
 /* Año actual en el pie de página */
