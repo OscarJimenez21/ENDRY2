@@ -1679,3 +1679,29 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 .hero__circuits .node { animation-name: node-blink-lite; }
 @keyframes node-blink-lite { 0%, 100% { fill: #04102b; } 50% { fill: var(--cyan); } }
 .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
+
+/* Pulido */
+.panel__tab { gap: 0; }
+.panel__tab .ico { margin-right: .55rem; }
+.ba__label { text-transform: none; letter-spacing: 0; font-size: .8rem; }
+.legal-steps li { display: block; position: relative; padding-left: 3rem; min-height: 34px; line-height: 34px; }
+.legal-steps li::before { position: absolute; left: 0; top: 0; }
+.logo__text { white-space: nowrap; }
+.legal-hero { padding-bottom: 2.5rem; }
+.legal { padding-top: 1.5rem; }
+@media (max-width: 860px) {
+  .legal__toc {
+    position: static; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; gap: .5rem;
+    padding: .2rem 0 .6rem; background: none; border: 0; box-shadow: none; scrollbar-width: none;
+  }
+  .legal__toc::-webkit-scrollbar { display: none; }
+  .legal__toc-title { display: none; }
+  .legal__toc a { flex: none; white-space: nowrap; padding: .55rem 1rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+}
+@media (max-width: 560px) {
+  .legal-hero { padding-top: calc(var(--header-h) + 2.2rem); padding-bottom: 1.5rem; }
+  .legal-steps li { line-height: 1.45; padding-top: .35rem; }
+  .page-legal .logo__text { font-size: .9rem; }
+}
+.page-legal .header .btn { gap: 0; }
+@media (max-width: 560px) { .legal { padding-top: .25rem; } }
