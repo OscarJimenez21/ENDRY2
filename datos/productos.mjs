@@ -77,7 +77,7 @@ export const productos = [
   { id: "honor-play-20a", tipo: "celular", marca: "Honor", nombre: "Honor Play 20A", forma: "celular", origen: "Nacional", versiones: [["64 GB, 4 GB de RAM", 449900], ["128 GB, 4 GB de RAM", 549900]] },
   { id: "honor-play-10a", tipo: "celular", marca: "Honor", nombre: "Honor Play 10A", forma: "celular", versiones: [["128 GB", 449900]] },
   { id: "honor-play-10", tipo: "celular", marca: "Honor", nombre: "Honor Play 10", forma: "celular", origen: "Nacional", versiones: [["64 GB, 3 GB de RAM", 349900], ["128 GB, 4 GB de RAM", 429900]] },
-  { id: "honor-choice-10t", tipo: "celular", marca: "Honor", nombre: "Honor Choice 10T", forma: "celular", origen: "Nacional", versiones: [["64 GB, 4 GB de RAM", 359900]] },
+  { id: "honor-choice-10t", tipo: "celular", marca: "Honor", nombre: "Honor Choice T10", forma: "celular", origen: "Nacional", versiones: [["64 GB, 4 GB de RAM", 359900]] },
   { id: "tecno-pova-8-pro-tonino-lamborghini", tipo: "celular", marca: "Tecno", nombre: "Tecno Pova 8 Pro Tonino Lamborghini", forma: "celular", origen: "Nacional", versiones: [["256 GB, 5G", 1359900]] },
   { id: "tecno-camon-50-pro", tipo: "celular", marca: "Tecno", nombre: "Tecno Camon 50 Pro", forma: "celular", origen: "Nacional", versiones: [["256 GB, 8 GB de RAM", 1299900]] },
   { id: "tecno-pova-curve-2", tipo: "celular", marca: "Tecno", nombre: "Tecno Pova Curve 2", forma: "celular", origen: "Nacional", versiones: [["256 GB, 5G", 1159900]] },
