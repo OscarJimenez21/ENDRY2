@@ -21,7 +21,8 @@ Cada producto es una línea de `datos/productos.mjs`. Crea su propia página y e
 
 - **Cambiar un precio:** edita el número, sin puntos.
 - **Marcar una versión agotada:** `["64 GB, 4G", 479900, "agotada"]`.
-- **Poner fotos:** súbelas como `img/productos/galaxy-a07-1.jpg`, `galaxy-a07-2.jpg`. Reemplazan el aviso "Foto pendiente".
+- **Poner fotos:** súbelas como `img/productos/galaxy-a07-1.jpg`, `galaxy-a07-2.jpg`, hasta 6 por producto. Reemplazan el aviso "Foto pendiente".
+- **Cambiar una ficha técnica:** está en `datos/fichas.json`, con el mismo id del producto. De ahí salen también los datos clave, los filtros de la tienda, el duelo de la portada y el comparador.
 
 No escribas aquí los costos de los proveedores: este repositorio es público.
 
@@ -50,6 +51,7 @@ El total se calcula en el servidor (`functions/api/pago.js`) con los precios de 
 ```
 construir.mjs     Arma el sitio en _site/ (node construir.mjs)
 datos/tonos.json  Color de cada celular del carrusel "Encuentra el tuyo" (matiz, saturación)
+datos/fichas.json Ficha técnica de cada producto, tomada de la página oficial de su marca
 datos/marcas.json Logos de las marcas (carrusel y productos sin foto)
 paginas/          Texto de cada página; las que empiezan por _ son piezas repetidas
 css/ js/ img/     Diseño, funcionamiento e imágenes (img/logo tiene el logo por capas)

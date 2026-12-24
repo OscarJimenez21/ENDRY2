@@ -214,3 +214,14 @@
     pintar();
   }
 }
+
+/* Duelo de celulares: cada botón muestra otra pareja y las barras vuelven a crecer */
+{
+  const duelo = $("#duelo");
+  if (duelo) {
+    const botones = $$("[data-duelo]", duelo), rondas = $$("[data-ronda]", duelo);
+    const correr = (r) => { if (quieto) return; r.classList.remove("corre"); void r.offsetWidth; r.classList.add("corre"); };
+    botones.forEach((b, i) => b.addEventListener("click", () => { botones.forEach((x) => x.setAttribute("aria-pressed", x === b)); rondas.forEach((r, k) => (r.hidden = k !== i)); correr(rondas[i]); }));
+    if (!quieto) { duelo.classList.add("espera"); const o = new IntersectionObserver(([en]) => { if (!en.isIntersecting) return; o.disconnect(); duelo.classList.remove("espera"); correr(rondas.find((r) => !r.hidden)); }, { threshold: .35 }); o.observe(duelo); }
+  }
+}
