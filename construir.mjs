@@ -300,6 +300,7 @@ ${cuerpo}
       ${[["Instagram", tienda.instagram], ["Facebook", tienda.facebook]].filter(([, u]) => /^https:\/\//.test(u)).map(([n, u]) => `<a href="${e(u)}" rel="noopener">${n}</a>`).join("")}
     </div>
     <nav aria-label="Comprar"><h2>Comprar</h2><a href="${r}elegir.html">¿Qué celular me conviene?</a><a href="${r}tienda.html?tipo=celular">Celulares</a><a href="${r}tienda.html?tipo=tablet">Tablets</a><a href="${r}tienda.html?tipo=reloj">Relojes</a><a href="${r}tienda.html?tipo=audifono">Audífonos</a><a href="${r}tienda.html?tipo=cargador">Cargadores y cables</a><a href="${r}tienda.html?tipo=patineta">Patinetas</a></nav>
+    <nav aria-label="Marcas"><h2>Marcas</h2>${MARCAS.slice(0, 8).map((m) => `<a href="${r}marca/${slug(m)}.html">${e(m)}</a>`).join("")}</nav>
     <nav aria-label="Reparar"><h2>Reparar</h2>${reparaciones.map((x) => `<a href="${r}reparar/${x.id}.html">${e(x.nombre)}</a>`).join("")}<a href="${r}reparaciones.html#cotizador">Cotizar</a><a href="${r}reparaciones.html#agendar">Agendar cita</a><a href="${r}garantia.html">Garantía</a></nav>
     <nav aria-label="Empresa"><h2>Empresa</h2><a href="${r}nosotros.html">Quiénes somos</a><a href="${r}contacto.html">Contacto</a><a href="${r}preguntas.html">Preguntas frecuentes</a></nav>
     <nav aria-label="Políticas"><h2>Políticas</h2><a href="${r}envios.html">Envíos y entregas</a><a href="${r}devoluciones.html">Cambios y devoluciones</a><a href="${r}privacidad.html">Tratamiento de datos</a><a href="${r}terminos.html">Términos y condiciones</a></nav>
@@ -369,7 +370,7 @@ const producto = (p) => {
   const cuerpo = `
 ${barraCategorias(p, r)}
 <div class="ancho">
-  <nav class="migas" aria-label="Ruta"><a href="${r}tienda.html">Tienda</a><a href="${r}tienda.html?tipo=${p.formas.at(-1)}">${FORMAS[p.formas.at(-1)][1]}</a><span aria-current="page">${e(p.nombre)}</span></nav>
+  <nav class="migas" aria-label="Ruta"><a href="${r}tienda.html">Tienda</a><a href="${r}tienda.html?tipo=${p.formas.at(-1)}">${FORMAS[p.formas.at(-1)][1]}</a>${MARCAS.includes(p.marca) ? `<a href="${r}marca/${slug(p.marca)}.html">${e(p.marca)}</a>` : ""}<span aria-current="page">${e(p.nombre)}</span></nav>
   <div class="producto">
     <div class="galeria" id="galeria">
       <div class="galeria__marco"><div class="galeria__principal">${p.fotos.map((_, i) => foto(p, r, i, { grande: true, prioridad: !i, medidas: "(max-width: 900px) 100vw, 640px" }).replace("<img", `<img${i ? " hidden" : ""}`)).join("")}</div>${p.fotos.length > 1 ? `<button type="button" class="galeria__paso" data-foto="-1" aria-label="Foto anterior">${icono('<path d="m15 6-6 6 6 6"/>')}</button><button type="button" class="galeria__paso" data-foto="1" aria-label="Foto siguiente">${icono('<path d="m9 6 6 6-6 6"/>')}</button><span class="galeria__cuenta" aria-hidden="true">1 / ${p.fotos.length}</span>` : ""}</div>
@@ -404,6 +405,29 @@ ${barraCategorias(p, r)}
   const ld = { "@context": "https://schema.org", "@type": "Product", name: p.nombre, description: descripcion, ...(!p.sinFoto && { image: p.fotos.map((f) => url + f) }), ...(p.marca && { brand: { "@type": "Brand", name: p.marca } }), ...(tonos && { color: tonos.map(([n]) => n).join(", ") }), ...(tienda.preciosConfirmados && { offers: { "@type": "AggregateOffer", lowPrice: p.precio, highPrice: Math.max(...p.versiones.map((v) => v.precio)), offerCount: p.versiones.length, priceCurrency: "COP", availability: `https://schema.org/${p.disponible ? "InStock" : "OutOfStock"}`, url: `${url}producto/${p.id}.html` } }) };
   return pagina({ id: p.id, ruta: `producto/${p.id}.html`, r, titulo: `${p.nombre} | ${tienda.nombre}`, descripcion, cuerpo: rellenar(cuerpo, piezas(r)), ...(!p.sinFoto && { imagen: p.fotos[0] }), guiones: ["producto.js"], extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` });
 };
+
+/* ---------- Una página por cada marca con al menos cuatro productos con foto ---------- */
+const MARCAS = (() => { const n = {}; productos.forEach((p) => { if (!p.sinFoto && p.disponible) n[p.marca] = (n[p.marca] || 0) + 1; }); return Object.keys(n).filter((m) => n[m] >= 4).sort((a, b) => n[b] - n[a]); })();
+const enMarca = (m) => ordenados.filter((p) => p.marca === m);
+const paginaMarca = (m) => {
+  const r = "../", todos = enMarca(m), grupos = Object.entries(TIPOS).map(([t, nombre]) => [t, nombre, todos.filter((p) => p.tipo === t)]).filter(([, , l]) => l.length), cel = todos.filter((p) => p.tipo === "celular" && !p.sinFoto);
+  const elegidos = { Apple: ["iphone-17", "iphone-18-pro-max", "iphone-17-air"], Samsung: ["galaxy-a57", "galaxy-s26-ultra", "galaxy-z-flip-8"] }[m]?.map((id) => todos.find((p) => p.id === id && p.disponible)).filter(Boolean);
+  const frente = elegidos?.length === 3 ? elegidos : (cel.length ? cel : todos.filter((p) => !p.sinFoto)).filter((p) => p.disponible).slice(0, 3), minimo = Math.min(...todos.filter((p) => p.disponible).map((p) => p.precio)), nombres = grupos.map(([t]) => CORTOS_MARCA[t]);
+  const lista = nombres.length > 1 ? `${nombres.slice(0, -1).join(", ")} y ${nombres.at(-1)}` : nombres[0];
+  const cuantos = (x) => (nombres.length > 1 ? `${todos.length} productos ${x}: ${lista}.` : `${todos.length} ${lista} ${x}.`);
+  const cuerpo = `
+<section class="portamarca"><div class="ancho">
+  <div><nav class="migas" aria-label="Ruta"><a href="${r}tienda.html">Tienda</a><span aria-current="page">${e(m)}</span></nav>
+    <h1>${LOGOS[m] ? `${logo(m, 62, 'aria-hidden="true"')}<span class="oculto">${e(m)}</span>` : e(m)}</h1>
+    <p>${cuantos(e(m))} Desde ${pesos(minimo)}.</p>
+    <div class="acciones"><a class="boton" href="${r}tienda.html?marca=${encodeURIComponent(m)}">Filtrar y ordenar</a>${cel.length ? `<a class="boton boton--linea" href="${r}reparaciones.html#cotizador">Reparar mi ${e(m === "Apple" ? "iPhone" : m)}</a>` : ""}</div></div>
+  <div class="portamarca__fotos" aria-hidden="true">${frente.map((p) => `<img src="${r}${chica(p.fotos[0])}" srcset="${r}${chica(p.fotos[0])} 500w, ${r}${p.fotos[0]} 1000w" sizes="(max-width: 900px) 45vw, 340px" alt="" width="1000" height="1000">`).join("")}</div>
+</div></section>
+${grupos.map(([t, nombre, l]) => `<section class="ancho seccion"><div class="titulo"><h2>${nombre} ${e(m)}</h2>${l.length > 8 ? `<a href="${r}tienda.html?tipo=${t}&marca=${encodeURIComponent(m)}">Ver los ${l.length}</a>` : ""}</div><ul class="rejilla">${l.slice(0, 8).map((p) => ficha(p, r)).join("")}</ul></section>`).join("")}
+<section class="ancho seccion"><div class="titulo"><h2>Otras marcas</h2></div><ul class="otras-marcas">${MARCAS.filter((x) => x !== m).map((x) => `<li><a href="${slug(x)}.html"${LOGOS[x] ? ` aria-label="${e(x)}"` : ""}>${LOGOS[x] ? logo(x, 22, 'aria-hidden="true"') : e(x)}</a></li>`).join("")}</ul></section>`;
+  return pagina({ ruta: `marca/${slug(m)}.html`, r, titulo: `${m} en Bogotá: ${lista} | ${tienda.nombre}`, descripcion: `${cuantos(m)} Con precio, desde ${pesos(minimo).replace("\u00a0", "")}. Recógelo en la Calle 13, Bogotá.`, cuerpo: rellenar(cuerpo, piezas(r)), ...(frente[0] && { imagen: frente[0].fotos[0] }) });
+};
+const CORTOS_MARCA = { celular: "celulares", tablet: "tablets", reloj: "relojes", audifono: "audífonos", "audifono-cable": "audífonos con cable", cargador: "cargadores", apple: "accesorios", forro: "adaptadores", patineta: "patinetas" };
 
 /* ---------- Una página por cada arreglo ---------- */
 const arreglos = (r, menos) => `<ul class="arreglos">${reparaciones.filter((x) => x !== menos).map((x) => `<li><a href="${r}reparar/${x.id}.html"><img src="${r}img/piezas/${x.pieza}.webp" alt="" width="300" height="300" loading="lazy"><strong>${e(x.nombre)}</strong></a></li>`).join("")}</ul>`;
@@ -463,6 +487,8 @@ for (const f of readdirSync("paginas").filter((f) => /^[^_].*\.html$/.test(f))) 
     extra: (f === "index.html" ? `<link rel="preload" as="image" href="img/logo/g.webp" imagesrcset="img/logo/g-m.webp 720w, img/logo/g.webp 1220w" imagesizes="(max-width: 640px) 70vw, 470px" fetchpriority="high">\n` : "") + (["index.html", "contacto.html"].includes(f) ? `<script type="application/ld+json">${JSON.stringify(local).replace(/</g, "\\u003c")}</script>\n` : "") }));
   if (indexar) mapaSitio.push(f === "index.html" ? "" : f);
 }
+mkdirSync(`${SALIDA}/marca`, { recursive: true });
+for (const m of MARCAS) { writeFileSync(`${SALIDA}/marca/${slug(m)}.html`, paginaMarca(m)); mapaSitio.push(`marca/${slug(m)}.html`); }
 mkdirSync(`${SALIDA}/reparar`, { recursive: true });
 for (const x of reparaciones) { writeFileSync(`${SALIDA}/reparar/${x.id}.html`, reparacion(x)); mapaSitio.push(`reparar/${x.id}.html`); }
 for (const p of productos) { writeFileSync(`${SALIDA}/producto/${p.id}.html`, producto(p)); mapaSitio.push(`producto/${p.id}.html`); }
