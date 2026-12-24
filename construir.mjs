@@ -31,7 +31,7 @@ const FORMAS = {
   rastreadores: ["Rastreadores", "Rastreadores", (p) => p.forma === "rastreador"],
   ipad: ["Para iPad", "Lápices, teclado y mouse", (p) => ["lapiz", "teclado", "mouse"].includes(p.forma)],
   patinetas: ["Patinetas", "Patinetas eléctricas y accesorios", (p) => p.tipo === "patineta"],
-  otros: ["Más", "Adaptadores y soportes", (p) => p.tipo === "forro"],
+  otros: ["Otros", "Adaptadores y soportes", (p) => p.tipo === "forro"],
 };
 const formaDe = (p) => Object.keys(FORMAS).filter((k) => FORMAS[k][2](p));
 const FICHAS = JSON.parse(leer("datos/fichas.json"));
@@ -147,7 +147,7 @@ const duelos = (r) => {
   const ronda = ([a, b], i) => {
     const filas = DATOS.map(([t, saca, mejor, ver]) => { const x = saca(a, FICHAS[a.id]), y = saca(b, FICHAS[b.id]); return x && y ? { t, x, y, ver, gana: x === y ? 0 : (x > y) === (mejor > 0) ? 1 : 2 } : null; }).filter(Boolean).slice(0, 5);
     const barra = (n, max, gana, clase) => `<span class="duelo__barra ${clase}${gana ? " gana" : ""}" style="--v:${(n / max).toFixed(3)}"></span>`;
-    return `<div class="duelo__ronda" data-ronda="${i}"${i ? " hidden" : ""}>${lado(a, "uno")}<dl>${filas.map(({ t, x, y, ver, gana }) => { const m = Math.max(x, y); return `<div><dt>${t}</dt><dd class="uno${gana === 1 ? " gana" : ""}">${ver(x)}</dd>${barra(x, m, gana === 1, "uno")}${barra(y, m, gana === 2, "dos")}<dd class="dos${gana === 2 ? " gana" : ""}">${ver(y)}</dd></div>`; }).join("")}</dl>${lado(b, "dos")}<a class="boton" href="${r}comparar.html?equipos=${a.id},${b.id}">Ver comparación completa</a></div>`;
+    return `<div class="duelo__ronda" data-ronda="${i}"${i ? " hidden" : ""}>${lado(a, "uno")}<dl>${filas.map(({ t, x, y, ver, gana }) => { const m = Math.max(x, y); return `<div><dt>${t}</dt><dd class="uno${gana === 1 ? " gana" : ""}">${ver(x)}${barra(x, m, gana === 1, "uno")}</dd><dd class="dos${gana === 2 ? " gana" : ""}">${ver(y)}${barra(y, m, gana === 2, "dos")}</dd></div>`; }).join("")}</dl>${lado(b, "dos")}<a class="boton" href="${r}comparar.html?equipos=${a.id},${b.id}">Ver comparación completa</a></div>`;
   };
   return `<section class="duelo" id="duelo" aria-labelledby="dueloTitulo"><div class="ancho"><h2 id="dueloTitulo">Duelo de celulares</h2><p>En azul, el que gana en cada dato. <a href="${r}comparar.html">Arma tu propio duelo</a></p><div class="duelo__elige" role="group" aria-label="Duelos">${listos.map(([a, b], i) => `<button type="button" aria-pressed="${!i}" data-duelo="${i}">${e(a.nombre)} y ${e(b.nombre)}</button>`).join("")}</div>${listos.map(ronda).join("")}</div></section>`;
 };
@@ -239,7 +239,7 @@ const huella = (f) => createHash("sha1").update(leer(f)).digest("hex").slice(0, 
 const v = { css: huella("css/estilos.css"), sitio: huella("js/sitio.js") };
 
 // Al recargar, la página siempre empieza arriba. Al volver atrás sí se conserva el lugar.
-const ARRIBA = `(function(){var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);var t=0,q=function(){t=1},s=function(){if(!t)scrollTo(0,0)};["wheel","touchstart","keydown","pointerdown"].forEach(function(x){addEventListener(x,q,{once:true,passive:true})});document.addEventListener("DOMContentLoaded",s);addEventListener("load",function(){s();requestAnimationFrame(function(){s();setTimeout(function(){s();history.scrollRestoration="auto"},120)})})})()`;
+const ARRIBA = `(function(){var f=function(){};["pageswap","pagereveal"].forEach(function(x){addEventListener(x,function(e){var v=e.viewTransition;if(v){v.ready.catch(f);v.finished.catch(f)}})});var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);var t=0,q=function(){t=1},s=function(){if(!t)scrollTo(0,0)};["wheel","touchstart","keydown","pointerdown"].forEach(function(x){addEventListener(x,q,{once:true,passive:true})});document.addEventListener("DOMContentLoaded",s);addEventListener("load",function(){s();requestAnimationFrame(function(){s();setTimeout(function(){s();history.scrollRestoration="auto"},120)})})})()`;
 const pagina = ({ ruta, titulo, descripcion, cuerpo, r = "", clase = "", indexar = true, extra = "", imagen = "img/og-image.jpg", guiones = [], id = "" }) => {
   const actual = ruta.replace(/^index\.html$/, "");
   return `<!DOCTYPE html>

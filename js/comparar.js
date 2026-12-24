@@ -26,10 +26,11 @@
       for (const p of P) for (const [g, l] of Object.entries(p.g)) for (const k of Object.keys(l)) (grupos[g] ??= new Set()).add(k);
       const minimo = Math.min(...P.map((p) => p.p)), iguales = P.every((p) => p.p === minimo);
       const fila = (k, celdas) => `<div class="comparar__fila" role="row"><span role="rowheader">${k}</span>${celdas}</div>`;
-      tabla = `<div class="comparar__tabla" role="table" aria-label="Diferencias" style="--n:${P.length}"><h2>Precio</h2>${fila("Desde", P.map((p) => `<span role="cell"${!iguales && p.p === minimo ? ' class="gana"' : ""}>${pesos(p.p)}</span>`).join(""))}${Object.entries(grupos).map(([g, ks]) => `<h2>${g}</h2>${[...ks].map((k) => {
+      const cabeza = `<div class="oculto" role="row"><span role="columnheader">Dato</span>${P.map((p) => `<span role="columnheader">${seguro(p.n)}</span>`).join("")}</div>`;
+      tabla = `<div class="comparar__tabla" style="--n:${n}"><h2>Precio</h2><div role="table" aria-label="Precio">${cabeza}${fila("Desde", P.map((p) => `<span role="cell"${!iguales && p.p === minimo ? ' class="gana"' : ""}>${pesos(p.p)}</span>`).join(""))}</div>${Object.entries(grupos).map(([g, ks]) => `<h2>${g}</h2><div role="table" aria-label="${g}">${cabeza}${[...ks].map((k) => {
         const v = P.map((p) => p.g[g]?.[k] ?? ""), s = GANA[`${g}/${k}`], c = v.map((x) => (s && CIFRA.test(x) ? numero(x) : NaN)), claro = s && c.every((x) => x > 0) && new Set(c).size > 1, mejor = claro && (s > 0 ? Math.max(...c) : Math.min(...c));
         return fila(k, v.map((x, i) => `<span role="cell"${claro && c[i] === mejor ? ' class="gana"' : x ? "" : ' class="vacia"'}>${seguro(x || "Sin dato")}</span>`).join(""));
-      }).join("")}`).join("")}</div>`;
+      }).join("")}</div>`).join("")}</div>`;
     }
     caja.innerHTML = `<div class="comparar__equipos" style="--n:${n}">${Array.from({ length: n }, (_, i) => columna(i)).join("")}</div>${tabla}`;
   };
