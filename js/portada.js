@@ -26,6 +26,47 @@
     medir();
   });
 
+  /* ---------- Accesorios: el carrusel gira siempre. Se detiene con el mouse encima, al tocarlo o con el botón ---------- */
+  const gira = $("[data-gira]");
+  if (gira) {
+    const pista = $(".gira__pista", gira), hojas = [...pista.children], boton = $("[data-pausa]", gira);
+    let vuelta = 0, x = 0, antes = 0, parado = quieto, encima = false, visible = false, manual = 0;
+    const armar = () => {
+      const copias = () => pista.children.length / hojas.length;
+      vuelta = (pista.children[hojas.length]?.offsetLeft ?? pista.scrollWidth) - hojas[0].offsetLeft;
+      while (copias() < Math.ceil(innerWidth / vuelta) + 2) hojas.forEach((h) => {
+        const c = h.cloneNode(true); c.setAttribute("aria-hidden", "true"); $("a", c).tabIndex = -1; pista.append(c);
+      });
+      vuelta = pista.children[hojas.length].offsetLeft - hojas[0].offsetLeft;
+      x = vuelta + (x % vuelta); pista.scrollLeft = x;
+    };
+    // Siempre se mueve dentro de la segunda copia: por eso nunca llega a un borde
+    const centrar = () => { x = vuelta + (((pista.scrollLeft % vuelta) + vuelta) % vuelta); pista.scrollLeft = x; };
+    const mover = (ahora) => {
+      const dt = Math.min(50, ahora - antes); antes = ahora;
+      if (!parado && !encima && visible && ahora > manual) { x += dt * .045; if (x >= vuelta * 2) x -= vuelta; pista.scrollLeft = x; }
+      requestAnimationFrame(mover);
+    };
+    const tocar = (ms) => { manual = performance.now() + ms; };
+    let fin;
+    pista.addEventListener("scroll", () => { if (performance.now() < manual) { tocar(1200); clearTimeout(fin); fin = setTimeout(centrar, 1150); } }, { passive: true });
+    pista.addEventListener("touchstart", () => tocar(1e6), { passive: true });
+    for (const t of ["touchend", "touchcancel"]) pista.addEventListener(t, () => { tocar(1200); clearTimeout(fin); fin = setTimeout(centrar, 1150); }, { passive: true });
+    pista.addEventListener("wheel", (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) tocar(1200); }, { passive: true });
+    pista.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") encima = true; });
+    pista.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { encima = false; x = pista.scrollLeft; } });
+    pista.addEventListener("focusin", () => { encima = true; }); pista.addEventListener("focusout", () => { encima = false; centrar(); });
+    $$("[data-ir]", gira).forEach((b) => b.addEventListener("click", () => {
+      tocar(1500); const paso = hojas[1].offsetLeft - hojas[0].offsetLeft;
+      pista.scrollBy({ left: +b.dataset.ir * paso * Math.max(1, Math.floor(pista.clientWidth / paso / 2)), behavior: quieto ? "auto" : "smooth" });
+    }));
+    const pintar = () => { boton.setAttribute("aria-pressed", parado); boton.setAttribute("aria-label", parado ? "Mover el carrusel" : "Detener el carrusel"); };
+    boton.addEventListener("click", () => { parado = !parado; pintar(); });
+    pintar(); armar(); addEventListener("resize", armar);
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(pista);
+    requestAnimationFrame((t) => { antes = t; mover(t); });
+  }
+
   /* ---------- Pasos: el circuito se enciende al bajar ---------- */
   const proceso = $("#proceso");
   if (proceso) {
