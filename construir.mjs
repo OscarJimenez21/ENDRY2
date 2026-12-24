@@ -13,9 +13,31 @@ const pesos = (n) => "$\u00a0" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".")
 const url = tienda.url.replace(/\/?$/, "/");
 const hoy = new Date().toISOString().slice(0, 10);
 
+/* ---------- Categorías de la barra: cada una con su nombre, su título y qué productos lleva ---------- */
+const FORMAS = {
+  celulares: ["Celulares", "Celulares", (p) => p.tipo === "celular"],
+  plegables: ["Plegables", "Celulares plegables", (p) => ["plegable", "flip"].includes(p.forma)],
+  resistentes: ["Resistentes", "Celulares resistentes", (p) => p.forma === "resistente"],
+  teclas: ["De teclas", "Celulares de teclas", (p) => p.forma === "teclas"],
+  tablets: ["Tablets", "Tablets", (p) => p.tipo === "tablet"],
+  relojes: ["Relojes", "Relojes inteligentes", (p) => p.tipo === "reloj" && p.forma !== "banda"],
+  bandas: ["Bandas", "Bandas deportivas", (p) => p.forma === "banda"],
+  audifonos: ["Audífonos", "Audífonos inalámbricos", (p) => p.tipo === "audifono" && p.forma !== "diadema"],
+  diademas: ["Diademas", "Audífonos de diadema", (p) => p.forma === "diadema"],
+  "con-cable": ["Con cable", "Audífonos con cable", (p) => p.tipo === "audifono-cable"],
+  cargadores: ["Cargadores", "Cargadores", (p) => p.tipo === "cargador" && ["cargador", "inalambrico"].includes(p.forma)],
+  cables: ["Cables", "Cables de carga", (p) => p.forma === "cable"],
+  baterias: ["Baterías", "Baterías portátiles", (p) => p.forma === "bateria"],
+  rastreadores: ["Rastreadores", "Rastreadores", (p) => p.forma === "rastreador"],
+  ipad: ["Para iPad", "Lápices, teclado y mouse", (p) => ["lapiz", "teclado", "mouse"].includes(p.forma)],
+  patinetas: ["Patinetas", "Patinetas eléctricas y accesorios", (p) => p.tipo === "patineta"],
+  otros: ["Más", "Adaptadores y soportes", (p) => p.tipo === "forro"],
+};
+const formaDe = (p) => Object.keys(FORMAS).filter((k) => FORMAS[k][2](p));
+const FICHAS = JSON.parse(leer("datos/fichas.json"));
+
 /* ---------- Revisión de los datos: mejor fallar aquí que publicar un error ---------- */
 const TIPOS = { celular: "Celulares", tablet: "Tablets", reloj: "Relojes inteligentes", audifono: "Audífonos inalámbricos", "audifono-cable": "Audífonos con cable", cargador: "Cargadores, cables y baterías", apple: "Accesorios Apple y rastreadores", forro: "Adaptadores y soportes", patineta: "Patinetas eléctricas" };
-const CORTOS = { celular: "Celulares", tablet: "Tablets", reloj: "Relojes", audifono: "Audífonos", "audifono-cable": "Con cable", cargador: "Carga", apple: "Apple", forro: "Adaptadores", patineta: "Patinetas" };
 const errores = [], vistos = new Set();
 for (const p of productos) {
   const n = p.id || p.nombre;
@@ -31,8 +53,10 @@ for (const p of productos) {
     vistos.add(v.id);
   }
   // Sin foto todavía: sale una ficha con la marca
-  if (!p.fotos?.length) p.fotos = [1, 2, 3, 4].flatMap((k) => ["webp", "jpg", "jpeg", "png"].map((x) => `img/productos/${p.id}-${k}.${x}`)).filter((f) => existsSync(f));
+  if (!p.fotos?.length) p.fotos = [1, 2, 3, 4, 5, 6].flatMap((k) => ["webp", "jpg", "jpeg", "png"].map((x) => `img/productos/${p.id}-${k}.${x}`)).filter((f) => existsSync(f));
   for (const f of p.fotos) if (!existsSync(f)) errores.push(`${n}: no existe la foto ${f}.`);
+  p.formas = formaDe(p);
+  if (!p.formas.length) errores.push(`${n}: no entra en ninguna categoría de la barra (forma "${p.forma}").`);
   p.sinFoto = !p.fotos.length;
   if (p.sinFoto) p.fotos = [`img/sin-foto/${slug(p.marca)}.svg`];
 }
@@ -65,7 +89,7 @@ const resumen = (p) => {
   const l = [...new Set(p.versiones.map((v) => v.nombre.split(",")[0]))].map((t, i) => (i && /^(Sin|En|Con) /.test(t) ? t.toLowerCase() : t));
   return l.length > 1 ? `${l.slice(0, -1).join(", ")} ${/^i/i.test(l.at(-1)) ? "e" : "y"} ${l.at(-1)}` : l[0];
 };
-const ficha = (p, r, medidas) => `<li class="ficha" data-tipo="${p.tipo}" data-marca="${e(p.marca)}" data-precio="${p.precio}">
+const ficha = (p, r, medidas) => `<li class="ficha" data-tipo="${p.tipo} ${p.formas.join(" ")}" data-marca="${e(p.marca)}" data-precio="${p.precio}">
   <a href="${r}producto/${p.id}.html">
     <span class="ficha__foto"${p.fotos[1] ? ` data-otra="${r}${p.fotos[1]}"` : ""}>${foto(p, r, 0, { medidas })}${p.disponible ? "" : "<em>Agotado</em>"}</span>
     <span class="ficha__nombre">${e(p.nombre)}</span>
@@ -90,6 +114,12 @@ const hora12 = (h) => `${h % 12 || 12}\u00a0${h < 12 ? "a" : "p"}.\u00a0m.`;
 const tramos = SEMANA.reduce((l, d) => { const h = tienda.horario[d], u = l.at(-1); if (u && String(u.h) === String(h)) u.b = d; else l.push({ a: d, b: d, h }); return l; }, []).filter((t) => t.h);
 const horarioLineas = tramos.map(({ a, b, h }) => `${DIAS[a]}${a === b ? "" : ` a ${DIAS[b].toLowerCase()}`}, de ${hora12(h[0])} a ${hora12(h[1])}`);
 const EN_VITRINA = Object.keys(TONOS).map((id) => productos.find((p) => p.id === id)).filter((p) => p && p.disponible && !p.sinFoto);
+
+// Barra de categorías: en la tienda filtra, en cada producto lleva a la tienda
+const primero = (k) => ordenados.filter((p) => p.formas.includes(k)).sort((a, b) => a.sinFoto - b.sinFoto || existsSync(`img/productos/${b.id}-tm.webp`) - existsSync(`img/productos/${a.id}-tm.webp`))[0];
+const BARRA = [["", "Todo", "Todos los productos", null], ...Object.entries(FORMAS).map(([k, [c, t]]) => [k, c, t, primero(k)]).filter((x) => x[3])];
+const dibujo = (p, r) => p && !p.sinFoto ? `<img src="${r}${mini(p)}" alt="" width="64" height="64">` : p ? icono('<path d="M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0V8ZM12 18v3"/>') : icono('<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>');
+const barraCategorias = (p, r) => `<nav class="rubros" aria-label="Categorías"><div class="ancho"><div class="recorre" data-recorre><ul>${BARRA.map(([k, c, , x]) => `<li><a href="${r}tienda.html${k ? `?tipo=${k}` : ""}"${p.formas.at(-1) === k ? ' aria-current="true"' : ""}>${dibujo(x, r)}${c}</a></li>`).join("")}</ul></div></div></nav>`;
 
 const bloques = (r) => ({
   raiz: r,
@@ -135,7 +165,7 @@ const bloques = (r) => ({
 </section>`,
   accesorios: `<ul class="gira__pista" aria-label="Accesorios">${(() => { const [a, b] = ACCESORIOS.map((t) => de(t).filter((p) => !p.sinFoto && p.disponible)); return a.flatMap((p, i) => [p, b[i]]).filter(Boolean).slice(0, 16); })().map((p) => ficha(p, r)).join("")}</ul>`,
   patinetas: de("patineta").filter((p) => p.forma === "patineta").sort((a, b) => a.precio - b.precio).map((p) => `<li class="patin"><a href="${r}producto/${p.id}.html"><img src="${r}${suelta(p)}" alt="" width="850" height="900" loading="lazy"><h3>${e(p.nombre.replace(/^Xiaomi Electric /, ""))}</h3>${precio(p)}</a></li>`).join(""),
-  fichasTipo: [["", "Todo", "Todos los productos"], ...Object.entries(TIPOS).map(([k, t]) => [k, CORTOS[k], t])].filter(([k]) => !k || de(k).length).map(([k, c, t]) => `<button type="button" aria-pressed="${!k}" data-tipo="${k}" data-titulo="${t}">${k && !de(k)[0].sinFoto ? `<img src="${r}${mini(de(k)[0])}" alt="" width="64" height="64">` : k ? icono('<path d="M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0V8ZM12 18v3"/>') : icono('<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>')}<span>${c}</span></button>`).join(""),
+  fichasTipo: BARRA.map(([k, c, t, p]) => `<button type="button" aria-pressed="${!k}" data-tipo="${k}" data-titulo="${t}">${dibujo(p, r)}<span>${c}</span></button>`).join(""),
   catalogo: `<ul class="rejilla" id="catalogo">${ordenados.map((p) => ficha(p, r)).join("")}</ul>`,
   fichasMarca: `<button type="button" aria-pressed="true" data-marca="">Todas</button>` + (() => { const n = {}; productos.forEach((p) => (n[p.marca] = (n[p.marca] || 0) + 1)); return Object.keys(n).sort((a, b) => n[b] - n[a]); })().map((m) => `<button type="button" aria-pressed="false" data-marca="${e(m)}"${LOGOS[m] ? ` aria-label="${e(m)}"` : ""}>${LOGOS[m] ? `<img src="${r}img/marcas/${slug(m)}.svg" alt="" ${medidas(m, 16)}>` : e(m)}</button>`).join(""),
   envio: !tienda.envios.activos ? "Por ahora entregamos solo en la tienda." : tienda.envios.costo === 0 ? "El envío es gratis." : tienda.envios.costo ? `El envío cuesta ${pesos(tienda.envios.costo)}.` : "El costo depende de la ciudad. Te lo confirmamos antes de que pagues.",
@@ -165,7 +195,7 @@ const menu = (r) => {
     seccion("tablet", "Tablets", "Ver todas"),
     seccion("reloj", "Relojes", "Ver todos"),
     seccion("audifono", "Audífonos", "Ver todos"),
-    ["Accesorios", desde("cargador"), chica(de("cargador")[0].fotos[0]), entrada("Accesorios", "Cargadores, cables, baterías portátiles y rastreadores.", "Ver cargadores", "tienda.html?tipo=cargador") + enlaces("Categorías", [...ACCESORIOS, "audifono-cable"].map((t) => [TIPOS[t], `tienda.html?tipo=${t}`])) + vitrina([de("cargador")[0], de("apple")[0], de("cargador")[1]])],
+    ["Accesorios", desde("cargador"), chica(de("cargador")[0].fotos[0]), entrada("Accesorios", "Cargadores, cables, baterías portátiles y rastreadores.", "Ver cargadores", "tienda.html?tipo=cargador") + enlaces("Categorías", ["cargadores", "cables", "baterias", "rastreadores", "ipad", "con-cable", "otros"].map((k) => [FORMAS[k][1], `tienda.html?tipo=${k}`])) + vitrina([de("cargador")[0], de("apple")[0], de("cargador")[1]])],
     ["Patinetas", desde("patineta"), mini(de("patineta")[0]), entrada("Patinetas", `Eléctricas, de Xiaomi. Desde ${pesos(Math.min(...de("patineta").filter((p) => p.forma === "patineta").map((p) => p.precio)))}.`, "Ver patinetas", "tienda.html?tipo=patineta") + vitrina(de("patineta").filter((p) => p.forma === "patineta").slice(0, 4))],
     ["Reparaciones", "Cotiza o agenda", "img/piezas/pantalla-m.webp", entrada("Reparaciones", "Te decimos el precio y tú decides. El diagnóstico no tiene costo.", "Cotizar reparación", "reparaciones.html#cotizador") + `<div class="submenu__piezas"><h3>¿Qué le falla?</h3><ul>${PIEZAS.map(([x, f, i]) => `<li><a href="${r}reparaciones.html?falla=${encodeURIComponent(f)}#cotizador"><img src="${r}img/piezas/${i}-m.webp" alt="" width="64" height="64" loading="lazy">${x}</a></li>`).join("")}</ul></div>` + enlaces("Taller", [["Agendar una cita", "reparaciones.html#agendar"], ["Garantía", "garantia.html"]])],
     ["Ayuda", "", "", enlaces("Tu compra", [["Envíos y entregas", "envios.html"], ["Cambios y devoluciones", "devoluciones.html"], ["Garantía", "garantia.html"], ["Preguntas frecuentes", "preguntas.html"]]) + enlaces("La tienda", [["Quiénes somos", "nosotros.html"], ["Contacto", "contacto.html"]]) + enlaces("Políticas", [["Tratamiento de datos", "privacidad.html"], ["Términos y condiciones", "terminos.html"]]) + `<div class="submenu__lista submenu__horario"><h3>Horario</h3><p class="abierto" data-abierto></p>${horarioLineas.map((t) => `<p>${t}</p>`).join("")}</div>`],
@@ -249,17 +279,44 @@ ${[...new Set(["circuito.js", ...guiones])].map((g) => `<script src="${r}js/${g}
 `;
 };
 
+/* ---------- Ficha técnica: datos/fichas.json ---------- */
+const fichaTecnica = (p) => {
+  const f = FICHAS[p.id] || {}, dicho = JSON.stringify(f).toLowerCase();
+  const sueltos = (p.versiones.length === 1 ? p.versiones[0].nombre : "").split(", ").filter((x) => x && !/^\d+ [GT]B( de RAM)?$|^[45]G$|^Wi-Fi$/.test(x) && !dicho.includes(x.toLowerCase()));
+  return { General: { Marca: p.marca, Modelo: p.nombre, Categoría: FORMAS[p.formas.at(-1)][1], ...(sueltos.length && { Detalles: sueltos.join(", ") }), ...(p.origen && { Origen: p.origen }) }, ...f };
+};
+const TRAZO = {
+  pantalla: '<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>', camara: '<path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13" r="3.4"/>',
+  bateria: '<rect x="2.5" y="7" width="16.5" height="10" rx="2.4"/><path d="M21.7 10.5v3M6 10.2v3.6M9.5 10.2v3.6"/>', chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 2.8V6M14.5 2.8V6M9.5 18v3.2M14.5 18v3.2M2.8 9.5H6M2.8 14.5H6M18 9.5h3.2M18 14.5h3.2"/>',
+  red: '<path d="M4 20v-4M9.3 20v-7M14.6 20V9M20 20V4"/>', escudo: '<path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.8 7 9.8 4.1-2 7-5.4 7-9.8V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2 4-4.2"/>',
+  rayo: '<path d="M13 2.8 5.5 13.5H11l-1 7.7 7.8-11H12l1-7.4Z"/>', onda: '<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>', regla: '<rect x="2.5" y="8" width="19" height="8" rx="1.6"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2.5"/>', veloz: '<path d="M4.2 17.5a8.8 8.8 0 1 1 15.6 0M12 14l4-4.5"/>', pin: '<path d="M12 21.2s7-6.1 7-11.6a7 7 0 0 0-14 0c0 5.5 7 11.6 7 11.6Z"/><circle cx="12" cy="9.6" r="2.4"/>', cable: '<path d="M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0V8ZM12 18v3"/>',
+};
+// Los datos que la gente pregunta primero, según lo que sea
+const lasClaves = (p) => {
+  const f = FICHAS[p.id] || {}, d = (g, ...k) => k.map((x) => f[g]?.[x]).find(Boolean), corto = (t, n = 34) => (t && t.length > n ? t.split(/[,;]| \+ | con | en | y /)[0] : t);
+  const mp = d("Cámaras", "Principal")?.match(/[\d,]+ MP/)?.[0], hz = d("Pantalla", "Frecuencia")?.match(/\d+ Hz/)?.[0], t = d("Pantalla", "Tamaño");
+  const l = {
+    celular: [["Pantalla", t && t + (hz ? `, ${hz}` : ""), "pantalla"], ["Cámara principal", mp, "camara"], ["Batería", d("Batería", "Capacidad", "Reproducción de video"), "bateria"], ["Procesador", d("Rendimiento", "Procesador") || d("Funciones", "Procesador"), "chip"], ["Red", corto(d("Conectividad", "Red")), "red"], ["Resistencia", corto(d("Diseño", "Resistencia"), 22), "escudo"]],
+    reloj: [["Pantalla", t || d("Pantalla", "Tipo"), "pantalla"], ["Batería", d("Batería", "Uso normal", "Uso", "Autonomía", "Duración", "Reloj", "Capacidad"), "bateria"], ["Resistencia al agua", d("Diseño", "Resistencia"), "escudo"], ["Ubicación", d("Conectividad", "Ubicación", "GPS") && "Con GPS", "pin"]],
+    audifono: [["Cancelación de ruido", d("Sonido", "Cancelación de ruido"), "onda"], ["Con una carga", d("Batería", "Con una carga", "Música"), "bateria"], ["Con el estuche", d("Batería", "Con el estuche"), "rayo"], ["Bluetooth", d("Conectividad", "Bluetooth")?.replace("Bluetooth ", ""), "red"], ["Resistencia", d("Diseño", "Resistencia"), "escudo"]],
+    patineta: [["Velocidad máxima", d("Rendimiento", "Velocidad máxima"), "veloz"], ["Autonomía", d("Rendimiento", "Autonomía"), "bateria"], ["Motor", d("Rendimiento", "Motor"), "rayo"], ["Carga máxima", d("Uso", "Carga máxima"), "regla"], ["Peso", d("Diseño", "Peso"), "regla"], ["Resistencia al agua", d("Seguridad", "Resistencia al agua"), "escudo"]],
+    cargador: [["Potencia", d("Carga", "Potencia", "Potencia máxima") || d("Batería", "Potencia") || d("Cable", "Potencia"), "rayo"], ["Puertos", d("Carga", "Puertos", "Puerto"), "cable"], ["Capacidad", d("Batería", "Capacidad"), "bateria"], ["Conectores", d("Cable", "Conectores"), "cable"], ["Largo", d("Cable", "Largo"), "regla"]],
+  };
+  l.tablet = l.celular.map(([k, x, i]) => (k === "Red" ? ["Memoria", d("Rendimiento", "Almacenamiento"), "red"] : [k, x, i]));
+  return (l[p.tipo] || []).map(([k, x, i]) => [k, corto(x), TRAZO[i]]).filter(([, x]) => x).slice(0, 6);
+};
+
 /* ---------- Página de cada producto ---------- */
 const producto = (p) => {
   const r = "../", cerca = (l) => l.filter((x) => x !== p && !x.sinFoto && x.disponible).sort((a, b) => Math.abs(a.precio - p.precio) - Math.abs(b.precio - p.precio));
   const parecidos = [...cerca(de(p.tipo)), ...cerca(de("audifono"))].filter((x, i, l) => l.indexOf(x) === i).slice(0, 4), delTipo = cerca(de(p.tipo)).length >= 4;
   const primera = p.versiones.find((v) => v.disponible) || p.versiones[0];
   const opciones = p.versiones.length > 1 ? `<fieldset><legend>Versión</legend><div class="versiones">${p.versiones.map((v) => `<label class="version"><input type="radio" name="version" value="${v.id}" data-precio="${v.precio}"${v === primera ? " checked" : ""}${v.disponible ? "" : " disabled"}><span>${e(v.nombre)}</span><span>${v.disponible ? pesos(v.precio) : "Agotada"}</span></label>`).join("")}</div></fieldset>` : "";
-  const partes = (p.versiones.length === 1 ? p.versiones[0].nombre : "").split(", ").filter(Boolean);
-  const datos = { Marca: p.marca, ...(partes.find((x) => /^\d+ [GT]B$/.test(x)) && { Memoria: partes.find((x) => /^\d+ [GT]B$/.test(x)) }), ...(partes.find((x) => / de RAM$/.test(x)) && { "Memoria RAM": partes.find((x) => / de RAM$/.test(x)).replace(" de RAM", "") }), ...(partes.filter((x) => !/^\d+ [GT]B( de RAM)?$/.test(x)).length && { Detalles: partes.filter((x) => !/^\d+ [GT]B( de RAM)?$/.test(x)).join(", ") }), ...(p.origen && { Origen: p.origen }) };
+  const tecnica = fichaTecnica(p), claves = lasClaves(p);
   const cuerpo = `
+${barraCategorias(p, r)}
 <div class="ancho">
-  <nav class="migas" aria-label="Ruta"><a href="${r}tienda.html">Tienda</a><a href="${r}tienda.html?tipo=${p.tipo}">${TIPOS[p.tipo]}</a><span aria-current="page">${e(p.nombre)}</span></nav>
+  <nav class="migas" aria-label="Ruta"><a href="${r}tienda.html">Tienda</a><a href="${r}tienda.html?tipo=${p.formas.at(-1)}">${FORMAS[p.formas.at(-1)][1]}</a><span aria-current="page">${e(p.nombre)}</span></nav>
   <div class="producto">
     <div class="galeria" id="galeria">
       <div class="galeria__principal">${p.fotos.map((_, i) => foto(p, r, i, { grande: true, prioridad: !i, medidas: "(max-width: 900px) 100vw, 640px" }).replace("<img", `<img${i ? " hidden" : ""}`)).join("")}</div>
@@ -274,12 +331,17 @@ const producto = (p) => {
         ${p.disponible ? `<div class="comprar__fila"><div class="cantidad"><button type="button" data-paso="-1" aria-label="Quitar uno">−</button><input type="number" name="cantidad" value="1" min="1" max="10" inputmode="numeric" aria-label="Cantidad"><button type="button" data-paso="1" aria-label="Agregar uno">+</button></div><button class="boton">Agregar al carrito</button></div>` : '<p class="agotado">Agotado por ahora.</p>'}
         <button type="button" class="enlace" data-wa="Hola Tecnology Glass, tengo una pregunta sobre ${e(p.nombre)}.">Preguntar por WhatsApp</button>
       </form>
-      <dl class="tabla">${Object.entries(datos).map(([k, x]) => `<div><dt>${e(k)}</dt><dd>${e(x)}</dd></div>`).join("")}</dl>
+      ${claves.length > 1 ? `<dl class="claves">${claves.map(([k, x, d]) => `<div>${icono(d)}<dt>${k}</dt><dd>${e(x)}</dd></div>`).join("")}</dl>
+      <a class="enlace" href="#ficha">Ver la ficha técnica completa</a>` : ""}
       <details><summary>Entrega</summary><div><p>${tienda.envios.activos ? "Recógelo en la tienda o pídelo a domicilio." : "Recógelo en la tienda."} {{envio}} <a href="${r}envios.html">Envíos y entregas</a></p></div></details>
       <details><summary>Garantía y devoluciones</summary><div><p>Tiene garantía por defectos de fábrica. Si lo compras en línea, puedes devolverlo dentro de los 5 días hábiles siguientes a la entrega. <a href="${r}garantia.html">Garantía</a> y <a href="${r}devoluciones.html">devoluciones</a></p></div></details>
     </div>
   </div>
   ${p.disponible ? `<div class="barra-compra" id="barraCompra" aria-hidden="true"><div class="ancho"><img src="${r}${chica(p.fotos[0])}" alt="" width="52" height="52" loading="lazy"><p><strong>${e(p.nombre)}</strong><span class="precio" data-precio>${pesos(primera.precio)}</span></p><button type="button" class="boton" tabindex="-1">Agregar al carrito</button></div></div>` : ""}
+  <section class="seccion tecnica" id="ficha"><h2>Ficha técnica</h2>
+    <div class="tecnica__grupos">${Object.entries(tecnica).map(([g, l]) => `<div class="tecnica__grupo"><h3>${g}</h3><dl>${Object.entries(l).map(([k, x]) => `<div><dt>${e(k)}</dt><dd>${e(x)}</dd></div>`).join("")}</dl></div>`).join("")}</div>
+    ${Object.values(FICHAS[p.id] || {}).reduce((n, l) => n + Object.keys(l).length, 0) > 4 ? `<p class="nota">Datos publicados por ${e(p.marca)}. Pueden cambiar según la versión.</p>` : ""}
+  </section>
   <section class="seccion"><h2>${delTipo ? "Por un precio parecido" : "También te puede servir"}</h2><ul class="rejilla rejilla--deslizar">${parecidos.map((x) => ficha(x, r)).join("")}</ul></section>
   <section class="seccion seccion--pegada vistos" data-vistos hidden><h2>Lo que viste hace poco</h2><ul class="rejilla rejilla--deslizar"></ul></section>
 </div>`;

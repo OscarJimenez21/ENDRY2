@@ -323,6 +323,16 @@ input::placeholder { color: #6d788b; }
 
 /* Producto */
 .migas { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding-block: 1.25rem; color: var(--gris); font-size: .9375rem; }
+/* Categorías arriba de cada producto */
+.rubros { border-bottom: 1px solid var(--linea); }
+/* Flechas para recorrer las barras largas con el mouse */
+.recorre { position: relative; } .recorre > button { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--tinta); box-shadow: 0 2px 14px rgb(13 26 51 / .22); translate: 0 -50%; transition: opacity .2s, visibility .2s; }
+.recorre > button:first-of-type { left: -.5rem; } .recorre > button:last-of-type { right: -.5rem; } .recorre > button:disabled { opacity: 0; visibility: hidden; } @media (hover: none) { .recorre > button { display: none; } }
+.rubros ul { display: flex; gap: .35rem; padding-block: .6rem; overflow-x: auto; scrollbar-width: none; } .rubros ul::-webkit-scrollbar { display: none; } .rubros a { display: flex; align-items: center; gap: .5rem; min-height: 48px; padding: .3rem .95rem .3rem .5rem; border-radius: 999px; font-weight: 600; font-size: .9375rem; white-space: nowrap; color: var(--tinta); text-decoration: none; transition: background .2s, color .2s; } .rubros a:hover { background: var(--foto); }
+.rubros li { flex: none; } .rubros a img, .rubros a svg { width: 38px; height: 38px; object-fit: contain; } .rubros a svg { padding: 8px; } .rubros [aria-current] { background: var(--tinta); color: #fff; } .rubros [aria-current] img { background: #fff; border-radius: 50%; padding: 4px; }
+/* Datos clave y ficha técnica */
+.claves { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.25rem 1.5rem; padding-block: 1.5rem; border-block: 1px solid var(--linea); } .claves > div { display: grid; grid-template-columns: 26px 1fr; column-gap: .7rem; align-content: start; } .claves svg { grid-row: span 2; margin-top: .15rem; color: var(--cobalto); } .claves dt { color: var(--gris); font-size: .9375rem; } .claves dd { grid-column: 2; margin: 0; font-weight: 600; line-height: 1.3; }
+.tecnica { scroll-margin-top: calc(var(--barra) + 1rem); } .tecnica h2 { margin-bottom: 2rem; } .tecnica__grupos { columns: 2; column-gap: clamp(2.5rem, 6vw, 6rem); } .tecnica__grupo { break-inside: avoid; padding-bottom: 2.5rem; } .tecnica h3 { padding-bottom: .8rem; border-bottom: 2px solid var(--tinta); font-size: 1.25rem; } .tecnica dl { margin: 0; } .tecnica dl > div { display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; gap: 1.25rem; padding-block: .8rem; border-bottom: 1px solid var(--linea); } .tecnica dt { color: var(--gris); } .tecnica dd { margin: 0; font-weight: 550; line-height: 1.4; overflow-wrap: break-word; }
 .producto { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .galeria { position: sticky; top: calc(var(--barra) + 1.25rem); }
 .galeria__principal { background: var(--foto); border-radius: 18px; overflow: clip; aspect-ratio: 1; max-height: 74vh; width: 100%; }
@@ -332,8 +342,8 @@ input::placeholder { color: #6d788b; }
 .ficha__foto img:not([src$=".svg"]), .galeria__principal img:not([src$=".svg"]) { mix-blend-mode: multiply; }
 .giro { position: relative; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .giro:active { cursor: grabbing; } .giro img, .giro canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; } .giro canvas { opacity: 0; } .giro canvas.listo { opacity: 1; }
 .giro span { position: absolute; left: 50%; bottom: 1.1rem; translate: -50%; padding: .45rem 1rem; border-radius: 999px; background: var(--tinta); color: #fff; font-size: .9375rem; white-space: nowrap; transition: opacity .3s; } .giro.tocado span { opacity: 0; }
-.galeria__miniaturas { display: flex; gap: .75rem; margin-top: .75rem; }
-.galeria__miniaturas button { width: 84px; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: clip; background: none; } .galeria__miniaturas [aria-pressed="true"] { border-color: var(--tinta); }
+.galeria__miniaturas { display: grid; grid-template-columns: repeat(6, minmax(0, 92px)); gap: .6rem; margin-top: .75rem; }
+.galeria__miniaturas button { width: 100%; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: clip; background: none; } .galeria__miniaturas [aria-pressed="true"] { border-color: var(--tinta); }
 .producto__info { display: grid; gap: 1.25rem; padding-block: .5rem 2rem; }
 .producto h1 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
 .producto__resumen { font-size: 1.1875rem; line-height: 1.45; max-width: 36ch; }
@@ -408,7 +418,7 @@ main > .ancho > h1:first-child { padding-top: 3rem; margin-bottom: 1rem; }
   .proceso ol { grid-template-columns: 1fr; gap: 2.5rem; } .proceso li { padding: 0 0 0 3.25rem; } .proceso li::before { left: 9px; top: .8rem !important; } .proceso li:nth-child(even)::before { left: 25px; } .proceso li p { max-width: 40ch; }
   .proceso__ancho { display: none; } .proceso__alto { display: block; left: 0; top: .8rem; width: 52px; height: calc(100% - 4.5rem); }
   .combo { grid-template-columns: 1fr; } .combo__vista { min-height: 440px; } .combo__vista > img { height: 340px; margin-bottom: 4rem; }
-  .pedido, .reparar, .producto, .compra { grid-template-columns: 1fr; } .galeria, .resumen { position: static; } .galeria__principal { max-height: none; }
+  .pedido, .reparar, .producto, .compra { grid-template-columns: 1fr; } .tecnica__grupos { columns: 1; } .galeria, .resumen { position: static; } .galeria__principal { max-height: none; }
   .documento { grid-template-columns: 1fr; } .documento__texto { padding-top: .5rem; }
   .pie__fila { grid-template-columns: 1fr 1fr; } .pie__marca { grid-column: 1 / -1; } .columnas { grid-template-columns: 1fr; gap: 2rem; }
   .escena__lados { grid-template-columns: 1fr; gap: .75rem; justify-items: center; } .escena__texto { gap: 1rem; width: min(100%, 560px); } .escena__fija { align-items: start; padding-top: 1rem; }
