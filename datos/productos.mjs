@@ -282,9 +282,7 @@ export const productos = [
 
   // ---------- Forros y soportes ----------
   { id: "adaptador-usb-a-usb-c-y-hdmi-4k-usams", tipo: "forro", marca: "USAMS", nombre: "Adaptador USB-A, USB-C y HDMI 4K USAMS", forma: "adaptador", versiones: [["", 139900]] },
-  { id: "estuche-organizador-para-cargadores-usams", tipo: "forro", marca: "USAMS", nombre: "Estuche organizador para cargadores USAMS", forma: "estuche", versiones: [["", 49900]] },
   { id: "cordon-de-cuello-para-celular-usams", tipo: "forro", marca: "USAMS", nombre: "Cordón de cuello para celular USAMS", forma: "cordon", versiones: [["", 34900]] },
-  { id: "forro-de-silicona-para-a35e-y-a56-pro-zte", tipo: "forro", marca: "ZTE", nombre: "Forro de silicona para A35e y A56 Pro ZTE", forma: "forro", versiones: [["", 9900]] },
 
   // ---------- Patinetas eléctricas ----------
   { id: "xiaomi-electric-scooter-6-pro", tipo: "patineta", marca: "Xiaomi", nombre: "Xiaomi Electric Scooter 6 Pro", forma: "patineta", destacado: true, versiones: [["", 2389900]] },

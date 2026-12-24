@@ -51,6 +51,7 @@ El total se calcula en el servidor (`functions/api/pago.js`) con los precios de 
 ```
 construir.mjs     Arma el sitio en _site/ (node construir.mjs)
 datos/tonos.json  Color de cada celular del carrusel "Encuentra el tuyo" (matiz, saturación)
+datos/colores.json Colores de cada producto, su tono y la foto que lo muestra
 datos/fichas.json Ficha técnica de cada producto, tomada de la página oficial de su marca
 datos/marcas.json Logos de las marcas (carrusel y productos sin foto)
 paginas/          Texto de cada página; las que empiezan por _ son piezas repetidas

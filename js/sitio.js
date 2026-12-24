@@ -146,23 +146,29 @@ const Carrito = {
     if (x) x.n = Math.min(x.n + n, this.MAXIMO); else l.push({ id, detalle, n: Math.min(n, this.MAXIMO) });
     this.guardar(l);
   },
+  // Cambia el color de una línea; si ya había otra igual, las junta
+  pintarDe(i, detalle) { const l = this.leer(), x = l[i]; if (!x) return; const y = l.find((z) => z !== x && z.id === x.id && z.detalle === detalle); if (y) { y.n = Math.min(y.n + x.n, this.MAXIMO); l.splice(i, 1); } else x.detalle = detalle; this.guardar(l); },
+  colores(id) { return COLORES[PRODUCTOS[id].pagina] || []; },
+  // Foto del color elegido, o la principal
+  foto(x) { const p = PRODUCTOS[x.id], k = this.colores(x.id).find(([n]) => n === x.detalle)?.[1]; return k > 1 ? `img/productos/${p.pagina}-${k}-s.webp` : p.foto; },
+  nombre(x) { const p = PRODUCTOS[x.id], d = [p.version, x.detalle ? `color ${x.detalle.toLowerCase()}` : this.colores(x.id).length ? "color por definir" : ""].filter(Boolean).join(", "); return p.nombre + (d ? ` (${d})` : ""); },
   cambiar(i, n) { const l = this.leer(); if (!l[i]) return; if (n < 1) l.splice(i, 1); else l[i].n = Math.min(n, this.MAXIMO); this.guardar(l); },
   cuenta() { return this.leer().reduce((s, x) => s + x.n, 0); },
   subtotal() { return this.leer().reduce((s, x) => s + x.n * PRODUCTOS[x.id].precio, 0); },
   html() {
     return this.leer().map((x, i) => {
-      const p = PRODUCTOS[x.id], n = seguro(p.nombre);
-      return `<li class="linea" data-i="${i}"><img src="${raiz}${seguro(p.foto)}" alt="" width="88" height="88"><h3><a href="${raiz}producto/${p.pagina}.html">${n}</a>${p.version ? `<small>${seguro(p.version)}</small>` : ""}</h3><span class="linea__total">${pesos(p.precio * x.n)}</span>
+      const p = PRODUCTOS[x.id], n = seguro(p.nombre), t = this.colores(x.id);
+      return `<li class="linea" data-i="${i}"><img src="${raiz}${seguro(this.foto(x))}" alt="" width="88" height="88"><h3><a href="${raiz}producto/${p.pagina}.html">${n}</a>${p.version ? `<small>${seguro(p.version)}</small>` : ""}${t.length ? `<label class="linea__color"><span class="oculto">Color de ${n}</span><select data-color${x.detalle ? "" : ' class="falta"'}>${x.detalle && t.some(([c]) => c === x.detalle) ? "" : '<option value="">Elige el color</option>'}${t.map(([c]) => `<option${c === x.detalle ? " selected" : ""}>${seguro(c)}</option>`).join("")}</select></label>` : ""}</h3><span class="linea__total">${pesos(p.precio * x.n)}</span>
         <div class="linea__acciones"><div class="cantidad"><button type="button" data-mas="-1" aria-label="Quitar un ${n}"${x.n === 1 ? " disabled" : ""}>−</button><input type="number" value="${x.n}" min="1" max="${this.MAXIMO}" inputmode="numeric" aria-label="Cantidad de ${n}"><button type="button" data-mas="1" aria-label="Agregar un ${n}"${x.n === this.MAXIMO ? " disabled" : ""}>+</button></div><button type="button" class="enlace" data-quitar aria-label="Quitar ${n} del carrito">Quitar</button></div></li>`;
     }).join("");
   },
   // Pinta la lista sin perder el botón que se estaba usando
   pintar(lista) {
-    const f = document.activeElement, li = f?.closest(".linea"), donde = li && lista.contains(li) && [li.dataset.i, f.dataset.mas, "quitar" in f.dataset];
+    const f = document.activeElement, li = f?.closest(".linea"), donde = li && lista.contains(li) && [li.dataset.i, f.dataset.mas, "quitar" in f.dataset, "color" in f.dataset];
     lista.innerHTML = this.html();
     if (!donde) return;
     const nueva = $(`[data-i="${donde[0]}"]`, lista) || $(".linea:last-child", lista);
-    const b = nueva && $(donde[2] ? "[data-quitar]" : donde[1] ? `[data-mas="${donde[1]}"]` : "input", nueva);
+    const b = nueva && $(donde[3] ? "[data-color]" : donde[2] ? "[data-quitar]" : donde[1] ? `[data-mas="${donde[1]}"]` : "input", nueva);
     (b?.disabled ? $("input", nueva) : b)?.focus();
   },
   escuchar(lista) {
@@ -174,6 +180,7 @@ const Carrito = {
     });
     lista.addEventListener("change", (e) => {
       const li = e.target.closest(".linea");
+      if (li && "color" in e.target.dataset) return this.pintarDe(+li.dataset.i, e.target.value);
       if (li) this.cambiar(+li.dataset.i, Math.max(1, Math.floor(+e.target.value) || 1));
     });
   },
