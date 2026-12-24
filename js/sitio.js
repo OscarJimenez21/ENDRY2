@@ -111,12 +111,42 @@ const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036
   const caja = $("#buscador");
   caja.innerHTML = `<form class="ancho" role="search"><label for="buscarTexto" class="oculto">Buscar</label><input id="buscarTexto" type="text" role="searchbox" placeholder="Busca un celular, un cargador, una reparación" autocomplete="off" enterkeyhint="search"><button type="button" class="enlace" data-cerrar>Cerrar</button></form><div class="ancho"><ul id="buscarLista"></ul><p id="buscarNada" role="status"></p></div>`;
   const texto = $("#buscarTexto"), lista = $("#buscarLista"), nada = $("#buscarNada");
-  const PAGINAS = [["Reparar pantalla", "reparaciones.html?falla=Pantalla#cotizador", "vidrio roto display tactil arreglar"], ["Cambiar batería", "reparaciones.html?falla=Bater%C3%ADa#cotizador", "bateria descarga inflada arreglar reparar"], ["Reparar puerto de carga", "reparaciones.html?falla=Puerto%20de%20carga#cotizador", "no carga pin arreglar"], ["Reparar cámara", "reparaciones.html?falla=C%C3%A1mara#cotizador", "lente arreglar"], ["Agendar una cita", "reparaciones.html#agendar", "taller reparar turno"], ["Garantía", "garantia.html", "reclamo"], ["Envíos y entregas", "envios.html", "domicilio"], ["Cambios y devoluciones", "devoluciones.html", "retracto dinero"], ["Contacto", "contacto.html", "direccion telefono whatsapp horario"]];
-  const todo = [...Object.values(PRODUCTOS).filter((p, i, l) => l.findIndex((x) => x.pagina === p.pagina) === i).map((p) => ({ t: p.nombre, h: `producto/${p.pagina}.html`, k: `${p.marca} ${p.tipo}`, d: pesos(p.precio), f: p.foto })), ...PAGINAS.map(([t, h, k]) => ({ t, h, k }))].map((x) => ({ ...x, k: sinTildes(`${x.t} ${x.k}`) }));
+  // Secciones y ayudas que también se pueden buscar: [título, dirección, otras palabras]
+  const SECCIONES = [["Celulares", "tienda.html?tipo=celulares", "telefono movil smartphone equipo"], ["Celulares baratos", "tienda.html?tipo=celulares&orden=1", "economico barato oferta promocion menor precio"], ["Celulares resistentes", "tienda.html?tipo=resistentes", "golpes agua trabajo obra militar"], ["Celulares de teclas", "tienda.html?tipo=teclas", "tecla boton basico abuelo sencillo flecha"], ["Celulares plegables", "tienda.html?tipo=plegables", "fold flip doblar"], ["Celulares con 5G", "tienda.html?tipo=celulares&con=5g", "5g"], ["Tablets", "tienda.html?tipo=tablets", "tableta ipad"], ["Relojes inteligentes", "tienda.html?tipo=relojes", "smartwatch watch reloj"], ["Audífonos inalámbricos", "tienda.html?tipo=audifonos", "bluetooth auriculares airpods buds manos libres"], ["Audífonos de diadema", "tienda.html?tipo=diademas", "diadema auriculares grandes"], ["Cargadores", "tienda.html?tipo=cargadores", "cubo adaptador carga rapida iphone samsung"], ["Cables de carga", "tienda.html?tipo=cables", "cable tipo c lightning iphone usb"], ["Baterías portátiles", "tienda.html?tipo=baterias", "power bank powerbank pila externa"], ["Rastreadores", "tienda.html?tipo=rastreadores", "airtag gps llaves tag"], ["Patinetas eléctricas", "tienda.html?tipo=patinetas", "scooter monopatin"], ["Cambio de pantalla", "reparar/cambio-de-pantalla.html", "vidrio roto rota partida display tactil arreglar arreglo reparar reparacion quebrada"], ["Cambio de batería", "reparar/cambio-de-bateria.html", "descarga inflada pila dura poco arreglar reparar reparacion"], ["Arreglo del puerto de carga", "reparar/arreglo-de-puerto-de-carga.html", "no carga pin conector arreglar reparar reparacion"], ["Arreglo de la cámara", "reparar/arreglo-de-camara.html", "lente borrosa foto arreglar reparar reparacion"], ["Cambio de tapa trasera", "reparar/cambio-de-tapa.html", "vidrio atras trasero rota roto arreglar reparar reparacion"], ["Celular que no enciende", "reparar/celular-que-no-enciende.html", "mojo mojado agua prende muerto lento placa logo apagado reinicia arreglar reparar reparacion"], ["Cotizar una reparación", "reparaciones.html#cotizador", "arreglo arreglar reparar precio cuanto taller tecnico servicio"], ["Agendar una cita", "reparaciones.html#agendar", "taller reparar turno"], ["¿Qué celular me conviene?", "elegir.html", "ayuda elegir recomendar cual mejor bueno"], ["Comparar equipos", "comparar.html", "comparador versus diferencia vs"], ["Garantía", "garantia.html", "reclamo garantia"], ["Envíos y entregas", "envios.html", "domicilio envio mandan"], ["Cambios y devoluciones", "devoluciones.html", "retracto dinero devolver"], ["Horario y dirección", "contacto.html", "contacto telefono whatsapp ubicacion donde quedan abierto hora"]];
+  const MAS = { Celulares: "celular telefono movil", Tablets: "tablet tableta", "Relojes inteligentes": "reloj smartwatch watch", "Audífonos inalámbricos": "audifono auricular bluetooth", "Audífonos con cable": "audifono auricular manos libres", "Cargadores, cables y baterías": "carga cargador", "Patinetas eléctricas": "patineta scooter" };
+  const VACIAS = new Set("de del la el los las un una para con por en y o a que mi me se lo al quiero busco necesito tienen hay".split(" "));
+  const raices = (t) => sinTildes(t).split(/[^a-z0-9+]+/).filter(Boolean).map((w) => (w.length > 4 ? w.replace(/(es|s)$/, "") : w));
+  // Distancia entre dos palabras, contando también letras cambiadas de lugar
+  const lejos = (a, b, tope) => {
+    if (Math.abs(a.length - b.length) > tope) return 9;
+    let p2, p = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const c = [i]; for (let k = 1; k <= b.length; k++) { c[k] = Math.min(p[k] + 1, c[k - 1] + 1, p[k - 1] + (a[i - 1] !== b[k - 1])); if (i > 1 && k > 1 && a[i - 1] === b[k - 2] && a[i - 2] === b[k - 1]) c[k] = Math.min(c[k], p2[k - 2] + 1); } p2 = p; p = c; }
+    return p[b.length];
+  };
+  const puntos = (w, x) => {
+    let m = 0;
+    for (const [i, k] of x.k.entries()) {
+      const peso = i < x.n ? 1.6 : 1; // vale más si está en el nombre
+      if (k === w) m = Math.max(m, 10 * peso); else if (k.startsWith(w)) m = Math.max(m, 7 * peso); else if (w.length > 3 && k.includes(w)) m = Math.max(m, 4 * peso);
+      else if (w.length > 3 && !/\d/.test(w)) { const tope = w.length > 6 ? 2 : 1, d = Math.min(lejos(w, k, tope), lejos(w, k.slice(0, w.length), tope)); if (d <= tope) m = Math.max(m, (4 - d) * peso); }
+    }
+    return m;
+  };
+  const porPagina = new Map();
+  for (const p of Object.values(PRODUCTOS)) { const x = porPagina.get(p.pagina); if (x) { x.v += ` ${p.version}`; x.d = Math.min(x.d, p.precio); } else porPagina.set(p.pagina, { t: p.nombre, h: `producto/${p.pagina}.html`, m: p.marca, v: `${MAS[p.tipo] || ""} ${p.marca === "Apple" && /^Carg/.test(p.tipo) ? "iphone" : ""} ${p.version}`, d: p.precio, f: p.foto }); }
+  const todo = [...[...porPagina.values()], ...SECCIONES.map(([t, h, v]) => ({ t, h, v }))].map((x, orden) => { const n = [...new Set([...raices(x.t), ...raices(x.m || "")])]; return { ...x, orden, n: n.length, k: [...n, ...new Set(raices(x.v))] }; });
+  const fila = (x) => `<li><a href="${raiz}${x.h}">${x.f ? `<img src="${raiz}${seguro(x.f)}" alt="" width="64" height="64">` : '<i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg></i>'}<span>${seguro(x.t)}</span>${x.d ? `<span>${pesos(x.d)}</span>` : ""}</a></li>`;
   const pintar = () => {
-    const q = sinTildes(texto.value).split(/\s+/).filter(Boolean).map((w) => (w.length > 4 ? w.replace(/(es|s)$/, "") : w));
-    const r = (q.length ? todo.filter((x) => q.every((w) => x.k.includes(w))) : todo.filter((x) => x.f).slice(0, 4)).slice(0, 7);
-    lista.innerHTML = r.map((x) => `<li><a href="${raiz}${x.h}">${x.f ? `<img src="${raiz}${seguro(x.f)}" alt="" width="64" height="64">` : "<i></i>"}<span>${seguro(x.t)}</span>${x.d ? `<span>${x.d}</span>` : ""}</a></li>`).join("");
+    const q = raices(texto.value).filter((w, i, l) => !VACIAS.has(w) || l.length === 1);
+    let r;
+    if (!q.length) r = [...todo.filter((x) => x.f).slice(0, 4), ...SECCIONES.filter(([, h]) => /elegir|cotizador|orden=1/.test(h)).map(([t, h]) => ({ t, h }))];
+    else {
+      const con = todo.map((x) => { const p = q.map((w) => puntos(w, x)); return { x, faltan: p.filter((n) => !n).length, s: p.reduce((a, b) => a + b, 0) }; });
+      const mejor = Math.max(...con.filter((c) => !c.faltan).map((c) => c.s), 0), bien = con.filter((c) => !c.faltan && c.s >= mejor * .55), casi = bien.length ? bien : con.filter((c) => q.length > 1 && c.faltan < q.length && c.s >= 7);
+      const orden = (l) => l.sort((a, b) => b.s - a.s || a.x.orden - b.x.orden).map((c) => c.x), sec = orden(casi.filter((c) => !c.x.f)).slice(0, 3), pro = orden(casi.filter((c) => c.x.f)).slice(0, 8 - sec.length);
+      r = casi.length && Math.max(...casi.filter((c) => !c.x.f).map((c) => c.s), 0) >= Math.max(...casi.filter((c) => c.x.f).map((c) => c.s), 0) ? [...sec, ...pro] : [...pro, ...sec];
+    }
+    lista.innerHTML = r.map(fila).join("");
     nada.textContent = r.length ? "" : "No encontramos eso. Prueba con la marca o escríbenos y lo buscamos.";
   };
   texto.addEventListener("input", pintar);
