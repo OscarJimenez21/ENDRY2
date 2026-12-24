@@ -90,7 +90,7 @@ const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036
   grande.addEventListener("change", () => abrir(false));
 
   // Al bajar se esconde la fila de categorías; al subir vuelve
-  let antes = scrollY;
+  let antes = 0;
   addEventListener("scroll", () => {
     const y = Math.max(0, scrollY);
     if (Math.abs(y - antes) < 6) return;
