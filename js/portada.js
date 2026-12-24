@@ -45,14 +45,15 @@
       minis.forEach((m, j) => m.setAttribute("aria-current", j === i));
       riel.scrollTo({ left: minis[i].offsetLeft - (riel.clientWidth - minis[i].offsetWidth) / 2, behavior: quieto ? "auto" : "smooth" });
     };
-    const ir = (i) => { k = i; pista.scrollTo({ left: lugar(k), behavior: quieto ? "auto" : "smooth" }); marcar(); contar(); };
+    let yendo = 0; // cuándo empezó el último movimiento pedido
+    const ir = (i) => { k = i; yendo = performance.now(); pista.scrollTo({ left: lugar(k), behavior: quieto ? "auto" : "smooth" }); marcar(); contar(); };
     const contar = () => {
       clearTimeout(reloj);
       const anda = !parado && !encima && visible && !document.hidden;
       ruleta.classList.toggle("anda", anda);
       if (anda) reloj = setTimeout(() => ir(k + 1), ESPERA);
     };
-    const reposo = () => { const m = cual(); if (m !== k) { k = m; marcar(); contar(); } if (k < N || k >= N * 2) saltar(k < N ? k + N : k - N); };
+    const reposo = () => { const m = cual(); if (m !== k) { if (performance.now() - yendo < 900) { clearTimeout(quietud); quietud = setTimeout(reposo, 950); return; } k = m; marcar(); contar(); } if (k < N || k >= N * 2) saltar(k < N ? k + N : k - N); };
     if ("onscrollend" in window) pista.addEventListener("scrollend", reposo);
     else pista.addEventListener("scroll", () => { clearTimeout(quietud); quietud = setTimeout(reposo, 160); }, { passive: true });
     $$("[data-ir]", ruleta).forEach((b) => b.addEventListener("click", () => ir(k + +b.dataset.ir)));
@@ -60,7 +61,7 @@
     pista.addEventListener("click", (e) => { const h = e.target.closest(".lamina"), i = todas.indexOf(h); if (h && i !== k) { e.preventDefault(); ir(i); } });
     pista.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { encima = true; contar(); } });
     pista.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { encima = false; contar(); } });
-    pista.addEventListener("touchstart", () => clearTimeout(reloj), { passive: true }); pista.addEventListener("touchend", contar, { passive: true });
+    pista.addEventListener("touchstart", () => { yendo = 0; clearTimeout(reloj); }, { passive: true }); pista.addEventListener("touchend", contar, { passive: true });
     pista.addEventListener("focusin", () => { encima = true; contar(); }); pista.addEventListener("focusout", () => { encima = false; contar(); });
     const pintar = () => { boton.setAttribute("aria-pressed", parado); boton.setAttribute("aria-label", parado ? "Mover el carrusel" : "Detener el carrusel"); };
     boton.addEventListener("click", () => { parado = !parado; pintar(); contar(); });

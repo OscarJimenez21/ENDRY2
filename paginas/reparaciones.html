@@ -1,20 +1,37 @@
 <!--
 titulo: Reparación de celulares y tablets | Tecnology Glass
 descripcion: Cotiza el arreglo de pantalla, batería, cámara o puerto de carga, o agenda tu cita.
-guiones: circuito.js escenas.js reparaciones.js
+guiones: circuito.js escenas.js portada.js reparaciones.js
 -->
 <div class="ancho encabezado"><h1>Reparación de celulares y tablets</h1><p>Desliza para ver tu celular por dentro y toca lo que falla.</p></div>
 {{despiece}}
 <section class="ancho seccion reparar" id="cotizar">
-  <div>
+  <div class="reparar__lado">
     <h2>Cotiza o agenda tu cita</h2>
-    <ol class="pasos">
-      <li><strong>Nos cuentas la falla.</strong> Por aquí o trayendo el equipo.</li>
-      <li><strong>Lo revisamos.</strong> Te decimos qué tiene y cuánto vale. El diagnóstico no tiene costo.</li>
-      <li><strong>Lo reparamos.</strong> Solo si apruebas el precio.</li>
-      <li><strong>Lo entregamos probado.</strong> Con la <a href="garantia.html">garantía</a> por escrito.</li>
-    </ol>
+    <div class="orden" aria-hidden="true">
+      <div class="orden__cabeza"><strong>Tu reparación</strong><span id="ordenMarca"></span></div>
+      <p class="orden__equipo" id="ordenEquipo">Celular</p>
+      <ul class="orden__fallas" id="ordenFallas"></ul>
+      <p class="orden__pie">Te decimos el precio y tú decides. El diagnóstico no tiene costo.</p>
+    </div>
     <div class="atencion"><p class="abierto" data-abierto></p>{{horario}}</div>
   </div>
   {{cotizar}}
 </section>
+<section class="proceso" id="proceso">
+  <div class="ancho">
+    <h2>Qué pasa después</h2>
+    <div class="proceso__camino">
+      <svg class="proceso__ancho" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48H270L294 24H570L594 48H870L894 24H1240"/><path pathLength="1" d="M0 48H270L294 24H570L594 48H870L894 24H1240"/></svg>
+      <svg class="proceso__alto" viewBox="0 0 52 300" preserveAspectRatio="none" aria-hidden="true"><path d="M18 0V80L34 92V180L18 192V280L34 292V300"/><path pathLength="1" d="M18 0V80L34 92V180L18 192V280L34 292V300"/></svg>
+      <ol>
+        <li><strong>Traes el equipo</strong><p>Al local o el día de tu cita.</p></li>
+        <li><strong>Lo revisamos</strong><p>Te decimos qué tiene y cuánto vale.</p></li>
+        <li><strong>Lo reparamos</strong><p>Solo si apruebas el precio.</p></li>
+        <li><strong>Lo entregamos probado</strong><p>Con la <a href="garantia.html">garantía</a> por escrito.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="ancho seccion dudas"><h2>Lo que más nos preguntan</h2><div>{{preguntas}}</div></section>
+{{visita}}
