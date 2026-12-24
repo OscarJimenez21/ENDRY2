@@ -3,10 +3,12 @@
   const lista = $("#catalogo"), fichas = $$(".ficha", lista), tipos = $$("#tipos button"), marcas = $$("#marcasFiltro button"), tope = $("#tope"), orden = $("#orden"), mas = $("#verMas");
   const POR_PAGINA = 24, precio = (f) => +f.dataset.precio;
   const e = { tipo: "", marca: "", hasta: 0 };
+  // Enlaces que juntan varias categorías de la barra
+  const AMPLIAS = { celular: ["Celulares", ["celulares"]], tablet: ["Tablets", ["tablets"]], reloj: ["Relojes y bandas", ["relojes", "bandas"]], audifono: ["Audífonos inalámbricos", ["audifonos", "diademas"]], "audifono-cable": ["Audífonos con cable", ["con-cable"]], cargador: ["Cargadores, cables y baterías", ["cargadores", "cables", "baterias"]], apple: ["Accesorios Apple y rastreadores", ["rastreadores", "ipad"]], forro: ["Adaptadores y soportes", ["otros"]], patineta: ["Patinetas eléctricas y accesorios", ["patinetas"]] };
   let visibles = POR_PAGINA, escala = [];
   fichas.forEach((f, i) => (f.dataset.n = i));
 
-  const deTipo = () => fichas.filter((f) => !e.tipo || f.dataset.tipo === e.tipo);
+  const deTipo = () => fichas.filter((f) => !e.tipo || f.dataset.tipo.split(" ").includes(e.tipo));
   // Solo se ofrecen las marcas y los precios que hay en la categoría elegida
   const ajustar = () => {
     const hay = deTipo(), nombres = new Set(hay.map((f) => f.dataset.marca));
@@ -26,8 +28,8 @@
     fichas.forEach((f) => (f.hidden = !muestra.has(f)));
     lista.append(...pasan, ...fichas.filter((f) => !pasan.includes(f)));
     const t = tipos.find((b) => b.dataset.tipo === e.tipo);
-    tipos.forEach((b) => b.setAttribute("aria-pressed", b === t)); marcas.forEach((b) => b.setAttribute("aria-pressed", b.dataset.marca === e.marca));
-    $("#tituloTienda").textContent = [e.tipo ? t.dataset.titulo : "Todos los productos", e.marca].filter(Boolean).join(" ");
+    tipos.forEach((b) => b.setAttribute("aria-pressed", b === t || (!t && AMPLIAS[e.tipo]?.[1].includes(b.dataset.tipo)) || false)); marcas.forEach((b) => b.setAttribute("aria-pressed", b.dataset.marca === e.marca));
+    $("#tituloTienda").textContent = [t ? t.dataset.titulo : AMPLIAS[e.tipo][0], e.marca].filter(Boolean).join(" ");
     $("#cuantos").textContent = `${pasan.length} ${pasan.length === 1 ? "producto" : "productos"}`;
     $("#topeTexto").textContent = pesos(escala[tope.value] ?? 0);
     tope.style.setProperty("--lleno", `${escala.length > 1 ? tope.value / (escala.length - 1) * 100 : 100}%`);
@@ -61,7 +63,7 @@
   $("#quitarFiltros").addEventListener("click", () => { e.tipo = e.marca = ""; e.hasta = 0; cambiar(); });
 
   const q = new URLSearchParams(location.search);
-  e.tipo = tipos.some((b) => b.dataset.tipo === q.get("tipo")) ? q.get("tipo") : "";
+  e.tipo = q.get("tipo") || ""; if (!tipos.some((b) => b.dataset.tipo === e.tipo) && !AMPLIAS[e.tipo]) e.tipo = "";
   e.marca = marcas.some((b) => b.dataset.marca === q.get("marca")) ? q.get("marca") : "";
   e.hasta = +q.get("hasta") || 0;
   orden.value = q.get("orden") || ""; if (orden.selectedIndex < 0) orden.value = "";

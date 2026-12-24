@@ -285,3 +285,20 @@ document.addEventListener("click", (e) => {
   i.style.viewTransitionName = "foto-producto";
 });
 addEventListener("pageshow", () => $$("[style*=view-transition-name]").forEach((x) => (x.style.viewTransitionName = "")));
+
+/* Barras de categorías: flechas para el mouse y la categoría actual siempre a la vista */
+for (const caja of $$("[data-recorre]")) {
+  const l = caja.firstElementChild, act = $("[aria-current]", l);
+  const flecha = (texto, trazo, lado) => {
+    const x = document.createElement("button");
+    x.type = "button"; x.tabIndex = -1; x.setAttribute("aria-label", texto);
+    x.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${trazo}"/></svg>`;
+    x.addEventListener("click", () => l.scrollBy({ left: lado * l.clientWidth * 0.7, behavior: quieto ? "auto" : "smooth" }));
+    caja.append(x);
+    return x;
+  };
+  const a = flecha("Categorías anteriores", "m15 6-6 6 6 6", -1), b = flecha("Más categorías", "m9 6 6 6-6 6", 1);
+  const ver = () => { a.disabled = l.scrollLeft < 8; b.disabled = l.scrollLeft + l.clientWidth > l.scrollWidth - 8; };
+  if (act) l.scrollLeft = act.getBoundingClientRect().left - l.getBoundingClientRect().left - (l.clientWidth - act.offsetWidth) / 2;
+  l.addEventListener("scroll", ver, { passive: true }); addEventListener("resize", ver); ver();
+}
