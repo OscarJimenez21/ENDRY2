@@ -77,7 +77,6 @@ const ficha = (p, r, medidas) => `<li class="ficha" data-tipo="${p.tipo}" data-m
 const de = (tipo) => productos.filter((p) => p.tipo === tipo).sort((a, b) => !!a.sinFoto - !!b.sinFoto || !!b.destacado - !!a.destacado); // sin foto, al final
 const ordenados = Object.keys(TIPOS).flatMap(de);
 const ACCESORIOS = ["cargador", "apple"];
-const notaPrecios = tienda.preciosConfirmados ? '<p class="nota">Te confirmamos color y disponibilidad antes de que pagues.</p>' : '<p class="nota">Los precios son de referencia. Te confirmamos precio y disponibilidad antes de que pagues.</p>';
 
 const desde = (tipo) => { const l = de(tipo).map((p) => p.precio); return l.length ? `Desde ${pesos(Math.min(...l))}` : ""; };
 
@@ -139,7 +138,6 @@ const bloques = (r) => ({
   fichasTipo: [["", "Todo", "Todos los productos"], ...Object.entries(TIPOS).map(([k, t]) => [k, CORTOS[k], t])].filter(([k]) => !k || de(k).length).map(([k, c, t]) => `<button type="button" aria-pressed="${!k}" data-tipo="${k}" data-titulo="${t}">${k && !de(k)[0].sinFoto ? `<img src="${r}${mini(de(k)[0])}" alt="" width="64" height="64">` : k ? icono('<path d="M8 3v5M16 3v5M6 8h12v4a6 6 0 0 1-12 0V8ZM12 18v3"/>') : icono('<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>')}<span>${c}</span></button>`).join(""),
   catalogo: `<ul class="rejilla" id="catalogo">${ordenados.map((p) => ficha(p, r)).join("")}</ul>`,
   fichasMarca: `<button type="button" aria-pressed="true" data-marca="">Todas</button>` + (() => { const n = {}; productos.forEach((p) => (n[p.marca] = (n[p.marca] || 0) + 1)); return Object.keys(n).sort((a, b) => n[b] - n[a]); })().map((m) => `<button type="button" aria-pressed="false" data-marca="${e(m)}"${LOGOS[m] ? ` aria-label="${e(m)}"` : ""}>${LOGOS[m] ? `<img src="${r}img/marcas/${slug(m)}.svg" alt="" ${medidas(m, 16)}>` : e(m)}</button>`).join(""),
-  notaPrecios,
   envio: !tienda.envios.activos ? "Por ahora entregamos solo en la tienda." : tienda.envios.costo === 0 ? "El envío es gratis." : tienda.envios.costo ? `El envío cuesta ${pesos(tienda.envios.costo)}.` : "El costo depende de la ciudad. Te lo confirmamos antes de que pagues.",
   empresa: [tienda.razonSocial && `Nombre: ${e(tienda.razonSocial)}`, tienda.nit && `NIT: ${e(tienda.nit)}`, tienda.direccion && `Dirección: ${e([tienda.direccion, tienda.ciudad].filter(Boolean).join(", "))}`, tienda.correo && `Correo: ${e(tienda.correo)}`].filter(Boolean).map((t) => `<li>${t}</li>`).join(""),
 });
@@ -266,13 +264,11 @@ const producto = (p) => {
     <div class="galeria" id="galeria">
       <div class="galeria__principal">${p.fotos.map((_, i) => foto(p, r, i, { grande: true, prioridad: !i, medidas: "(max-width: 900px) 100vw, 640px" }).replace("<img", `<img${i ? " hidden" : ""}`)).join("")}</div>
       ${p.fotos.length > 1 ? `<div class="galeria__miniaturas">${p.fotos.map((f, i) => `<button type="button" aria-pressed="${!i}" aria-label="Ver foto ${i + 1}"><img src="${r}${chica(f)}" alt="" width="500" height="500"></button>`).join("")}</div>` : ""}
-      <p class="nota">${p.sinFoto ? "Todavía no tenemos foto de este producto. Pídenosla antes de comprar." : "Imagen de la marca. El color puede variar: confírmalo con nosotros antes de comprar."}</p>
     </div>
     <div class="producto__info">
       <h1>${e(p.nombre)}</h1>
       <p class="producto__resumen">${e(resumen(p))}</p>
       <p class="producto__precio" id="precio" aria-live="polite">${pesos(primera.precio)}</p>
-      ${notaPrecios}
       <form id="comprar" data-id="${primera.id}" novalidate>
         ${opciones}
         ${p.disponible ? `<div class="comprar__fila"><div class="cantidad"><button type="button" data-paso="-1" aria-label="Quitar uno">−</button><input type="number" name="cantidad" value="1" min="1" max="10" inputmode="numeric" aria-label="Cantidad"><button type="button" data-paso="1" aria-label="Agregar uno">+</button></div><button class="boton">Agregar al carrito</button></div>` : '<p class="agotado">Agotado por ahora.</p>'}
