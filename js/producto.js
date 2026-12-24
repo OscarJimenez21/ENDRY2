@@ -32,6 +32,24 @@
     marco.addEventListener("pointerleave", () => marco.classList.remove("cerca"));
   }
 
+  /* Foto a pantalla completa: se pasa con el dedo y se acerca con dos */
+  if (!document.querySelector('.galeria__principal img[src$=".svg"]')) {
+    let visor;
+    marco.addEventListener("click", () => {
+      if (!visor) {
+        visor = document.createElement("dialog"); visor.className = "visor"; visor.setAttribute("aria-label", "Fotos del producto");
+        visor.innerHTML = `<div class="visor__pista">${fotos.map((f) => `<img src="${f.getAttribute("src")}" alt="${seguro(f.alt)}" width="1000" height="1000" loading="lazy">`).join("")}</div><button type="button" class="visor__cerrar" aria-label="Cerrar">${'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'}</button>`;
+        document.body.append(visor);
+        const pista = visor.firstElementChild;
+        visor.addEventListener("click", (e) => { if (e.target.closest(".visor__cerrar") || e.target === pista) visor.close(); });
+        visor.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); pista.scrollBy({ left: d * pista.clientWidth, behavior: quieto ? "auto" : "smooth" }); } });
+        visor.addEventListener("close", () => mostrar(Math.round(visor.dataset.x / (visor.dataset.w || 1))));
+        pista.addEventListener("scroll", () => { visor.dataset.x = pista.scrollLeft; visor.dataset.w = pista.clientWidth; }, { passive: true });
+      }
+      visor.showModal(); const pista = visor.firstElementChild; pista.scrollTo({ left: cual * pista.clientWidth, behavior: "instant" }); visor.dataset.x = pista.scrollLeft; visor.dataset.w = pista.clientWidth;
+    });
+  }
+
   const form = $("#comprar"), cantidad = form.elements.cantidad, barra = $("#barraCompra");
   const leerCantidad = () => Math.min(Carrito.MAXIMO, Math.max(1, Math.floor(+cantidad.value) || 1));
   form.addEventListener("click", (e) => {
