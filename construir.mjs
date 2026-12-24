@@ -203,6 +203,11 @@ const bloques = (r) => ({
   fichasTipo: BARRA.map(([k, c, t, p]) => `<button type="button" aria-pressed="${!k}" data-tipo="${k}" data-titulo="${t}">${dibujo(p, r)}<span>${c}</span></button>`).join(""),
   rasgos: Object.entries(RASGOS).map(([k, [t]]) => `<button type="button" aria-pressed="false" data-rasgo="${k}">${t}</button>`).join(""),
   duelo: duelos(r),
+  // Primera pregunta de elegir.html ya escrita, para que salga sin esperar los datos. Los rangos son los de PRECIOS en js/elegir.js
+  elegirInicio: (() => {
+    const l = productos.filter((p) => p.tipo === "celular" && comparable(p) && !/^(nokia|alcatel)/i.test(p.nombre));
+    return `<h2 tabindex="-1">¿Cuánto quieres gastar?</h2><p class="elegir__quedan">Empezamos con ${l.length} celulares</p><div class="elegir__opciones lista">${[["Hasta $ 500.000", 0, 5e5], ["De $ 500.000 a $ 1.000.000", 5e5, 1e6], ["De 1 a 2 millones", 1e6, 2e6], ["De 2 a 4 millones", 2e6, 4e6], ["Más de 4 millones", 4e6, 1e9]].map(([t, a, b], i) => `<button type="button" data-v="${i}"><b>${l.filter((p) => p.precio > a && p.precio <= b).length}</b><span>${t}</span></button>`).join("")}</div>`;
+  })(),
   arreglos: arreglos(r),
   catalogo: `<ul class="rejilla" id="catalogo">${ordenados.map((p) => ficha(p, r)).join("")}</ul>`,
   fichasMarca: `<button type="button" aria-pressed="true" data-marca="">Todas</button>` + (() => { const n = {}; productos.forEach((p) => (n[p.marca] = (n[p.marca] || 0) + 1)); return Object.keys(n).sort((a, b) => n[b] - n[a]); })().map((m) => `<button type="button" aria-pressed="false" data-marca="${e(m)}"${LOGOS[m] ? ` aria-label="${e(m)}"` : ""}>${LOGOS[m] ? `<img src="${r}img/marcas/${slug(m)}.svg" alt="" ${medidas(m, 16)}>` : e(m)}</button>`).join(""),
@@ -432,7 +437,7 @@ ${grupos.map(([t, nombre, l]) => `<section class="ancho seccion"><div class="tit
 const CORTOS_MARCA = { celular: "celulares", tablet: "tablets", reloj: "relojes", audifono: "audífonos", "audifono-cable": "audífonos con cable", cargador: "cargadores", apple: "accesorios", forro: "adaptadores", patineta: "patinetas" };
 
 /* ---------- Una página por cada arreglo ---------- */
-const arreglos = (r, menos) => `<ul class="arreglos">${reparaciones.filter((x) => x !== menos).map((x) => `<li><a href="${r}reparar/${x.id}.html"><img src="${r}img/piezas/${x.pieza}.webp" alt="" width="300" height="300" loading="lazy"><strong>${e(x.nombre)}</strong></a></li>`).join("")}</ul>`;
+const arreglos = (r, menos) => `<ul class="arreglos">${reparaciones.filter((x) => x !== menos).map((x) => `<li><a href="${r}reparar/${x.id}.html"><img src="${r}img/piezas/${x.pieza}-m.webp" alt="" width="300" height="300" loading="lazy"><strong>${e(x.nombre)}</strong></a></li>`).join("")}</ul>`;
 const reparacion = (x) => {
   const r = "../", otra = reparaciones.find((y) => y.id === x.mejor), cotizar = `${r}reparaciones.html?falla=${encodeURIComponent(x.falla)}#cotizador`;
   const cuerpo = `
@@ -442,7 +447,7 @@ const reparacion = (x) => {
     <h1>${e(x.nombre)}</h1><p>${e(x.frase)}</p>
     <div class="acciones"><a class="boton" href="${cotizar}">Pedir cotización</a><a class="boton boton--linea" href="${r}reparaciones.html#agendar">Agendar cita</a></div>
   </div>
-  <img class="arreglo__pieza" src="${r}img/piezas/${x.pieza}.webp" alt="" width="700" height="700" fetchpriority="high">
+  <img class="arreglo__pieza" src="${r}img/piezas/${x.pieza}.webp" srcset="${r}img/piezas/${x.pieza}-m.webp 500w, ${r}img/piezas/${x.pieza}.webp 1000w" sizes="(max-width: 900px) 160px, ${x.pieza === "bateria" ? 560 : 300}px" alt="" width="700" height="700" fetchpriority="high">
 </div></section>
 <section class="ancho seccion revision" data-revision data-si="${e(x.si)}" data-no="${e(x.no)}">
   <div><h2>¿Será eso? Revísalo aquí</h2><p>Marca lo que le pasa a tu celular.</p>
