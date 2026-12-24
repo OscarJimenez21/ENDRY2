@@ -250,7 +250,7 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-mas-de], [data-lleva]"), abierta = $(".ficha__versiones");
   if (abierta && !e.target.closest(".ficha__versiones")) { abierta.previousElementSibling?.setAttribute("aria-expanded", false); abierta.remove(); }
   if (!b) return;
-  const ficha = b.closest(".ficha");
+  const ficha = b.closest(".ficha, .complemento");
   if (b.dataset.lleva) { agregarDesde(b.dataset.lleva, ficha); b.closest(".ficha__versiones").remove(); return; }
   if (abierta && ficha.contains(abierta)) return;
   const l = Object.entries(PRODUCTOS).filter(([, p]) => p.pagina === b.dataset.masDe);

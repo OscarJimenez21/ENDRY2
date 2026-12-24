@@ -35,6 +35,7 @@
     const t = tipos.find((b) => b.dataset.tipo === e.tipo);
     tipos.forEach((b) => b.setAttribute("aria-pressed", b === t || (!t && AMPLIAS[e.tipo]?.[1].includes(b.dataset.tipo)) || false)); marcas.forEach((b) => b.setAttribute("aria-pressed", b.dataset.marca === e.marca)); rasgos.forEach((b) => b.setAttribute("aria-pressed", e.con.includes(b.dataset.rasgo)));
     $("#tituloTienda").textContent = [t ? t.dataset.titulo : AMPLIAS[e.tipo][0], e.marca].filter(Boolean).join(" ");
+    $("#ayudaElegir").hidden = !["", "celular", "celulares"].includes(e.tipo);
     $("#cuantos").textContent = `${pasan.length} ${pasan.length === 1 ? "producto" : "productos"}`;
     $("#topeTexto").textContent = pesos(escala[tope.value] ?? 0);
     tope.style.setProperty("--lleno", `${escala.length > 1 ? tope.value / (escala.length - 1) * 100 : 100}%`);
