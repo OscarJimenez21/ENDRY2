@@ -159,6 +159,8 @@ const FUENTE = "https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@
 const huella = (f) => createHash("sha1").update(leer(f)).digest("hex").slice(0, 8);
 const v = { css: huella("css/estilos.css"), sitio: huella("js/sitio.js") };
 
+// Al recargar, la página siempre empieza arriba. Al volver atrás sí se conserva el lugar.
+const ARRIBA = `(function(){var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);var t=0,q=function(){t=1},s=function(){if(!t)scrollTo(0,0)};["wheel","touchstart","keydown","pointerdown"].forEach(function(x){addEventListener(x,q,{once:true,passive:true})});document.addEventListener("DOMContentLoaded",s);addEventListener("load",function(){s();requestAnimationFrame(function(){s();setTimeout(function(){s();history.scrollRestoration="auto"},120)})})})()`;
 const pagina = ({ ruta, titulo, descripcion, cuerpo, r = "", clase = "", indexar = true, extra = "", imagen = "img/og-image.jpg", guiones = []}) => {
   const actual = ruta.replace(/^index\.html$/, "");
   return `<!DOCTYPE html>
@@ -167,6 +169,7 @@ const pagina = ({ ruta, titulo, descripcion, cuerpo, r = "", clase = "", indexar
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(titulo)}</title>
+<script>${ARRIBA}</script>
 <meta name="description" content="${e(descripcion)}">
 ${indexar ? `<link rel="canonical" href="${url}${actual}">` : '<meta name="robots" content="noindex">'}
 <meta name="theme-color" content="#ffffff">
