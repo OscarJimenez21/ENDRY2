@@ -4,9 +4,22 @@
   const elegidas = (n) => $$(`[data-name="${n}"] [aria-pressed="true"]`, cotizador).map((b) => b.dataset.value);
   const resumir = () => {
     const [marca] = elegidas("marca"), fallas = elegidas("falla"), modelo = $("#cotModelo").value.trim();
+    llenarOrden();
     const r = $("#cotResumen");
     r.classList.remove("falta");
     r.textContent = marca || fallas.length ? `${elegidas("tipo")[0]}${marca && marca !== "Otra" ? ` ${marca}` : ""}${modelo ? ` ${modelo}` : ""}${fallas.length ? `: ${fallas.join(", ").toLowerCase()}` : ""}.` : "";
+  };
+  // La orden de la izquierda se llena con lo que se va eligiendo
+  const FOTOS = { Pantalla: "pantalla", "Batería": "bateria", "Puerto de carga": "puerto", "Cámara": "camara", "Tapa trasera": "tapa", "Placa o software": "placa", "Audio o botones": "auricular" };
+  const CON_LOGO = ["Apple", "Samsung", "Xiaomi", "Motorola"];
+  const GOTA = '<svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true"><path d="M12 3c3.5 4.3 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2-5.7 5.5-10Z"/></svg>';
+  let antes = [];
+  const llenarOrden = () => {
+    const [elegida] = elegidas("marca"), marca = elegida === "Otra" ? "" : elegida || "", fallas = elegidas("falla"), modelo = $("#cotModelo").value.trim();
+    $("#ordenMarca").innerHTML = CON_LOGO.includes(marca) ? `<img src="${raiz}img/marcas/${marca.toLowerCase()}.svg" alt="" height="18">` : seguro(marca);
+    $("#ordenEquipo").textContent = modelo || `${elegidas("tipo")[0]} ${marca}`.trim();
+    $("#ordenFallas").innerHTML = fallas.map((f) => `<li${antes.includes(f) ? "" : ' class="nueva"'}>${FOTOS[f] ? `<img src="${raiz}img/piezas/${FOTOS[f]}-m.webp" alt="" width="64" height="64">` : GOTA}<span>${seguro(f)}</span></li>`).join("");
+    antes = fallas;
   };
   const marcarFalla = (f) => {
     $$('[data-name="falla"] .opcion').forEach((b) => b.setAttribute("aria-pressed", b.dataset.value === f));
@@ -39,6 +52,7 @@
     if (f) marcarFalla(f);
     abrirPestana(a.hash.slice(1), true);
   });
+  resumir();
   const falla = new URLSearchParams(location.search).get("falla");
   if (falla) marcarFalla(falla);
   const segunDireccion = () => ["#cotizador", "#agendar"].includes(location.hash) && abrirPestana(location.hash.slice(1), true);

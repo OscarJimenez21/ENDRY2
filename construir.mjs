@@ -110,7 +110,7 @@ const bloques = (r) => ({
 </nav>`,
   vitrina: EN_VITRINA.map((p, i) => `<li class="lamina" style="--h:${TONOS[p.id][0]};--s:${TONOS[p.id][1]}%">
     <div class="lamina__texto"><h3>${e(p.nombre)}</h3><p>${e(resumen(p))}</p><p class="lamina__precio">${precio(p)}</p><a class="boton boton--claro" href="${r}producto/${p.id}.html" aria-label="Ver celular ${e(p.nombre)}">Ver celular</a></div>
-    <div class="lamina__foto"><img src="${r}${suelta(p)}" alt="" width="800" height="800" loading="lazy"></div></li>`).join(""),
+    <div class="lamina__foto"><img src="${r}${suelta(p)}" srcset="${r}img/productos/${p.id}-tp.webp 480w, ${r}${suelta(p)} 900w" sizes="(max-width: 700px) 270px, 440px" alt="" width="800" height="800" loading="lazy"></div></li>`).join(""),
   relojero: (() => {
     const l = ["apple-watch-ultra-3", "galaxy-watch-ultra-2025", "xiaomi-watch-s5", "galaxy-watch-8-classic", "apple-watch-series-12", "redmi-watch-6-lite", "xiaomi-smart-band-11"].map((id) => productos.find((p) => p.id === id)).filter((p) => p && p.disponible);
     return `<div class="relojero__vista" aria-hidden="true">${l.map((p, i) => `<img${i ? "" : ' class="puesto"'} src="${r}${suelta(p)}" alt="" width="700" height="800" loading="lazy">`).join("")}</div><ul class="relojero__lista">${l.map((p, i) => `<li><a${i ? "" : ' class="puesto"'} href="${r}producto/${p.id}.html"><strong>${e(p.nombre)}</strong>${precio(p)}</a></li>`).join("")}</ul>`;
