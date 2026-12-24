@@ -52,26 +52,21 @@ guiones: circuito.js escenas.js portada.js
   {{relojes}}
 </section>
 
-<section class="escena escena--estuche" data-escena="estuche">
-  <div class="escena__fija">
-    <div class="ancho escena__lados">
-      <div class="estuche" role="img" aria-label="Audífonos Galaxy Buds saliendo de su estuche"><div class="estuche__caja"><img src="img/estuche/vacio.webp" alt="" width="900" height="891" loading="lazy"><img src="img/estuche/abierto.webp" alt="" width="900" height="891" loading="lazy"><img src="img/estuche/cerrado.webp" alt="" width="900" height="891" loading="lazy"></div><img class="estuche__audifonos" src="img/estuche/audifonos.webp" alt="" width="1100" height="795" loading="lazy"></div>
-      <div class="escena__texto"><h2>Listos apenas abres el estuche</h2><p>Audífonos Bluetooth. Se cargan cada vez que los guardas.</p><p class="escena__precio">{{audifonos}}</p><a href="tienda.html?tipo=audifono" class="boton boton--claro">Ver audífonos</a></div>
-    </div>
+<section class="audifonos">
+  <div class="ancho audifonos__lados">
+    <div class="estuche" role="img" aria-label="Audífonos Galaxy Buds saliendo de su estuche"><div class="estuche__caja"><img class="estuche__tapa" src="img/estuche/tapa.webp" alt="" width="851" height="419" loading="lazy"><img class="estuche__cuerpo" src="img/estuche/cuerpo.webp" alt="" width="852" height="565" loading="lazy"><img class="estuche__dentro-l" src="img/estuche/dentro-l.webp" alt="" width="351" height="489" loading="lazy"><img class="estuche__dentro-r" src="img/estuche/dentro-r.webp" alt="" width="351" height="489" loading="lazy"><img class="estuche__l" src="img/estuche/l.webp" alt="" width="399" height="632" loading="lazy"><img class="estuche__r" src="img/estuche/r.webp" alt="" width="399" height="632" loading="lazy"><img class="estuche__frente" src="img/estuche/frente.webp" alt="" width="852" height="439" loading="lazy"><img class="estuche__tapa-cerrada" src="img/estuche/tapa-cerrada.webp" alt="" width="852" height="395" loading="lazy"></div></div>
+    <div class="audifonos__texto"><h2>Listos apenas abres el estuche</h2><p>Audífonos Bluetooth. Se cargan cada vez que los guardas.</p><p class="audifonos__precio">{{audifonos}}</p><a href="tienda.html?tipo=audifono" class="boton">Ver audífonos</a></div>
   </div>
 </section>
 
-<section class="seccion carrusel" data-carrusel aria-label="Accesorios">
-  <div class="ancho titulo"><h2>Accesorios</h2><div class="titulo__lado"><a href="tienda.html?tipo=cargador">Ver todos</a><div class="flechas"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div></div>
+<section class="seccion gira" data-gira aria-label="Accesorios">
+  <div class="ancho titulo"><h2>Accesorios</h2><div class="titulo__lado"><a href="tienda.html?tipo=cargador">Ver todos</a><div class="flechas flechas--gira"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-pausa aria-pressed="false" aria-label="Detener el carrusel"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="sigue" d="M8 5v14l11-7z"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div></div>
   {{accesorios}}
 </section>
 
-<section class="patinetas">
-  <div class="ancho">
-    <h2>Patinetas eléctricas Xiaomi</h2>
-    <ul class="modelos">{{patinetas}}</ul>
-    <a href="tienda.html?tipo=patineta" class="boton boton--claro">Ver patinetas</a>
-  </div>
+<section class="patinetas carrusel" data-carrusel aria-label="Patinetas eléctricas Xiaomi">
+  <div class="ancho titulo"><h2>Patinetas eléctricas Xiaomi</h2><div class="titulo__lado"><a href="tienda.html?tipo=patineta">Ver todas</a><div class="flechas"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div></div>
+  <ul class="carrusel__pista">{{patinetas}}</ul>
 </section>
 
 <section class="consejos carrusel" data-carrusel id="consejos" aria-label="Consejos">

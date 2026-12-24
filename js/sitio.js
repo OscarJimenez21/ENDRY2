@@ -67,12 +67,20 @@ const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036
   });
   grande.addEventListener("change", () => abrir(false));
 
+  // Al bajar se esconde la fila de categorías; al subir vuelve
+  let antes = scrollY;
+  addEventListener("scroll", () => {
+    const y = Math.max(0, scrollY);
+    if (Math.abs(y - antes) < 6) return;
+    cab.classList.toggle("recogida", y > antes && y > 160 && !cab.classList.contains("abierta"));
+    antes = y;
+  }, { passive: true });
+  menu.addEventListener("focusin", () => cab.classList.remove("recogida"));
+
   // Sobre la portada oscura la barra también es oscura
   const portada = $("#portada");
   if (portada) {
     new IntersectionObserver(([en]) => cab.classList.toggle("oscura", en.isIntersecting), { rootMargin: "0px 0px -92% 0px" }).observe(portada);
-    // El nombre pequeño aparece cuando el logo grande sale de la pantalla
-    new IntersectionObserver(([en]) => cab.classList.toggle("sin-nombre", en.isIntersecting), { rootMargin: "-70px 0px 0px 0px" }).observe($(".rotulo", portada));
   }
 }
 
@@ -91,7 +99,7 @@ const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036
   };
   texto.addEventListener("input", pintar);
   $("form", caja).addEventListener("submit", (e) => { e.preventDefault(); const a = $("a", lista); if (a && texto.value.trim()) location.href = a.href; });
-  $("#buscarBoton").addEventListener("click", () => { texto.value = ""; pintar(); caja.showModal(); texto.focus(); });
+  $$("[data-buscar]").forEach((b) => b.addEventListener("click", () => { texto.value = ""; pintar(); caja.showModal(); texto.focus(); }));
   caja.addEventListener("click", (e) => { if (e.target === caja || e.target.closest("[data-cerrar], a")) caja.close(); });
 }
 

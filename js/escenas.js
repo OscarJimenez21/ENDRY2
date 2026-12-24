@@ -1,5 +1,4 @@
-/* Escenas que avanzan al deslizar: el celular real que se desarma y el estuche que se abre.
-   Cada una recibe su avance (0 a 1) y mueve sus fotos con variables de CSS. */
+/* El celular real que se desarma al deslizar y el estuche que se abre cuando aparece en pantalla. */
 {
   const ahorro = navigator.connection?.saveData;
   const suave = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -17,14 +16,12 @@
       // La pantalla sale primero y la tapa de último
       const n = this.piezas.length;
       this.piezas.forEach((x, i) => x.style.setProperty("--q", (1 - suave((p * 1.35 - (n - 1 - i) / n * .35))).toFixed(4)));
-      if (n) { if (!this.el.classList.contains("con-pieza")) $(".banco__mesa", this.el).style.setProperty("--zoom", (1.42 - .42 * suave(p)).toFixed(4)); return; }
-      this.el.style.setProperty("--abre", suave((p - .12) / .16).toFixed(3));
-      this.el.style.setProperty("--sale", suave((p - .34) / .56).toFixed(3));
+      if (!this.el.classList.contains("con-pieza")) $(".banco__mesa", this.el).style.setProperty("--zoom", (1.42 - .42 * suave(p)).toFixed(4));
     }
     medir() {
       const r = this.el.getBoundingClientRect(), recorrido = r.height - this.fija.offsetHeight;
       const arriba = parseFloat(getComputedStyle(this.fija).top) || 0;
-      const antes = innerHeight * .3; // empieza un poco antes de quedar fija
+      const antes = innerHeight * .1; // empieza un poco antes de quedar fija
       return Math.min(1, Math.max(0, (arriba - r.top + antes) / (recorrido * .8 + antes)));
     }
     // Sigue al dedo con un poco de inercia
@@ -66,12 +63,12 @@
   if (taller) {
     // id, botón, falla del cotizador, explicación, "Cotizar ...", punto sobre la foto
     const PIEZAS = [
-      ["pantalla", "Pantalla", "Pantalla", "Vidrio roto, manchas o táctil que no responde. Cambiamos solo lo que está dañado.", "pantalla", 12.5, 65],
-      ["bateria", "Batería", "Batería", "Se descarga rápido, se apaga solo o está inflada. Si está inflada, no lo cargues.", "batería", 12.3, 18.5],
-      ["camara", "Cámara", "Cámara", "Fotos borrosas, lente roto o cámara que no abre.", "cámara", 36, 38],
-      ["puerto", "Carga", "Puerto de carga", "No carga, carga lento o hay que mover el cable. A veces basta con limpiarlo.", "puerto de carga", 37, 95.5],
-      ["placa", "Placa", "Placa o software", "No enciende, se reinicia o se mojó. Revisamos la placa antes de darte un precio.", "revisión de placa", 44, 65],
-      ["tapa", "Tapa", "Tapa trasera", "Vidrio trasero quebrado o tapa despegada.", "tapa trasera", 70, 83],
+      ["pantalla", "Pantalla", "Pantalla", "Vidrio roto, manchas o táctil que no responde. Cambiamos solo lo que está dañado.", "pantalla", 13.2, 40],
+      ["bateria", "Batería", "Batería", "Se descarga rápido, se apaga solo o está inflada. Si está inflada, no lo cargues.", "batería", 17.8, 87.5],
+      ["camara", "Cámara", "Cámara", "Fotos borrosas, lente roto o cámara que no abre.", "cámara", 77.5, 7],
+      ["puerto", "Carga", "Puerto de carga", "No carga, carga lento o hay que mover el cable. A veces basta con limpiarlo.", "puerto de carga", 49.4, 69.5],
+      ["placa", "Placa", "Placa o software", "No enciende, se reinicia o se mojó. Revisamos la placa antes de darte un precio.", "revisión de placa", 92.5, 20],
+      ["tapa", "Tapa", "Tapa trasera", "Vidrio trasero quebrado o tapa despegada.", "tapa trasera", 86.4, 60],
     ];
     const mesa = $(".banco__mesa", taller), texto = $("#pieza"), escena = escenas.find((s) => s.el === taller);
     const inicio = texto.innerHTML;
@@ -93,11 +90,14 @@
     // Acerca la foto a la pieza elegida
     const elegir = (id) => {
       const [, , falla, dice, cotiza] = PIEZAS.find(([x]) => x === id), x = escena.piezas.find((i) => i.dataset.pieza === id);
-      const W = mesa.offsetWidth, H = mesa.offsetHeight, zoom = Math.min(2.7, W * .84 / x.offsetWidth, H * .9 / x.offsetHeight);
+      const W = mesa.offsetWidth, H = mesa.offsetHeight;
+      const [fx, fy, fw, fh] = (x.dataset.foco || "0,0,1,1").split(",").map(Number); // parte de la foto que interesa
+      const w = x.offsetWidth * fw, h = x.offsetHeight * fh, cx = x.offsetLeft + x.offsetWidth * fx + w / 2, cy = x.offsetTop + x.offsetHeight * fy + h / 2;
+      const zoom = Math.min(3, W * .84 / w, H * .92 / h);
       marcar(id);
       mesa.style.setProperty("--zoom", zoom.toFixed(3));
-      mesa.style.setProperty("--mx", `${((W / 2 - x.offsetLeft - x.offsetWidth / 2) * zoom).toFixed(1)}px`);
-      mesa.style.setProperty("--my", `${((H / 2 - x.offsetTop - x.offsetHeight / 2) * zoom).toFixed(1)}px`);
+      mesa.style.setProperty("--mx", `${((W / 2 - cx) * zoom).toFixed(1)}px`);
+      mesa.style.setProperty("--my", `${((H / 2 - cy) * zoom).toFixed(1)}px`);
       texto.innerHTML = `<p>${dice}</p><a href="${raiz}reparaciones.html?falla=${encodeURIComponent(falla)}#cotizador" class="boton">Cotizar ${cotiza}</a>`;
     };
     taller.addEventListener("click", (e) => {
@@ -108,5 +108,15 @@
       if (PIEZAS.some(([x]) => x === id) && taller.classList.contains("abierta")) elegir(id);
     });
     new IntersectionObserver(([en]) => { if (!en.isIntersecting) soltar(); }).observe(taller);
+  }
+
+  /* ---------- Estuche: se abre solo cada vez que aparece ---------- */
+  const audifonos = $(".audifonos");
+  if (audifonos && !quieto) {
+    audifonos.classList.add("lista");
+    new IntersectionObserver(([en]) => {
+      if (en.intersectionRatio >= .5) audifonos.classList.add("viva");
+      else if (!en.isIntersecting) audifonos.classList.remove("viva");
+    }, { threshold: [0, .5] }).observe($(".estuche", audifonos));
   }
 }

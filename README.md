@@ -63,4 +63,4 @@ Descarga todo en un ZIP: https://github.com/OscarJimenez21/ENDRY2/archive/refs/h
 
 Los logos vienen de [Simple Icons](https://simpleicons.org) y de los sitios de cada marca, y pertenecen a cada fabricante, igual que las fotos de los productos. Los productos sin foto muestran el logo de la marca.
 
-Fotos de reparación con licencia de Unsplash: el celular desarmado es de [KAT](https://unsplash.com/photos/2lijqbLePBM), la reparación con guantes azules de [Vitalijus](https://unsplash.com/photos/6E3oMj688Nk) y la de guantes negros de [max bushuev](https://unsplash.com/photos/U46ib4fUniY).
+Fotos de reparación con licencia de Unsplash: el iPhone 11 desarmado es de Fotografia Lui Vlad ([pantalla y tapa](https://unsplash.com/photos/MuvOSjacXJI), [piezas](https://unsplash.com/photos/8MCqpmAtBs0)), la reparación con guantes azules de [Vitalijus](https://unsplash.com/photos/6E3oMj688Nk) y la de guantes negros de [max bushuev](https://unsplash.com/photos/U46ib4fUniY).
