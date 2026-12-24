@@ -249,7 +249,7 @@ const Carrito = {
       const ancho = lista.offsetWidth;
       if (!ancho) return;
       const copias = Math.max(2, Math.ceil(innerWidth / ancho) + 1);
-      while (cinta.children.length < copias) { const c = lista.cloneNode(true); c.setAttribute("aria-hidden", "true"); cinta.append(c); }
+      while (cinta.children.length < copias) { const c = lista.cloneNode(true); c.setAttribute("aria-hidden", "true"); $$("a", c).forEach((a) => (a.tabIndex = -1)); cinta.append(c); }
       cinta.style.setProperty("--copias", cinta.children.length);
       cinta.style.setProperty("--dura", `${Math.round(ancho / 45)}s`);
     };
@@ -300,14 +300,42 @@ document.addEventListener("pointerover", (e) => {
   i.decode().then(() => f.append(i)).catch(() => {});
 });
 
+/* ---------- Tarjeta de producto armada desde aquí ---------- */
+const masBarato = new Map();
+for (const p of Object.values(PRODUCTOS)) if (!(masBarato.get(p.pagina)?.precio <= p.precio)) masBarato.set(p.pagina, p);
+const tarjeta = (x, extra = "") => { const p = masBarato.get(x); return `<li class="ficha"><a href="${raiz}producto/${x}.html"><span class="ficha__foto"><img src="${raiz}${seguro(p.foto)}" alt="" width="500" height="500" loading="lazy"></span><span class="ficha__nombre">${seguro(p.nombre)}</span><span class="precio">${pesos(p.precio)}</span></a>${extra}</li>`; };
+
+/* ---------- Guardar para después: queda en este navegador ---------- */
+const CORAZON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2 4.6 12.9a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7L12 20.2Z"/></svg>';
+const Guardados = {
+  clave: "tg-guardados",
+  leer() { try { const l = JSON.parse(localStorage.getItem(this.clave)); return Array.isArray(l) ? [...new Set(l)].filter((x) => masBarato.has(x)) : []; } catch { return []; } },
+  alternar(x) {
+    const l = this.leer(), estaba = l.includes(x);
+    try { localStorage.setItem(this.clave, JSON.stringify(estaba ? l.filter((y) => y !== x) : [x, ...l])); } catch { avisar("Tu navegador no permite guardar equipos. Revisa si estás en modo privado."); return; }
+    document.dispatchEvent(new Event("guardados"));
+    avisar(`${masBarato.get(x).nombre} ${estaba ? "ya no está en tus guardados." : "quedó en tus guardados."}`);
+  },
+};
+{
+  const pintar = () => {
+    const l = Guardados.leer();
+    $("#guardadosBoton").hidden = !l.length;
+    $$(".guardar").forEach((d) => { const b = $("button", d), si = l.includes(b.dataset.guardar); b.setAttribute("aria-pressed", si); $("span", b).textContent = si ? "Guardado" : "Guardar"; $("a", d).hidden = !si; });
+  };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-guardar]"); if (b) Guardados.alternar(b.dataset.guardar); });
+  document.addEventListener("guardados", pintar);
+  addEventListener("storage", (e) => { if (e.key === Guardados.clave) document.dispatchEvent(new Event("guardados")); });
+  pintar();
+}
+
 /* ---------- Lo que viste hace poco ---------- */
 {
   const clave = "tg-vistos", leer = () => { try { const l = JSON.parse(localStorage.getItem(clave)); return Array.isArray(l) ? l.filter((x) => typeof x === "string") : []; } catch { return []; } };
   const actual = document.body.dataset.producto;
-  const porPagina = new Map(); for (const p of Object.values(PRODUCTOS)) if (!(porPagina.get(p.pagina)?.precio <= p.precio)) porPagina.set(p.pagina, p);
-  const l = leer().filter((x) => x !== actual && porPagina.has(x)), caja = $("[data-vistos]");
+  const l = leer().filter((x) => x !== actual && masBarato.has(x)), caja = $("[data-vistos]");
   if (caja && l.length >= 2) {
-    $("ul", caja).innerHTML = l.slice(0, 4).map((x) => { const p = porPagina.get(x); return `<li class="ficha"><a href="${raiz}producto/${x}.html"><span class="ficha__foto"><img src="${raiz}${seguro(p.foto)}" alt="" width="500" height="500" loading="lazy"></span><span class="ficha__nombre">${seguro(p.nombre)}</span><span class="precio">${pesos(p.precio)}</span></a></li>`; }).join("");
+    $("ul", caja).innerHTML = l.slice(0, 4).map((x) => tarjeta(x)).join("");
     caja.hidden = false;
   }
   if (actual) try { localStorage.setItem(clave, JSON.stringify([actual, ...l].slice(0, 8))); } catch {}
