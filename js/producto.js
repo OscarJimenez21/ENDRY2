@@ -40,13 +40,18 @@
   });
   // Cada versión tiene su precio
   form.addEventListener("change", (e) => {
+    if (e.target.name === "color") {
+      $("#colorNombre").textContent = e.target.value;
+      if (e.target.dataset.foto) mostrar(+e.target.dataset.foto - 1);
+      return;
+    }
     if (e.target.name !== "version") return;
     form.dataset.id = e.target.value;
     const p = pesos(e.target.dataset.precio);
     $("#precio").textContent = p; if (barra) $("[data-precio]", barra).textContent = p;
     if (!quieto) $("#precio").animate([{ transform: "translateY(-.35em)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "ease-out" });
   });
-  const agregar = (n, img) => { Carrito.agregar(form.dataset.id, "", n); volar(img).then(() => Carrito.abrir()); };
+  const agregar = (n, img) => { Carrito.agregar(form.dataset.id, form.elements.color?.value || "", n); volar(img).then(() => Carrito.abrir()); };
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (!cantidad) return;

@@ -42,7 +42,7 @@
   };
   const texto = (d, referencia) => [
     `Hola Tecnology Glass, quiero hacer este pedido${referencia ? ` (${referencia})` : ""}:`,
-    ...Carrito.leer().map((x) => `- ${x.n} x ${PRODUCTOS[x.id].nombre}${PRODUCTOS[x.id].version ? ` (${PRODUCTOS[x.id].version})` : ""}: ${pesos(PRODUCTOS[x.id].precio * x.n)}`),
+    ...Carrito.leer().map((x) => `- ${x.n} x ${Carrito.nombre(x)}: ${pesos(PRODUCTOS[x.id].precio * x.n)}`),
     `Total: ${pesos(total())}${d.entrega === "envio" && costo === null ? " más envío" : ""}`,
     d.entrega === "envio" ? `Entrega: ${d.direccion}, ${d.ciudad}` : "Entrega: recojo en la tienda",
     `Nombre: ${d.nombre}`, `Celular: ${d.celular}`, ...(d.correo ? [`Correo: ${d.correo}`] : []),

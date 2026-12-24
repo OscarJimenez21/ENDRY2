@@ -35,6 +35,8 @@ const FORMAS = {
 };
 const formaDe = (p) => Object.keys(FORMAS).filter((k) => FORMAS[k][2](p));
 const FICHAS = JSON.parse(leer("datos/fichas.json"));
+// Colores de cada producto: [nombre, tono, número de la foto que lo muestra]
+const COLORES = JSON.parse(leer("datos/colores.json"));
 /* ---------- Lo que la gente busca: sale de la ficha técnica y de las versiones ---------- */
 const cifra = (t) => { const m = String(t ?? "").match(/\d[\d.]*(?:,\d+)?/); return m ? +m[0].replace(/\.(?=\d{3})/g, "").replace(",", ".") : 0; };
 const watts = (t) => Math.max(0, ...[...String(t ?? "").matchAll(/(\d+) W\b/g)].map((m) => +m[1]));
@@ -72,6 +74,7 @@ for (const p of productos) {
   if (!p.fotos?.length) p.fotos = [1, 2, 3, 4, 5, 6].flatMap((k) => ["webp", "jpg", "jpeg", "png"].map((x) => `img/productos/${p.id}-${k}.${x}`)).filter((f) => existsSync(f));
   for (const f of p.fotos) if (!existsSync(f)) errores.push(`${n}: no existe la foto ${f}.`);
   p.formas = formaDe(p);
+  for (const [nombre, tono, k] of COLORES[p.id] || []) if (!nombre || !/^#[0-9a-f]{6}$/i.test(tono) || (k && !existsSync(`img/productos/${p.id}-${k}.webp`))) errores.push(`${n}: revisa el color ${nombre} en datos/colores.json.`);
   if (!p.formas.length) errores.push(`${n}: no entra en ninguna categoría de la barra (forma "${p.forma}").`);
   p.sinFoto = !p.fotos.length;
   if (p.sinFoto) p.fotos = [`img/sin-foto/${slug(p.marca)}.svg`];
@@ -110,7 +113,7 @@ const ficha = (p, r, medidas) => `<li class="ficha" data-tipo="${p.tipo} ${p.for
     <span class="ficha__foto"${p.fotos[1] ? ` data-otra="${r}${chica(p.fotos[1])}"` : ""}>${foto(p, r, 0, { medidas })}${p.disponible ? "" : "<em>Agotado</em>"}</span>
     <span class="ficha__nombre">${e(p.nombre)}</span>
     <span class="ficha__resumen">${e(resumen(p))}</span>
-    ${precio(p)}
+    ${precio(p)}${COLORES[p.id] ? `<span class="ficha__colores"><span class="oculto">${COLORES[p.id].length} colores</span>${COLORES[p.id].slice(0, 5).map(([, c]) => `<i style="background:${c}"></i>`).join("")}${COLORES[p.id].length > 5 ? `<b aria-hidden="true">+${COLORES[p.id].length - 5}</b>` : ""}</span>` : ""}
   </a>${p.disponible ? `
   <button type="button" class="ficha__mas" data-mas-de="${p.id}" aria-label="Agregar ${e(p.nombre)} al carrito">${icono('<path d="M12 5v14M5 12h14"/>')}</button>` : ""}
 </li>`;
@@ -239,7 +242,7 @@ const huella = (f) => createHash("sha1").update(leer(f)).digest("hex").slice(0, 
 const v = { css: huella("css/estilos.css"), sitio: huella("js/sitio.js") };
 
 // Al recargar, la página siempre empieza arriba. Al volver atrás sí se conserva el lugar.
-const ARRIBA = `(function(){var f=function(){};["pageswap","pagereveal"].forEach(function(x){addEventListener(x,function(e){var v=e.viewTransition;if(v){v.ready.catch(f);v.finished.catch(f)}})});var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);var t=0,q=function(){t=1},s=function(){if(!t)scrollTo(0,0)};["wheel","touchstart","keydown","pointerdown"].forEach(function(x){addEventListener(x,q,{once:true,passive:true})});document.addEventListener("DOMContentLoaded",s);addEventListener("load",function(){s();requestAnimationFrame(function(){s();setTimeout(function(){s();history.scrollRestoration="auto"},120)})})})()`;
+const ARRIBA = `(function(){var f=function(){};["pageswap","pagereveal"].forEach(function(x){addEventListener(x,function(e){var v=e.viewTransition;if(v){v.ready.catch(f);v.finished.catch(f);v.updateCallbackDone.catch(f)}})});var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search);var t=0,q=function(){t=1},s=function(){if(!t)scrollTo(0,0)};["wheel","touchstart","keydown","pointerdown"].forEach(function(x){addEventListener(x,q,{once:true,passive:true})});document.addEventListener("DOMContentLoaded",s);addEventListener("load",function(){s();requestAnimationFrame(function(){s();setTimeout(function(){s();history.scrollRestoration="auto"},120)})})})()`;
 const pagina = ({ ruta, titulo, descripcion, cuerpo, r = "", clase = "", indexar = true, extra = "", imagen = "img/og-image.jpg", guiones = [], id = "" }) => {
   const actual = ruta.replace(/^index\.html$/, "");
   return `<!DOCTYPE html>
@@ -316,7 +319,7 @@ ${[...new Set(["circuito.js", ...guiones])].map((g) => `<script src="${r}js/${g}
 const fichaTecnica = (p) => {
   const f = FICHAS[p.id] || {}, dicho = JSON.stringify(f).toLowerCase();
   const sueltos = (p.versiones.length === 1 ? p.versiones[0].nombre : "").split(", ").filter((x) => x && !/^\d+ [GT]B( de RAM)?$|^[45]G$|^Wi-Fi$/.test(x) && !dicho.includes(x.toLowerCase()));
-  return { General: { Marca: p.marca, Modelo: p.nombre, Categoría: FORMAS[p.formas.at(-1)][1], ...(sueltos.length && { Detalles: sueltos.join(", ") }), ...(p.origen && { Origen: p.origen }) }, ...f };
+  return { General: { Marca: p.marca, Modelo: p.nombre, Categoría: FORMAS[p.formas.at(-1)][1], ...(COLORES[p.id] && { Colores: COLORES[p.id].map(([n], i) => (i ? n[0].toLowerCase() + n.slice(1) : n)).join(", ") }), ...(sueltos.length && { Detalles: sueltos.join(", ") }), ...(p.origen && { Origen: p.origen }) }, ...f };
 };
 const TRAZO = {
   pantalla: '<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.5h3"/>', camara: '<path d="M4 8h3.2l1.6-2.5h6.4L16.8 8H20a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13" r="3.4"/>',
@@ -345,6 +348,7 @@ const producto = (p) => {
   const parecidos = [...cerca(de(p.tipo)), ...cerca(de("audifono"))].filter((x, i, l) => l.indexOf(x) === i).slice(0, 4), delTipo = cerca(de(p.tipo)).length >= 4;
   const primera = p.versiones.find((v) => v.disponible) || p.versiones[0];
   const opciones = p.versiones.length > 1 ? `<fieldset><legend>Versión</legend><div class="versiones">${p.versiones.map((v) => `<label class="version"><input type="radio" name="version" value="${v.id}" data-precio="${v.precio}"${v === primera ? " checked" : ""}${v.disponible ? "" : " disabled"}><span>${e(v.nombre)}</span><span>${v.disponible ? pesos(v.precio) : "Agotada"}</span></label>`).join("")}</div></fieldset>` : "";
+  const tonos = COLORES[p.id], paleta = tonos ? `<fieldset class="colores"><legend>Color: <span id="colorNombre">${e(tonos[0][0])}</span></legend><div>${tonos.map(([n, c, k], i) => `<label class="color" title="${e(n)}"><input type="radio" name="color" value="${e(n)}"${k ? ` data-foto="${k}"` : ""}${i ? "" : " checked"}><span style="background:${c}"></span><span class="oculto">${e(n)}</span></label>`).join("")}</div></fieldset>` : "";
   const tecnica = fichaTecnica(p), claves = lasClaves(p), rival = comparable(p) && cerca(de(p.tipo)).find(comparable);
   const cuerpo = `
 ${barraCategorias(p, r)}
@@ -360,6 +364,7 @@ ${barraCategorias(p, r)}
       <p class="producto__resumen">${e(resumen(p))}</p>
       <p class="producto__precio" id="precio" aria-live="polite">${pesos(primera.precio)}</p>
       <form id="comprar" data-id="${primera.id}" novalidate>
+        ${paleta}
         ${opciones}
         ${p.disponible ? `<div class="comprar__fila"><div class="cantidad"><button type="button" data-paso="-1" aria-label="Quitar uno">−</button><input type="number" name="cantidad" value="1" min="1" max="10" inputmode="numeric" aria-label="Cantidad"><button type="button" data-paso="1" aria-label="Agregar uno">+</button></div><button class="boton">Agregar al carrito</button></div>` : '<p class="agotado">Agotado por ahora.</p>'}
         <button type="button" class="enlace" data-wa="Hola Tecnology Glass, tengo una pregunta sobre ${e(p.nombre)}.">Preguntar por WhatsApp</button>
@@ -379,7 +384,7 @@ ${barraCategorias(p, r)}
   <section class="seccion seccion--pegada vistos" data-vistos hidden><h2>Lo que viste hace poco</h2><ul class="rejilla rejilla--deslizar"></ul></section>
 </div>`;
   const descripcion = `${p.nombre}${resumen(p) ? `, ${resumen(p)}` : ""}. ${p.versiones.length > 1 ? "Desde" : "Precio:"} ${pesos(p.precio).replace("\u00a0", "")} en ${tienda.nombre}, ${tienda.ciudad || "Colombia"}.`;
-  const ld = { "@context": "https://schema.org", "@type": "Product", name: p.nombre, description: descripcion, ...(!p.sinFoto && { image: p.fotos.map((f) => url + f) }), ...(p.marca && { brand: { "@type": "Brand", name: p.marca } }), ...(tienda.preciosConfirmados && { offers: { "@type": "AggregateOffer", lowPrice: p.precio, highPrice: Math.max(...p.versiones.map((v) => v.precio)), offerCount: p.versiones.length, priceCurrency: "COP", availability: `https://schema.org/${p.disponible ? "InStock" : "OutOfStock"}`, url: `${url}producto/${p.id}.html` } }) };
+  const ld = { "@context": "https://schema.org", "@type": "Product", name: p.nombre, description: descripcion, ...(!p.sinFoto && { image: p.fotos.map((f) => url + f) }), ...(p.marca && { brand: { "@type": "Brand", name: p.marca } }), ...(tonos && { color: tonos.map(([n]) => n).join(", ") }), ...(tienda.preciosConfirmados && { offers: { "@type": "AggregateOffer", lowPrice: p.precio, highPrice: Math.max(...p.versiones.map((v) => v.precio)), offerCount: p.versiones.length, priceCurrency: "COP", availability: `https://schema.org/${p.disponible ? "InStock" : "OutOfStock"}`, url: `${url}producto/${p.id}.html` } }) };
   return pagina({ id: p.id, ruta: `producto/${p.id}.html`, r, titulo: `${p.nombre} | ${tienda.nombre}`, descripcion, cuerpo: rellenar(cuerpo, piezas(r)), ...(!p.sinFoto && { imagen: p.fotos[0] }), guiones: ["producto.js"], extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` });
 };
 
@@ -395,7 +400,7 @@ for (const m of new Set(productos.filter((p) => p.sinFoto).map((p) => p.marca)))
 const { whatsapp, horario, horarioConfirmado, cerrados, preciosConfirmados, envios, pagoEnLinea, direccion, ciudad, mapa, correo } = tienda;
 // Datos del local para los buscadores
 const local = { "@context": "https://schema.org", "@type": "MobilePhoneStore", name: tienda.nombre, url, image: `${url}img/og-image.jpg`, address: { "@type": "PostalAddress", streetAddress: direccion, addressLocality: ciudad, addressCountry: "CO" }, ...(mapa && { hasMap: mapa }), ...(whatsapp && { telephone: `+${whatsapp}` }), ...(horarioConfirmado && { openingHoursSpecification: SEMANA.filter((d) => horario[d]).map((d) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d], opens: `${String(horario[d][0]).padStart(2, "0")}:00`, closes: `${String(horario[d][1]).padStart(2, "0")}:00` })) }) };
-const datosJs = `const TIENDA = ${JSON.stringify({ whatsapp, horario, horarioConfirmado, cerrados, envios, pagoEnLinea: pagoEnLinea && preciosConfirmados, direccion, ciudad, mapa, correo })};\nconst PRODUCTOS = ${JSON.stringify(Object.fromEntries(vendibles.filter((v) => v.disponible).map(({ id, nombre, precio, producto: p }) => [id, { nombre: p.nombre, version: nombre, precio, foto: chica(p.fotos[0]), pagina: p.id, tipo: TIPOS[p.tipo], marca: p.marca, ...(p.tipo === "celular" && { grande: suelta(p) }) }])))};\n`;
+const datosJs = `const TIENDA = ${JSON.stringify({ whatsapp, horario, horarioConfirmado, cerrados, envios, pagoEnLinea: pagoEnLinea && preciosConfirmados, direccion, ciudad, mapa, correo })};\nconst COLORES = ${JSON.stringify(Object.fromEntries(Object.entries(COLORES).map(([id, l]) => [id, l.map(([n, , k]) => (k ? [n, k] : [n]))])))};\nconst PRODUCTOS = ${JSON.stringify(Object.fromEntries(vendibles.filter((v) => v.disponible).map(({ id, nombre, precio, producto: p }) => [id, { nombre: p.nombre, version: nombre, precio, foto: chica(p.fotos[0]), pagina: p.id, tipo: TIPOS[p.tipo], marca: p.marca, ...(p.tipo === "celular" && { grande: suelta(p) }) }])))};\n`;
 writeFileSync(`${SALIDA}/js/datos.js`, datosJs);
 v.datos = createHash("sha1").update(datosJs).digest("hex").slice(0, 8);
 
