@@ -49,9 +49,11 @@ El total se calcula en el servidor (`functions/api/pago.js`) con los precios de 
 
 ```
 construir.mjs     Arma el sitio en _site/ (node construir.mjs)
+datos/tonos.json  Color de cada celular del carrusel "Encuentra el tuyo" (matiz, saturación)
 datos/marcas.json Logos de las marcas (carrusel y productos sin foto)
 paginas/          Texto de cada página; las que empiezan por _ son piezas repetidas
 css/ js/ img/     Diseño, funcionamiento e imágenes (img/logo tiene el logo por capas)
+fuentes/          Letra de la página: Saira (licencia SIL Open Font)
 functions/api/    Pago en línea, para Cloudflare Pages
 pruebas/          node --test pruebas/*.test.mjs
 marca/            Tarjetas y stickers para imprimir

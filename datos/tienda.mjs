@@ -17,8 +17,9 @@ export const tienda = {
   nit: "1126126463-7",
 
   // 0 = domingo ... 6 = sábado. [abre, cierra] en 24 horas, o null si no abre.
-  horario: { 0: null, 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
-  horarioConfirmado: false,   // true cuando el horario sea el real
+  horario: { 0: [10, 15], 1: [9, 19], 2: [9, 19], 3: [9, 19], 4: [9, 19], 5: [9, 19], 6: [9, 19] },
+  horarioConfirmado: true,    // true cuando el horario sea el real
+  // Días que no se abre, además de los de arriba
   cerrados: ["2026-12-25", "2027-01-01"],
 
   // true cuando los precios de productos.mjs sean los reales.
