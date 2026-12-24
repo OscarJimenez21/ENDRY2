@@ -5,10 +5,11 @@ guiones: tienda.js
 -->
 <div class="ancho catalogo">
   <h1 id="tituloTienda">Todos los productos</h1>
+  <div class="tipos" id="tipos" role="group" aria-label="Categoría">{{fichasTipo}}</div>
+  <div class="marcas-filtro" id="marcasFiltro" role="group" aria-label="Marca">{{fichasMarca}}</div>
   <div class="filtros">
     <p id="cuantos" aria-live="polite"></p>
-    <label>Categoría<select id="filtroTipo"><option value="">Todas</option>{{filtroTipos}}</select></label>
-    <label>Marca<select id="filtroMarca"><option value="">Todas</option>{{filtroMarcas}}</select></label>
+    <label class="tope">Hasta <output id="topeTexto"></output><input type="range" id="tope" min="0" max="100" value="100" aria-label="Precio máximo"></label>
     <label>Orden<select id="orden"><option value="">Recomendado</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select></label>
   </div>
   {{catalogo}}

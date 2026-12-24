@@ -67,7 +67,6 @@
   // Días y horas disponibles, con la hora de Colombia
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, +x.value]));
   const ahora = p.hour + p.minute / 60;
-  const hora12 = (h) => `${h % 12 || 12}:00 ${h < 12 ? "a. m." : "p. m."}`;
   const fmt = (d, o) => new Intl.DateTimeFormat("es-CO", { timeZone: "UTC", ...o }).format(d);
   const dias = [];
   for (let i = 0; dias.length < 7 && i < 40; i++) {

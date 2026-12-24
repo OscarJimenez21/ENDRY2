@@ -6,6 +6,28 @@ const raiz = document.body.dataset.raiz;
 const seguro = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const pesos = (n) => "$\u00a0" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
+const hora12 = (h) => `${h % 12 || 12}\u00a0${h < 12 ? "a" : "p"}.\u00a0m.`;
+
+/* ---------- ¿Está abierto? Siempre con la hora de Colombia ---------- */
+{
+  const avisos = $$("[data-abierto]"), semana = $("[data-semana]"), DIA = ["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"];
+  const revisar = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, +x.value]));
+    const ahora = p.hour + p.minute / 60;
+    const dia = (i) => { const f = new Date(Date.UTC(p.year, p.month - 1, p.day + i, 12)), d = f.getUTCDay(); return { d, h: TIENDA.cerrados.includes(f.toISOString().slice(0, 10)) ? null : TIENDA.horario[d] }; };
+    const hoy = dia(0), abierto = !!hoy.h && ahora >= hoy.h[0] && ahora < hoy.h[1];
+    let texto = abierto ? `Abierto ahora, hasta las ${hora12(hoy.h[1])}` : "Cerrado";
+    if (!abierto) for (let i = 0; i < 8; i++) { const x = dia(i); if (x.h && (i || ahora < x.h[0])) { texto = `Cerrado. Abrimos ${i === 0 ? "hoy" : i === 1 ? "mañana" : DIA[x.d]} a las ${hora12(x.h[0])}`; break; } }
+    avisos.forEach((a) => { if (a.textContent !== texto) a.textContent = texto; a.classList.toggle("si", abierto); });
+    if (semana) {
+      $$("li", semana).forEach((l) => l.classList.toggle("hoy", +l.dataset.dia === hoy.d));
+      semana.style.setProperty("--ahora", Math.min(1, Math.max(0, (ahora - 8) / 12)));
+      if (!hoy.h) $(".hoy span:last-child", semana).textContent = "Hoy no abrimos";
+    }
+  };
+  if (TIENDA.horarioConfirmado) { revisar(); setInterval(revisar, 30000); } else avisos.forEach((a) => a.remove());
+}
+
 /* ---------- WhatsApp ---------- */
 let relojAviso;
 const avisar = (texto) => {
@@ -200,3 +222,66 @@ const Carrito = {
     addEventListener("resize", llenar);
   }
 }
+
+/* ---------- Compra rápida desde cualquier tarjeta ---------- */
+// La foto vuela hasta el carrito
+const volar = (img) => {
+  const boton = $("#carritoBoton");
+  if (!img || quieto) return Promise.resolve();
+  const a = img.getBoundingClientRect(), b = boton.getBoundingClientRect(), c = document.createElement("div");
+  c.className = "vuelo"; c.style.cssText = `left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;background-image:url("${img.currentSrc || img.src}")`;
+  document.body.append(c);
+  const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
+  return c.animate([{ transform: "none", borderRadius: "18px" }, { transform: `translate(${x * .35}px, ${y * .55 - 40}px) scale(.55)`, borderRadius: "50%", offset: .45 }, { transform: `translate(${x}px, ${y}px) scale(.06)`, borderRadius: "50%", opacity: .7 }], { duration: 720, easing: "cubic-bezier(.5,0,.3,1)" }).finished.finally(() => { c.remove(); boton.classList.remove("sube"); void boton.offsetWidth; boton.classList.add("sube"); });
+};
+const agregarDesde = (id, ficha) => {
+  Carrito.agregar(id, "", 1);
+  volar($("img", ficha));
+  avisar(`${PRODUCTOS[id].nombre} quedó en tu carrito.`);
+};
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mas-de], [data-lleva]"), abierta = $(".ficha__versiones");
+  if (abierta && !e.target.closest(".ficha__versiones")) { abierta.previousElementSibling?.setAttribute("aria-expanded", false); abierta.remove(); }
+  if (!b) return;
+  const ficha = b.closest(".ficha");
+  if (b.dataset.lleva) { agregarDesde(b.dataset.lleva, ficha); b.closest(".ficha__versiones").remove(); return; }
+  if (abierta && ficha.contains(abierta)) return;
+  const l = Object.entries(PRODUCTOS).filter(([, p]) => p.pagina === b.dataset.masDe);
+  if (l.length === 1) return agregarDesde(l[0][0], ficha);
+  b.setAttribute("aria-expanded", true);
+  b.insertAdjacentHTML("afterend", `<div class="ficha__versiones" role="group" aria-label="Elige la versión">${l.map(([id, p]) => `<button type="button" data-lleva="${id}"><span>${seguro(p.version)}</span><span>${pesos(p.precio)}</span></button>`).join("")}</div>`);
+  $(".ficha__versiones button", ficha).focus({ preventScroll: true });
+});
+document.addEventListener("keydown", (e) => { const v = $(".ficha__versiones"); if (e.key === "Escape" && v) { const b = v.previousElementSibling; b.setAttribute("aria-expanded", false); v.remove(); b.focus(); } });
+
+/* ---------- Al pasar el mouse sale la otra foto ---------- */
+document.addEventListener("pointerover", (e) => {
+  const f = e.pointerType === "mouse" && e.target.closest?.("[data-otra]");
+  if (!f) return;
+  const i = new Image(1000, 1000); i.src = f.dataset.otra; i.alt = ""; i.className = "ficha__otra";
+  delete f.dataset.otra;
+  i.decode().then(() => f.append(i)).catch(() => {});
+});
+
+/* ---------- Lo que viste hace poco ---------- */
+{
+  const clave = "tg-vistos", leer = () => { try { const l = JSON.parse(localStorage.getItem(clave)); return Array.isArray(l) ? l.filter((x) => typeof x === "string") : []; } catch { return []; } };
+  const actual = document.body.dataset.producto;
+  const porPagina = new Map(); for (const p of Object.values(PRODUCTOS)) if (!(porPagina.get(p.pagina)?.precio <= p.precio)) porPagina.set(p.pagina, p);
+  const l = leer().filter((x) => x !== actual && porPagina.has(x)), caja = $("[data-vistos]");
+  if (caja && l.length >= 2) {
+    $("ul", caja).innerHTML = l.slice(0, 4).map((x) => { const p = porPagina.get(x); return `<li class="ficha"><a href="${raiz}producto/${x}.html"><span class="ficha__foto"><img src="${raiz}${seguro(p.foto)}" alt="" width="500" height="500" loading="lazy"></span><span class="ficha__nombre">${seguro(p.nombre)}</span><span class="precio">${pesos(p.precio)}</span></a></li>`; }).join("");
+    caja.hidden = false;
+  }
+  if (actual) try { localStorage.setItem(clave, JSON.stringify([actual, ...l].slice(0, 8))); } catch {}
+}
+
+/* ---------- La foto de la tarjeta se convierte en la foto del producto al entrar ---------- */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href*="producto/"]'), i = a && $("img:not(.ficha__otra)", a);
+  if (!i || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  $$("[style*=view-transition-name]").forEach((x) => (x.style.viewTransitionName = ""));
+  const g = $("[data-producto] .galeria__principal"); if (g) g.style.viewTransitionName = "none"; // solo una foto puede llevar el nombre
+  i.style.viewTransitionName = "foto-producto";
+});
+addEventListener("pageshow", () => $$("[style*=view-transition-name]").forEach((x) => (x.style.viewTransitionName = "")));

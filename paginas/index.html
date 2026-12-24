@@ -14,10 +14,10 @@ guiones: circuito.js escenas.js portada.js
 
 {{categorias}}
 
-<section class="vitrina carrusel" data-carrusel aria-label="Celulares">
-  <div class="ancho titulo"><h2>Encuentra el tuyo</h2><div class="titulo__lado"><a href="tienda.html?tipo=celular">Ver todos</a><div class="flechas"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div></div>
-  <ul class="carrusel__pista" id="vitrina">{{vitrina}}</ul>
-  <div class="puntitos" aria-label="Elegir celular"></div>
+<section class="vitrina" data-ruleta aria-label="Celulares">
+  <div class="ancho titulo"><h2>Encuentra el tuyo</h2><div class="titulo__lado"><a href="tienda.html?tipo=celular">Ver todos</a><div class="flechas flechas--gira"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-pausa aria-pressed="false" aria-label="Detener el carrusel"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="sigue" d="M8 5v14l11-7z"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div></div>
+  <ul class="vitrina__pista">{{vitrina}}</ul>
+  <div class="vitrina__riel" role="group" aria-label="Elegir celular"></div>
   <div class="ancho">{{notaPrecios}}</div>
 </section>
 
@@ -42,6 +42,16 @@ guiones: circuito.js escenas.js portada.js
 
 {{combo}}
 
+<section class="regla" id="regla" aria-labelledby="reglaTitulo">
+  <div class="ancho regla__cabeza"><h2 id="reglaTitulo">¿Cuánto quieres gastar?</h2><p>Mueve la regla y mira qué celular te alcanza.</p></div>
+  <div class="regla__estante" id="reglaEstante" aria-hidden="true"></div>
+  <div class="ancho regla__pie">
+    <div class="regla__dato" aria-live="polite"><p class="regla__precio" id="reglaPrecio"></p><p class="regla__nombre" id="reglaNombre"></p></div>
+    <div class="regla__barra"><input type="range" id="reglaControl" min="0" max="1" step="1" value="0" aria-label="Precio"><p class="regla__limites"><span></span><span></span></p></div>
+    <div class="acciones"><a class="boton" id="reglaVer" href="tienda.html?tipo=celular">Ver celular</a><a class="boton boton--linea" href="tienda.html?tipo=celular&amp;orden=1">Ver todos por precio</a></div>
+  </div>
+</section>
+
 <section class="ancho seccion">
   <div class="titulo"><h2>Tablets</h2><a href="tienda.html?tipo=tablet">Ver todas</a></div>
   {{tablets}}
@@ -49,7 +59,7 @@ guiones: circuito.js escenas.js portada.js
 
 <section class="ancho seccion seccion--pegada">
   <div class="titulo"><h2>Relojes inteligentes</h2><a href="tienda.html?tipo=reloj">Ver todos</a></div>
-  {{relojes}}
+  <div class="relojero" id="relojero">{{relojero}}</div>
 </section>
 
 <section class="audifonos">
@@ -59,7 +69,7 @@ guiones: circuito.js escenas.js portada.js
   </div>
 </section>
 
-<section class="seccion gira" data-gira aria-label="Accesorios">
+<section class="seccion gira" data-gira="45" aria-label="Accesorios">
   <div class="ancho titulo"><h2>Accesorios</h2><div class="titulo__lado"><a href="tienda.html?tipo=cargador">Ver todos</a><div class="flechas flechas--gira"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-pausa aria-pressed="false" aria-label="Detener el carrusel"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="sigue" d="M8 5v14l11-7z"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div></div>
   {{accesorios}}
 </section>
@@ -69,10 +79,14 @@ guiones: circuito.js escenas.js portada.js
   <ul class="carrusel__pista">{{patinetas}}</ul>
 </section>
 
-<section class="consejos carrusel" data-carrusel id="consejos" aria-label="Consejos">
-  <div class="ancho titulo"><h2>Haz que tu celular dure más</h2><div class="flechas"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div>
-  <ul class="carrusel__pista">{{consejos}}</ul>
+<section class="consejos gira" data-gira="30" id="consejos" aria-label="Consejos">
+  <div class="ancho titulo"><h2>Haz que tu celular dure más</h2><div class="flechas flechas--gira"><button type="button" data-ir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-pausa aria-pressed="false" aria-label="Detener el carrusel"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="sigue" d="M8 5v14l11-7z"/></svg></button><button type="button" data-ir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div>
+  <ul class="gira__pista">{{consejos}}</ul>
 </section>
+
+{{visita}}
+
+<section class="ancho seccion vistos" data-vistos hidden><div class="titulo"><h2>Lo que viste hace poco</h2></div><ul class="rejilla rejilla--deslizar"></ul></section>
 
 <section class="ancho seccion compra">
   <h2>Antes de comprar</h2>
