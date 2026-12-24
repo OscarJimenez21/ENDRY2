@@ -31,7 +31,7 @@
   };
   const PRECIOS = [["Hasta $ 500.000", 0, 5e5], ["De $ 500.000 a $ 1.000.000", 5e5, 1e6], ["De 1 a 2 millones", 1e6, 2e6], ["De 2 a 4 millones", 2e6, 4e6], ["Más de 4 millones", 4e6, 1e9]];
   const icono = (d) => `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  let L = [], n = 0;
+  let L = [], n = 0, pronto = null; // pronto: lo que tocó antes de que llegaran los datos
   const R = { precio: null, uso: "", talla: null, marca: null };
   const pasa = (x, hasta = 4) => (hasta < 1 || !R.precio || (x.p.p > R.precio[0] && x.p.p <= R.precio[1])) && (hasta < 3 || !R.talla || (R.talla === "chico" ? x.d.pulgadas <= 6.6 : x.d.pulgadas > 6.6)) && (hasta < 4 || !R.marca || x.p.m === R.marca);
 
@@ -58,12 +58,13 @@
       const top = L.filter((x) => pasa(x)).sort((a, b) => b.s - a.s).slice(0, 3); pintarMuro(top);
       paso.innerHTML = top.length ? `<h2 tabindex="-1">${top.length > 1 ? "Estos son los tuyos" : "Este es el tuyo"}</h2><ol class="elegir__top">${top.map((x, i) => `<li><a href="producto/${x.id}.html"><img src="${x.p.f}" alt="" width="500" height="500"><div><strong>${seguro(x.p.n)}</strong><span class="precio">Desde ${pesos(x.p.p)}</span><ul>${USOS[R.uso][3](x.d, x.p).filter(Boolean).slice(0, 3).map((r) => `<li>${seguro(r)}</li>`).join("")}</ul></div></a></li>`).join("")}</ol><div class="elegir__fin">${top.length > 1 ? `<a class="boton" href="comparar.html?equipos=${top.map((x) => x.id).join(",")}">Compararlos lado a lado</a>` : ""}<button type="button" class="boton boton--linea" data-reinicio>Empezar de nuevo</button></div>` : `<h2 tabindex="-1">Con todo eso no tenemos uno</h2><p class="elegir__quedan">Cambia la última respuesta y te mostramos lo más cercano.</p><button type="button" class="boton" data-atras>Cambiar la respuesta</button>`;
     }
-    if (!quieto) paso.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.22,.8,.24,1)" });
+    if (!quieto && (n || foco)) paso.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.22,.8,.24,1)" });
     if (foco) $("h2", paso).focus({ preventScroll: true });
     if (foco && $("#elegir").getBoundingClientRect().top < 0) scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" });
   };
   paso.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
+    if (!L.length) { pronto = b.dataset.v ?? null; b.setAttribute("aria-busy", true); return; }
     if ("atras" in b.dataset) { n = Math.max(0, n - 1); if (n === 3) R.marca = null; if (n <= 2) R.talla = null; if (n <= 1) R.uso = ""; if (!n) R.precio = null; return mostrar(); }
     if ("reinicio" in b.dataset) { n = 0; Object.assign(R, { precio: null, uso: "", talla: null, marca: null }); return mostrar(); }
     if (b.dataset.v !== undefined) { PASOS[n]()[2](b.dataset.v); n++; mostrar(); }
@@ -72,5 +73,6 @@
     L = Object.entries(d).filter(([, p]) => p.t === "celular" && !/^(nokia|alcatel)/i.test(p.n)).map(([id, p]) => ({ id, p, d: datos(p), s: 0 }));
     L.forEach((x) => { x.img = Object.assign(document.createElement("img"), { src: x.p.f, alt: "", width: 500, height: 500, loading: "lazy" }); });
     muro.append(...L.map((x) => x.img)); mostrar(false);
+    if (pronto !== null) $(`[data-v="${pronto}"]`, paso)?.click();
   }).catch(() => { paso.innerHTML = '<p>No se pudo cargar. Revisa tu conexión o <a href="tienda.html?tipo=celulares">mira todos los celulares</a>.</p>'; });
 }

@@ -61,14 +61,14 @@
   /* ---------- Elegir la pieza dañada ---------- */
   const taller = $("[data-escena=taller]");
   if (taller) {
-    // id, botón, falla del cotizador, explicación, "Cotizar ...", punto sobre la foto
+    // id, botón, falla del cotizador, explicación, "Cotizar ...", punto sobre la foto, página del arreglo
     const PIEZAS = [
-      ["pantalla", "Pantalla", "Pantalla", "Vidrio roto, manchas o táctil que no responde. Cambiamos solo lo que está dañado.", "pantalla", 13.2, 40],
-      ["bateria", "Batería", "Batería", "Se descarga rápido, se apaga solo o está inflada. Si está inflada, no lo cargues.", "batería", 17.8, 87.5],
-      ["camara", "Cámara", "Cámara", "Fotos borrosas, lente roto o cámara que no abre.", "cámara", 77.5, 7],
-      ["puerto", "Carga", "Puerto de carga", "No carga, carga lento o hay que mover el cable. A veces basta con limpiarlo.", "puerto de carga", 49.4, 69.5],
-      ["placa", "Placa", "Placa o software", "No enciende, se reinicia o se mojó. Revisamos la placa antes de darte un precio.", "revisión de placa", 92.5, 20],
-      ["tapa", "Tapa", "Tapa trasera", "Vidrio trasero quebrado o tapa despegada.", "tapa trasera", 86.4, 60],
+      ["pantalla", "Pantalla", "Pantalla", "Vidrio roto, manchas o táctil que no responde. Cambiamos solo lo que está dañado.", "pantalla", 13.2, 40, "cambio-de-pantalla"],
+      ["bateria", "Batería", "Batería", "Se descarga rápido, se apaga solo o está inflada. Si está inflada, no lo cargues.", "batería", 17.8, 87.5, "cambio-de-bateria"],
+      ["camara", "Cámara", "Cámara", "Fotos borrosas, lente roto o cámara que no abre.", "cámara", 77.5, 7, "arreglo-de-camara"],
+      ["puerto", "Carga", "Puerto de carga", "No carga, carga lento o hay que mover el cable. A veces basta con limpiarlo.", "puerto de carga", 49.4, 69.5, "arreglo-de-puerto-de-carga"],
+      ["placa", "Placa", "Placa o software", "No enciende, se reinicia o se mojó. Revisamos la placa antes de darte un precio.", "revisión de placa", 92.5, 20, "celular-que-no-enciende"],
+      ["tapa", "Tapa", "Tapa trasera", "Vidrio trasero quebrado o tapa despegada.", "tapa trasera", 86.4, 60, "cambio-de-tapa"],
     ];
     const mesa = $(".banco__mesa", taller), texto = $("#pieza"), escena = escenas.find((s) => s.el === taller);
     const inicio = texto.innerHTML;
@@ -89,7 +89,7 @@
     };
     // Acerca la foto a la pieza elegida
     const elegir = (id) => {
-      const [, , falla, dice, cotiza] = PIEZAS.find(([x]) => x === id), x = escena.piezas.find((i) => i.dataset.pieza === id);
+      const [, , falla, dice, cotiza, , , pagina] = PIEZAS.find(([x]) => x === id), x = escena.piezas.find((i) => i.dataset.pieza === id);
       const W = mesa.offsetWidth, H = mesa.offsetHeight;
       const [fx, fy, fw, fh] = (x.dataset.foco || "0,0,1,1").split(",").map(Number); // parte de la foto que interesa
       const w = x.offsetWidth * fw, h = x.offsetHeight * fh, cx = x.offsetLeft + x.offsetWidth * fx + w / 2, cy = x.offsetTop + x.offsetHeight * fy + h / 2;
@@ -98,7 +98,7 @@
       mesa.style.setProperty("--zoom", zoom.toFixed(3));
       mesa.style.setProperty("--mx", `${((W / 2 - cx) * zoom).toFixed(1)}px`);
       mesa.style.setProperty("--my", `${((H / 2 - cy) * zoom).toFixed(1)}px`);
-      texto.innerHTML = `<p>${dice}</p><a href="${raiz}reparaciones.html?falla=${encodeURIComponent(falla)}#cotizador" class="boton">Cotizar ${cotiza}</a>`;
+      texto.innerHTML = `<p>${dice}</p><a href="${raiz}reparaciones.html?falla=${encodeURIComponent(falla)}#cotizador" class="boton">Cotizar ${cotiza}</a><a href="${raiz}reparar/${pagina}.html" class="enlace">Saber si es eso</a>`;
     };
     taller.addEventListener("click", (e) => {
       const b = e.target.closest("[data-pieza]"), id = b?.dataset.pieza, puesta = taller.classList.contains("con-pieza");
