@@ -2,18 +2,26 @@
 {
   const marco = $(".galeria__principal"), fotos = $$(".galeria__principal > *"), minis = $$(".galeria__miniaturas button");
   let cual = 0;
+  // Las fotos vecinas se cargan antes, para que al pasar no se vea el cuadro vacío
+  const vecinas = () => [1, -1, 2].forEach((d) => { const f = fotos[(cual + d + fotos.length) % fotos.length]; if (f?.loading === "lazy") f.loading = "eager"; });
+  if (document.readyState === "complete") vecinas(); else addEventListener("load", () => setTimeout(vecinas, 300));
   const mostrar = (i, dir = Math.sign(i - cual)) => {
     if (i === cual || !fotos[i]) return;
     cual = i;
     fotos.forEach((f, k) => (f.hidden = k !== i));
     minis.forEach((m, k) => m.setAttribute("aria-pressed", k === i));
+    fotos[i].loading = "eager"; vecinas();
+    $(".galeria__cuenta").textContent = `${i + 1} / ${fotos.length}`;
     if (!quieto) fotos[i].animate([{ opacity: 0, transform: `translateX(${dir * 6}%)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.22,.8,.24,1)" });
   };
+  const pasar = (d) => fotos.length > 1 && mostrar((cual + d + fotos.length) % fotos.length, d);
   minis.forEach((b, i) => b.addEventListener("click", () => mostrar(i)));
+  $$(".galeria__paso").forEach((b) => b.addEventListener("click", () => pasar(+b.dataset.foto)));
+  $("#galeria").addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); pasar(d); } });
   // Con el dedo se pasa de foto; con el mouse se acerca lo que está debajo
   let x0 = null;
   marco.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  marco.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - x0; if (x0 !== null && Math.abs(d) > 45 && fotos.length > 1) mostrar((cual - Math.sign(d) + fotos.length) % fotos.length, -Math.sign(d)); x0 = null; }, { passive: true });
+  marco.addEventListener("touchend", (e) => { const d = e.changedTouches[0].clientX - x0; if (x0 !== null && Math.abs(d) > 45) pasar(-Math.sign(d)); x0 = null; }, { passive: true });
   if (!document.querySelector('.galeria__principal img[src$=".svg"]')) {
     marco.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
