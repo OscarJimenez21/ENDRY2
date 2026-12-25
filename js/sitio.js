@@ -367,3 +367,12 @@ for (const caja of $$("[data-recorre]")) {
   if (act) l.scrollLeft = act.getBoundingClientRect().left - l.getBoundingClientRect().left - (l.clientWidth - act.offsetWidth) / 2;
   l.addEventListener("scroll", ver, { passive: true }); addEventListener("resize", ver); ver();
 }
+
+/* ---------- Documentos: marca en el índice la parte que se está leyendo ---------- */
+{
+  const enlaces = $$(".documento__indice a"), partes = enlaces.map((a) => document.getElementById(a.hash.slice(1)));
+  if (partes.length) {
+    const ver = () => { const i = Math.max(0, partes.findLastIndex((h) => h.getBoundingClientRect().top < 200)); enlaces.forEach((a, k) => a.classList.toggle("aqui", k === i)); };
+    addEventListener("scroll", ver, { passive: true }); ver();
+  }
+}
