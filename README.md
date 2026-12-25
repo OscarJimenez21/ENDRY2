@@ -66,6 +66,8 @@ marca/            Tarjetas y stickers para imprimir
 
 Descarga todo en un ZIP: https://github.com/OscarJimenez21/ENDRY2/archive/refs/heads/main.zip
 
-Los logos vienen de [Simple Icons](https://simpleicons.org) y de los sitios de cada marca, y pertenecen a cada fabricante, igual que las fotos de los productos. Los productos sin foto muestran el logo de la marca.
+Los logos vienen de [Simple Icons](https://simpleicons.org) y de los sitios de cada marca, y pertenecen a cada fabricante, igual que las fotos de los productos. Los productos sin foto muestran un dibujo con el logo de su marca (`datos/dibujos.mjs`): al agregar `img/productos/<id>-1.webp`, la foto lo reemplaza sola. Los que dicen "Foto de referencia" están en `DE_REFERENCIA`, en `construir.mjs`: se quitan de esa lista cuando se confirme el modelo.
+
+La sección "Así de grande es" sale de las dimensiones de `datos/fichas.json` y se arma en `datos/escala.mjs`.
 
 Fotos de reparación con licencia de Unsplash: el iPhone 11 desarmado es de Fotografia Lui Vlad ([pantalla y tapa](https://unsplash.com/photos/MuvOSjacXJI), [piezas](https://unsplash.com/photos/8MCqpmAtBs0)), la reparación con guantes azules de [Vitalijus](https://unsplash.com/photos/6E3oMj688Nk) y la de guantes negros de [max bushuev](https://unsplash.com/photos/U46ib4fUniY).

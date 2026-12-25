@@ -231,8 +231,9 @@ const bloques = (r) => ({
   fichasTipo: BARRA.map(([k, c, t, p]) => `<button type="button" aria-pressed="${!k}" data-tipo="${k}" data-titulo="${t}" data-frase="${e(FRASES[k])}">${dibujo(p, r)}<span>${c}</span></button>`).join(""),
   rasgos: Object.entries(RASGOS).map(([k, [t]]) => `<button type="button" aria-pressed="false" data-rasgo="${k}">${t}</button>`).join(""),
   duelo: duelos(r),
+  buscados: `<ul class="rejilla rejilla--deslizar">${["celular", "audifono", "reloj", "cargador"].map((t) => de(t).find((p) => p.disponible && !p.sinFoto && p.precio < 1100000)).map((p) => ficha(p, r)).join("")}</ul>`,
   surtido: [["celular", "celulares"], ["tablet", "tablets"], ["reloj", "relojes"], ["audifono", "audífonos", "audifono-cable"], ["cargador", "cargadores, cables y baterías"], ["patineta", "patinetas y accesorios"]].map(([t, nombre, y]) => { const l = [...de(t), ...(y ? de(y) : [])].filter((p) => p.disponible); return `<li><a href="${r}tienda.html?tipo=${t}"><img src="${r}${chica(l.find((x) => !x.sinFoto).fotos[0])}" alt="" width="500" height="500" loading="lazy"><strong>${l.length}</strong><span>${nombre}</span></a></li>`; }).join(""),
-  coloresBarra: FAMILIAS.map(([f, x], i) => [f, x, deFamilia(f), i]).filter(([, , l]) => l.length > 3).map(([f, x, l]) => `<button type="button" aria-pressed="${f === "Morados"}" data-familia="${f}" data-tinte="${x}" style="--n:${Math.max(9, Math.round(Math.sqrt(l.length) * 5))}"><span aria-hidden="true">${[...l].sort((a, b) => b.h[2] - a.h[2]).slice(0, 26).map((t) => `<i style="background:${t.x}"></i>`).join("")}</span><b>${f}</b><small>${l.length}</small></button>`).join(""),
+  coloresBarra: FAMILIAS.map(([f, x], i) => [f, x, deFamilia(f), i]).filter(([, , l]) => l.length > 3).map(([f, x, l]) => `<button type="button" aria-pressed="${f === "Morados"}" data-familia="${f}" aria-label="${f}" data-tinte="${x}" style="--n:${Math.max(9, Math.round(Math.sqrt(l.length) * 5))}"><span aria-hidden="true">${[...l].sort((a, b) => b.h[2] - a.h[2]).slice(0, 26).map((t) => `<i style="background:${t.x}"></i>`).join("")}</span><b>${f}</b><small>${l.length}</small></button>`).join(""),
   // Primera pregunta de elegir.html ya escrita, para que salga sin esperar los datos. Los rangos son los de PRECIOS en js/elegir.js
   elegirInicio: (() => {
     const l = productos.filter((p) => p.tipo === "celular" && comparable(p) && !/^(nokia|alcatel)/i.test(p.nombre));
@@ -519,7 +520,14 @@ for (const f of readdirSync("paginas").filter((f) => /^[^_].*\.html$/.test(f))) 
   const t = leer(`paginas/${f}`), cab = Object.fromEntries([...t.match(/^<!--([\s\S]*?)-->/)[1].matchAll(/^\s*(\w+):\s*(.+)$/gm)].map((m) => [m[1], m[2].trim()]));
   const r = f === "404.html" ? new URL(url).pathname : "";
   let cuerpo = rellenar(t.replace(/^<!--[\s\S]*?-->\s*/, ""), piezas(r));
-  if (cab.documento) cuerpo = `<div class="ancho documento"><h1>${cab.documento}</h1>\n<div class="documento__texto">${cuerpo}</div></div>`;
+  if (cab.documento) {
+    // Índice al lado: los títulos de la página y los demás documentos
+    const partes = [];
+    cuerpo = cuerpo.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, x) => { const id = slug(x.replace(/<[^>]+>/g, "")); partes.push([id, x]); return `<h2 id="${id}">${x}</h2>`; });
+    const otros = [["envios.html", "Envíos y entregas"], ["devoluciones.html", "Cambios y devoluciones"], ["garantia.html", "Garantía"], ["preguntas.html", "Preguntas frecuentes"], ["privacidad.html", "Tratamiento de datos"], ["terminos.html", "Términos y condiciones"]].filter(([u]) => u !== f);
+    cuerpo = `<div class="ancho documento"><div class="documento__lado"><h1>${cab.documento}</h1>${partes.length > 2 ? `<nav class="documento__indice" aria-label="En esta página"><ul>${partes.map(([id, x]) => `<li><a href="#${id}">${x}</a></li>`).join("")}</ul></nav>` : ""}</div>\n<div class="documento__texto">${cuerpo}</div></div>
+<nav class="ancho documento__otros" aria-label="También te puede servir"><h2>También te puede servir</h2><ul>${otros.map(([u, x]) => `<li><a href="${u}">${x}</a></li>`).join("")}</ul></nav>`;
+  }
   const indexar = cab.indexar !== "no";
   writeFileSync(`${SALIDA}/${f}`, pagina({ ruta: f, r, titulo: cab.titulo, descripcion: cab.descripcion, cuerpo, indexar, clase: cab.clase, guiones: (cab.guiones || "").split(/\s+/).filter(Boolean),
     extra: (f === "index.html" ? `<link rel="preload" as="image" href="img/logo/g.webp" imagesrcset="img/logo/g-m.webp 720w, img/logo/g.webp 1220w" imagesizes="(max-width: 640px) 70vw, 470px" fetchpriority="high">\n` : "") + (["index.html", "contacto.html"].includes(f) ? `<script type="application/ld+json">${JSON.stringify(local).replace(/</g, "\\u003c")}</script>\n` : "") }));
