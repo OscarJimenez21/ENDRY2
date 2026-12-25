@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { tienda } from "./datos/tienda.mjs";
 import { productos, vendibles } from "./datos/catalogo.mjs";
 import { reparaciones } from "./datos/reparaciones.mjs";
-import { escala, medidas as milimetros } from "./datos/escala.mjs";
+import { escala, frente, medidas as milimetros } from "./datos/escala.mjs";
 import { dibujar } from "./datos/dibujos.mjs";
 
 const SALIDA = "_site";
@@ -231,6 +231,7 @@ const bloques = (r) => ({
   fichasTipo: BARRA.map(([k, c, t, p]) => `<button type="button" aria-pressed="${!k}" data-tipo="${k}" data-titulo="${t}" data-frase="${e(FRASES[k])}">${dibujo(p, r)}<span>${c}</span></button>`).join(""),
   rasgos: Object.entries(RASGOS).map(([k, [t]]) => `<button type="button" aria-pressed="false" data-rasgo="${k}">${t}</button>`).join(""),
   duelo: duelos(r),
+  surtido: [["celular", "celulares"], ["tablet", "tablets"], ["reloj", "relojes"], ["audifono", "audífonos", "audifono-cable"], ["cargador", "cargadores, cables y baterías"], ["patineta", "patinetas y accesorios"]].map(([t, nombre, y]) => { const l = [...de(t), ...(y ? de(y) : [])].filter((p) => p.disponible); return `<li><a href="${r}tienda.html?tipo=${t}"><img src="${r}${chica(l.find((x) => !x.sinFoto).fotos[0])}" alt="" width="500" height="500" loading="lazy"><strong>${l.length}</strong><span>${nombre}</span></a></li>`; }).join(""),
   coloresBarra: FAMILIAS.map(([f, x], i) => [f, x, deFamilia(f), i]).filter(([, , l]) => l.length > 3).map(([f, x, l]) => `<button type="button" aria-pressed="${f === "Morados"}" data-familia="${f}" data-tinte="${x}" style="--n:${Math.max(9, Math.round(Math.sqrt(l.length) * 5))}"><span aria-hidden="true">${[...l].sort((a, b) => b.h[2] - a.h[2]).slice(0, 26).map((t) => `<i style="background:${t.x}"></i>`).join("")}</span><b>${f}</b><small>${l.length}</small></button>`).join(""),
   // Primera pregunta de elegir.html ya escrita, para que salga sin esperar los datos. Los rangos son los de PRECIOS en js/elegir.js
   elegirInicio: (() => {
@@ -430,7 +431,7 @@ ${barraCategorias(p, r)}
     </div>
   </div>
   ${p.disponible ? `<div class="barra-compra" id="barraCompra" aria-hidden="true"><div class="ancho"><img src="${r}${chica(p.fotos[0])}" alt="" width="52" height="52" loading="lazy"><p><strong>${e(p.nombre)}</strong><span class="precio" data-precio>${pesos(primera.precio)}</span></p><button type="button" class="boton" tabindex="-1">Agregar al carrito</button></div></div>` : ""}
-  ${["celular", "tablet"].includes(p.tipo) && p.forma !== "teclas" ? escala(p, FICHAS[p.id], de(p.tipo).filter((x) => x.forma !== "teclas").map((x) => [x.id, FICHAS[x.id]]), COLORES[p.id]?.map((c) => c[1]), e) : ""}
+  ${["celular", "tablet"].includes(p.tipo) && p.forma !== "teclas" ? escala(p, FICHAS[p.id], de(p.tipo).filter((x) => x.forma !== "teclas").map((x) => [x.id, FICHAS[x.id]]), COLORES[p.id]?.map((c) => c[1]), e) : frente(p, FICHAS[p.id], de(p.tipo).filter((x) => p.tipo === "reloj" || x.formas.at(-1) === p.formas.at(-1)).map((x) => [x.id, FICHAS[x.id]]), COLORES[p.id]?.map((c) => c[1]), r + p.fotos[0])}
   <section class="seccion tecnica" id="ficha"><div class="tecnica__titulo"><h2>Ficha técnica</h2>${rival ? `<a class="boton boton--linea" href="${r}comparar.html?equipos=${p.id},${rival.id}">Comparar con otro</a>` : ""}</div>
     <div class="tecnica__grupos">${Object.entries(tecnica).map(([g, l]) => `<div class="tecnica__grupo"><h3>${g}</h3><dl>${Object.entries(l).map(([k, x]) => `<div><dt>${e(k)}</dt><dd>${e(x)}</dd></div>`).join("")}</dl></div>`).join("")}</div>
     ${Object.values(FICHAS[p.id] || {}).reduce((n, l) => n + Object.keys(l).length, 0) > 4 ? `<p class="nota">Datos publicados por ${e(p.marca)}. Pueden cambiar según la versión.</p>` : ""}

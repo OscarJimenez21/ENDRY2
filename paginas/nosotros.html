@@ -1,11 +1,17 @@
 <!--
 titulo: Quiénes somos | Tecnology Glass
 descripcion: Tecnology Glass es tienda y taller: vendemos celulares, tablets, relojes y audífonos, y reparamos los que se dañan.
+guiones: nosotros.js
 -->
-<div class="ancho nosotros">
-  <h1>Conocemos los celulares por dentro y por fuera</h1>
-</div>
-<div class="ancho"><img class="macro" src="img/taller/mesa.webp" alt="Reparación de un celular: se cambia una pieza con la pantalla abierta" width="1800" height="900"></div>
+<section class="abre" id="abre"><div class="ancho">
+  <div class="abre__texto"><h1>Conocemos los celulares por dentro y por fuera</h1><p>Mueve la línea y mira lo que hay detrás de la tapa de un iPhone 11 de verdad.</p></div>
+  <div class="abre__equipo" style="--c:50%">
+    <img src="img/piezas/puerto-m.webp" srcset="img/piezas/puerto-m.webp 500w, img/piezas/puerto.webp 1000w" sizes="(max-width: 900px) 60vw, 330px" alt="El mismo celular por dentro: batería, placa y puerto de carga" width="1000" height="1993" fetchpriority="high">
+    <img class="abre__tapa" src="img/piezas/tapa-m.webp" srcset="img/piezas/tapa-m.webp 500w, img/piezas/tapa.webp 1000w" sizes="(max-width: 900px) 60vw, 330px" alt="Celular con la tapa trasera quebrada" width="1000" height="1993">
+    <i aria-hidden="true"></i>
+    <input type="range" min="0" max="100" value="50" step="1" aria-label="Mostrar el celular por fuera o por dentro">
+  </div>
+</div></section>
 <div class="ancho seccion nosotros__texto">
   <p class="grande">En Tecnology Glass vendemos celulares, tablets, relojes y audífonos, y reparamos los que se dañan. Estamos en la Calle 13 de Bogotá desde 2023.</p>
   <div class="columnas">
@@ -13,6 +19,7 @@ descripcion: Tecnology Glass es tienda y taller: vendemos celulares, tablets, re
     <section><h2>Cómo vendemos</h2><p>Preguntamos para qué lo vas a usar antes de recomendarte un modelo. Te lo entregamos probado y con factura para que puedas usar la garantía.</p></section>
     <section><h2>Tus datos</h2><p>No revisamos tus fotos, mensajes ni archivos. Usamos el equipo solo para comprobar que quedó funcionando.</p></section>
   </div>
-  <div class="acciones"><a href="tienda.html" class="boton">Ver la tienda</a><a href="contacto.html" class="boton boton--linea">Escribirnos</a></div>
 </div>
+<section class="surtido"><div class="ancho"><h2>Hoy en la tienda</h2><ul>{{surtido}}</ul></div></section>
+<div class="ancho seccion"><img class="macro" src="img/taller/mesa.webp" alt="Reparación de un celular: se cambia una pieza con la pantalla abierta" width="1800" height="900" loading="lazy"></div>
 {{visita}}
