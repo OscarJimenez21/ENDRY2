@@ -4,16 +4,29 @@ descripcion: Celulares, tablets, relojes, audífonos, cargadores y patinetas con
 guiones: tienda.js
 -->
 <div class="ancho catalogo">
-  <div class="catalogo__cabeza"><h1 id="tituloTienda">Todos los productos</h1><a href="elegir.html" id="ayudaElegir">¿No sabes cuál? Te ayudamos a elegir</a></div>
-  <div class="recorre" data-recorre><div class="tipos" id="tipos" role="group" aria-label="Categoría">{{fichasTipo}}</div></div>
-  <div class="marcas-filtro" id="marcasFiltro" role="group" aria-label="Marca">{{fichasMarca}}</div>
-  <div class="rasgos" id="rasgos" role="group" aria-label="Lo que buscas">{{rasgos}}</div>
-  <div class="filtros">
-    <p id="cuantos" aria-live="polite"></p>
-    <label class="tope">Hasta <output id="topeTexto"></output><input type="range" id="tope" min="0" max="100" value="100" aria-label="Precio máximo"></label>
-    <label>Orden<select id="orden"><option value="">Recomendado</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select></label>
+  <div class="portacat">
+    <div class="portacat__texto"><h1 id="tituloTienda">Todos los productos</h1><p id="fraseTienda">{{fraseTodo}}</p><a href="elegir.html" class="boton boton--linea" id="ayudaElegir">Ayúdame a elegir</a></div>
+    <div class="portacat__fotos" id="fotosTienda" aria-hidden="true"></div>
   </div>
-  {{catalogo}}
-  <p class="vacio" id="sinResultados" hidden>No hay productos con ese filtro. <button type="button" class="enlace" id="quitarFiltros">Ver todos</button></p>
-  <button type="button" class="boton boton--linea" id="verMas" hidden>Ver más productos</button>
+  <div class="recorre" data-recorre><div class="tipos" id="tipos" role="group" aria-label="Categoría">{{fichasTipo}}</div></div>
+  <div class="tienda">
+    <aside class="cernidor" id="cernidor" aria-label="Filtros">
+      <div class="cernidor__cabeza"><h2>Filtros</h2><button type="button" class="enlace" id="cerrarFiltros">Cerrar</button></div>
+      <div class="cernidor__grupo"><h3>Precio máximo</h3><label class="tope"><output id="topeTexto"></output><input type="range" id="tope" min="0" max="100" value="100" aria-label="Precio máximo"></label></div>
+      <div class="cernidor__grupo" id="grupoMarcas"><h3>Marca</h3><div class="marcas-filtro" id="marcasFiltro" role="group" aria-label="Marca">{{fichasMarca}}</div><button type="button" class="enlace" id="masMarcas" aria-expanded="false" hidden>Ver todas las marcas</button></div>
+      <div class="cernidor__grupo" id="grupoRasgos"><h3>Que tenga</h3><div class="rasgos" id="rasgos" role="group" aria-label="Lo que buscas">{{rasgos}}</div></div>
+      <div class="cernidor__pie"><button type="button" class="boton" id="verResultados">Ver productos</button></div>
+    </aside>
+    <div class="resultados">
+      <div class="filtros">
+        <button type="button" class="boton boton--linea" id="abrirFiltros" aria-expanded="false" aria-controls="cernidor"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/></svg>Filtros<b id="cuantosFiltros"></b></button>
+        <p id="cuantos" aria-live="polite"></p>
+        <label><span>Orden</span><select id="orden" aria-label="Orden"><option value="">Recomendado</option><option value="1">Menor precio</option><option value="-1">Mayor precio</option></select></label>
+      </div>
+      <div class="puestos" id="puestos" role="group" aria-label="Filtros puestos" hidden></div>
+      {{catalogo}}
+      <p class="vacio" id="sinResultados" hidden>No hay productos con ese filtro. <button type="button" class="enlace" id="quitarFiltros">Ver todos</button></p>
+      <button type="button" class="boton boton--linea" id="verMas" hidden>Ver más productos</button>
+    </div>
+  </div>
 </div>
