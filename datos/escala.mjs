@@ -24,19 +24,22 @@ export const tono = (hex) => {
   return [Math.round((h * 60 + 360) % 360), Math.round(Math.min(58, Math.max(26, d / a * 100)))];
 };
 
+// Cada raya es un equipo de la tienda; la larga es el de esta página
+const enReglas = (R, d, otros, nombre, minimo = 8) => R.map(([k, titulo, di, sentido, frase]) => {
+  const l = otros.map((x) => x[k]).filter(Boolean); if (!d[k] || l.length < minimo) return "";
+  const s = [...l].sort((a, b) => a - b), corte = l.length > 40 ? .94 : 1, lo = s[Math.floor(s.length * (1 - corte) / 3)], hi = s[Math.ceil(s.length * corte) - 1], x = (n) => Math.min(100, Math.max(0, (n - lo) / (hi - lo || 1) * 100));
+  const gana = l.filter((n) => (d[k] - n) * sentido > 0).length, total = l.length - 1;
+  return `<li><div class="marca-regla__datos"><h3>${titulo}</h3><strong>${di(d[k])}</strong></div>
+      <svg class="marca-regla" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"><path d="${[...new Set(l.map((n) => x(n).toFixed(1)))].map((n) => `M${(n * 9.96 + 2).toFixed(0)} 44v-16`).join("")}"/></svg><i style="--x:${x(d[k]).toFixed(1)}%"></i>
+      ${gana >= total * .5 ? `<p>${gana === total ? `${sentido > 0 ? "Nadie le gana" : frase.replace(" que", "")} en la tienda` : `${frase} ${gana} de ${total} ${nombre}`}</p>` : `<p>Entre ${di(s[0]).replace(/^Hasta /, "")} y ${di(s.at(-1)).replace(/^Hasta /, "")} en la tienda</p>`}</li>`;
+}).filter(Boolean);
+
 // grupo: los demás equipos del mismo tipo, como [id, ficha]
 export const escala = (p, f, grupo, colores, e) => {
   const m = medidas(f), d = datos(f), color = colores?.[0];
   if (!m || p.sinFoto) return "";
   const otros = grupo.map(([id, x]) => [id, datos(x)]), tablet = p.tipo === "tablet", nombre = tablet ? "tablets" : "celulares";
-  const reglas = REGLAS.map(([k, titulo, di, sentido, frase]) => {
-    const l = otros.map(([, x]) => x[k]).filter(Boolean); if (!d[k] || l.length < 8) return "";
-    const s = [...l].sort((a, b) => a - b), lo = s[Math.floor(s.length * .02)], hi = s[Math.ceil(s.length * .94) - 1], x = (n) => Math.min(100, Math.max(0, (n - lo) / (hi - lo || 1) * 100));
-    const gana = l.filter((n) => (d[k] - n) * sentido > 0).length, total = l.length - 1;
-    return `<li><div class="marca-regla__datos"><h3>${titulo}</h3><strong>${di(d[k])}</strong></div>
-      <svg class="marca-regla" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"><path d="${[...new Set(l.map((n) => x(n).toFixed(1)))].map((n) => `M${(n * 9.96 + 2).toFixed(0)} 44v-16`).join("")}"/></svg><i style="--x:${x(d[k]).toFixed(1)}%"></i>
-      ${gana >= total * .5 ? `<p>${gana === total ? `${sentido > 0 ? "Nadie le gana" : frase.replace(" que", "")} en la tienda` : `${frase} ${gana} de ${total} ${nombre}`}</p>` : `<p>Entre ${di(s[0])} y ${di(s.at(-1))} en la tienda</p>`}</li>`;
-  }).filter(Boolean);
+  const reglas = enReglas(REGLAS, d, otros.map(([, x]) => x), nombre);
   if (reglas.length < 2) return "";
 
   // Frente, canto y una tarjeta de banco, todo en milímetros
@@ -59,4 +62,22 @@ export const escala = (p, f, grupo, colores, e) => {
     <label class="escala__otro">Ponle encima el tuyo<select id="escalaOtro"><option value="">Escoge ${tablet ? "una tablet" : "un celular"}</option></select></label><p id="escalaDice" aria-live="polite"></p></div>
   <div class="escala__datos"><h2>Frente a los demás</h2><p>Cada raya es ${tablet ? "una de las" : "uno de los"} ${nombre} de la tienda. La larga es ${tablet ? "esta" : "este"}.</p><ul class="reglas">${reglas.join("")}</ul>${lentes}</div>
 </div></section>`;
+};
+
+const mayor = (t, unidad) => Math.max(0, ...[...String(t ?? "").matchAll(new RegExp(`([\\d,.]+)(?: ${unidad}|(?= sin| con| en|,| o | y ))`, "g"))].map((m) => +m[1].replace(/\\.(?=\\d{3})/g, "").replace(",", ".") || 0));
+const horas = (n) => `Hasta ${coma(n)} horas`, km = (n) => `Hasta ${coma(n)} km`;
+const OTROS = {
+  audifono: ["audífonos", (f) => ({ uso: mayor(f?.Batería?.["Con una carga"] ?? f?.Batería?.Música, "horas"), total: mayor(f?.Batería?.["Con el estuche"], "horas") }), [["uso", "Con una carga", horas, 1, "Suenan más que"], ["total", "Con el estuche", horas, 1, "Duran más que"]]],
+  reloj: ["relojes", (f) => ({ dias: /días/.test(f?.Batería?.Duración ?? "") ? mayor(f.Batería.Duración, "días") : 0, pantalla: num(f?.Pantalla?.Tamaño), peso: num(f?.Diseño?.Peso), brillo: num(f?.Pantalla?.Brillo) }), [["dias", "Batería", (n) => `Hasta ${n} días`, 1, "Dura más que"], ["pantalla", "Pantalla", (n) => `${String(n).replace(".", ",")} pulgadas`, 1, "Más grande que"], ["brillo", "Brillo al sol", (n) => `${miles(n)} nits`, 1, "Brilla más que"], ["peso", "Peso", (n) => `${coma(n)} g`, -1, "Más liviano que"]]],
+  patineta: ["patinetas", (f) => ({ autonomia: num(f?.Rendimiento?.Autonomía), motor: num(f?.Rendimiento?.Motor?.split(",")[1] ?? f?.Rendimiento?.Motor), subida: num(f?.Rendimiento?.Subidas), aguanta: num(f?.Uso?.["Carga máxima"]), peso: num(f?.Diseño?.Peso) }), [["autonomia", "Con una carga", km, 1, "Llega más lejos que"], ["motor", "Motor, en su pico", (n) => `${miles(n)} W`, 1, "Más fuerza que"], ["subida", "Sube lomas de", (n) => `${n} %`, 1, "Sube más que"], ["aguanta", "Peso que carga", (n) => `${n} kg`, 1, "Aguanta más que"], ["peso", "Lo que pesa", (n) => `${coma(n)} kg`, -1, "Más liviana que"]]],
+};
+export const frente = (p, f, grupo, colores, foto) => {
+  // Un color claro y vivo del equipo; si solo hay negros y grises, el azul de la tienda
+  const color = colores?.find((x) => { const l = x.match(/\w\w/g).map((n) => parseInt(n, 16)), a = Math.max(...l), z = Math.min(...l); return a > 130 && a - z > 22; });
+  const o = OTROS[p.tipo]; if (!o || p.sinFoto) return "";
+  const reglas = enReglas(o[2], o[1](f), grupo.map(([, x]) => o[1](x)), o[0], 5);
+  if (reglas.length < 2) return "";
+  const f1 = p.tipo === "patineta" ? "una de las" : "uno de los", l = p.tipo === "patineta" ? "esta" : "este";
+  return `<section class="escala escala--clara" style="--tono:${color ?? "#7f9cc9"}" data-escala="${p.tipo}"><div class="ancho"><img class="escala__foto" src="${foto}" alt="" width="1000" height="1000" loading="lazy">
+  <div class="escala__datos"><h2>Frente a los demás</h2><p>Cada raya es ${f1} ${o[0]} de la tienda. La larga es ${l}.</p><ul class="reglas">${reglas.join("")}</ul></div></div></section>`;
 };

@@ -4,11 +4,18 @@ descripcion: Escríbenos para comprar, reparar tu equipo o usar tu garantía.
 guiones: contacto.js
 -->
 <div class="ancho reparar contacto">
-  <div><h1>Escríbenos</h1><p>Cuéntanos qué necesitas y te respondemos por WhatsApp.</p><p class="abierto" data-abierto></p><dl class="tabla" id="contactoDatos"></dl></div>
+  <div class="contacto__lado"><h1>Escríbenos</h1><p>Cuéntanos qué necesitas y te respondemos por WhatsApp.</p><p class="abierto" data-abierto></p><dl class="tabla" id="contactoDatos"></dl>
+    <div class="burbuja" aria-hidden="true"><small>Así nos llega tu mensaje</small><p id="burbuja"></p></div></div>
   <form id="contactoForm" class="panel" novalidate>
+    <fieldset class="motivos"><legend>¿Qué necesitas?</legend><div>
+      <label><input type="radio" name="motivo" value="Reparar un equipo" checked><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="m12.6 4.5-2.4 4.3 3.4 2-2.6 4.1 2.4 2.8"/></svg><span>Reparar un equipo</span></label>
+      <label><input type="radio" name="motivo" value="Comprar un producto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12.5H4L5 8Z"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><span>Comprar un producto</span></label>
+      <label><input type="radio" name="motivo" value="Usar mi garantía"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 7.8 7 9.8 4.1-2 7-5.4 7-9.8V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></svg><span>Usar mi garantía</span></label>
+      <label><input type="radio" name="motivo" value="Devolver una compra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></svg><span>Devolver una compra</span></label>
+      <label><input type="radio" name="motivo" value="Mis datos personales"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0"/></svg><span>Mis datos personales</span></label>
+    </div></fieldset>
     <label class="campo">Tu nombre<input name="nombre" autocomplete="name"></label>
-    <label class="campo">¿Qué necesitas?<select name="motivo"><option>Reparar un equipo</option><option>Comprar un producto</option><option>Usar mi garantía</option><option>Devolver una compra</option><option>Mis datos personales</option></select></label>
-    <label class="campo">Mensaje<textarea name="mensaje" rows="5"></textarea></label>
+    <label class="campo">Mensaje<textarea name="mensaje" rows="4"></textarea></label>
     <p class="falta" id="contactoError" role="alert"></p>
     <button class="boton">Enviar mensaje</button>
   </form>

@@ -54,13 +54,13 @@
   const escala = $(".escala");
   if (escala) {
     new IntersectionObserver(([en], o) => { if (en.isIntersecting) { escala.classList.add("viva"); o.disconnect(); } }, { threshold: .2 }).observe(escala);
-    const otro = $("#escalaOtro"), plano = $(".plano", escala), g = $("#planoOtro"), dice = $("#escalaDice"), mm = (n) => n.toFixed(1).replace(".", ",");
+    const otro = $("#escalaOtro") || document.createElement("select"), plano = $(".plano", escala), g = $("#planoOtro"), dice = $("#escalaDice"), mm = (n) => n.toFixed(1).replace(".", ",");
     let M;
     const cargar = () => M ??= fetch(`${raiz}medidas.json`).then((r) => r.json()).then((d) => {
       otro.insertAdjacentHTML("beforeend", Object.entries(d).filter(([k, x]) => x[1] === escala.dataset.escala && k !== document.body.dataset.producto).sort((a, b) => a[1][0].localeCompare(b[1][0], "es", { numeric: true })).map(([k, x]) => `<option value="${k}">${seguro(x[0])}</option>`).join(""));
       return d;
     }).catch(() => { M = null; dice.textContent = "No se pudo cargar la lista. Revisa tu conexión."; return {}; });
-    new IntersectionObserver(([en], o) => { if (en.isIntersecting) { cargar(); o.disconnect(); } }, { rootMargin: "400px" }).observe(escala);
+    if (dice) new IntersectionObserver(([en], o) => { if (en.isIntersecting) { cargar(); o.disconnect(); } }, { rootMargin: "400px" }).observe(escala);
     otro.addEventListener("change", async () => {
       const d = await cargar(), x = d[otro.value], yo = d[document.body.dataset.producto];
       if (!x) { g.innerHTML = ""; dice.textContent = ""; return; }
