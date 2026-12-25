@@ -18,12 +18,25 @@
     e.con = e.con.filter((r) => hay.some((f) => tiene(f, r)));
     // Un filtro sale si cambia algo: que lo tengan algunos, no todos ni ninguno
     rasgos.forEach((b) => { const n = deMarca.filter((f) => tiene(f, b.dataset.rasgo)).length; b.hidden = !e.con.includes(b.dataset.rasgo) && (!e.tipo && !e.marca ? ["gps", "silencio", "inalambrica"].includes(b.dataset.rasgo) : n < 1 || n === deMarca.length); });
-    $("#rasgos").hidden = rasgos.every((b) => b.hidden);
+    $("#grupoRasgos").hidden = rasgos.every((b) => b.hidden);
     escala = [...new Set(hay.filter((f) => !e.marca || f.dataset.marca === e.marca).map(precio))].sort((a, b) => a - b);
     tope.max = escala.length - 1;
     const i = e.hasta ? escala.findLastIndex((x) => x <= e.hasta) : -1;
     tope.value = e.hasta && i >= 0 ? i : escala.length - 1;
-    $("#marcasFiltro").hidden = nombres.size < 2; $(".tope").hidden = escala.length < 2;
+    $("#grupoMarcas").hidden = nombres.size < 2; $(".cernidor__grupo").hidden = escala.length < 2;
+    // Salen las diez marcas con más productos; las demás, al pedirlas
+    const lasMarcas = marcas.filter((b) => b.dataset.marca && !b.hidden).map((b) => [b, hay.filter((f) => f.dataset.marca === b.dataset.marca).length]).sort((a, b) => b[1] - a[1]);
+    lasMarcas.forEach(([b], i) => { b.style.order = i + 1; b.classList.toggle("sobra", i > 8 && b.dataset.marca !== e.marca); });
+    masMarcas.hidden = lasMarcas.length < 10;
+  };
+  // Las fotos del rótulo son las de los tres primeros resultados
+  const fotos = $("#fotosTienda");
+  const rotular = (l) => {
+    const van = l.map((f) => $(".ficha__foto img", f).getAttribute("src")).filter((x) => !x.endsWith(".svg")).slice(0, 3), clave = van.join();
+    if (fotos.dataset.van === clave) return;
+    fotos.dataset.van = clave;
+    fotos.innerHTML = van.map((x) => `<img src="${seguro(x)}" alt="" width="500" height="500">`).join("");
+    if (!quieto) $$("img", fotos).forEach((x, i) => x.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: i * 70, fill: "backwards", easing: "cubic-bezier(.22,.8,.24,1)" }));
   };
   const aplicar = () => {
     const d = +orden.value, max = +tope.value >= escala.length - 1 ? Infinity : escala[tope.value];
@@ -35,6 +48,13 @@
     const t = tipos.find((b) => b.dataset.tipo === e.tipo);
     tipos.forEach((b) => b.setAttribute("aria-pressed", b === t || (!t && AMPLIAS[e.tipo]?.[1].includes(b.dataset.tipo)) || false)); marcas.forEach((b) => b.setAttribute("aria-pressed", b.dataset.marca === e.marca)); rasgos.forEach((b) => b.setAttribute("aria-pressed", e.con.includes(b.dataset.rasgo)));
     $("#tituloTienda").textContent = [t ? t.dataset.titulo : AMPLIAS[e.tipo][0], e.marca].filter(Boolean).join(" ");
+    const frase = (t || tipos.find((b) => b.dataset.tipo === AMPLIAS[e.tipo][1][0])).dataset.frase; if ($("#fraseTienda").textContent !== frase) $("#fraseTienda").textContent = frase;
+    rotular(pasan);
+    const filtros = [e.marca && ["marca", e.marca], max < Infinity && ["hasta", `Hasta ${pesos(max)}`], ...e.con.map((r) => [r, rasgos.find((b) => b.dataset.rasgo === r).textContent])].filter(Boolean), caja = $("#puestos");
+    caja.hidden = !filtros.length;
+    caja.innerHTML = filtros.map(([k, x]) => `<button type="button" data-quita="${seguro(k)}" aria-label="Quitar filtro ${seguro(x)}">${seguro(x)}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>`).join("") + (filtros.length > 1 ? '<button type="button" class="enlace" data-quita="todo">Quitar todos</button>' : "");
+    $("#cuantosFiltros").textContent = filtros.length || "";
+    $("#verResultados").textContent = pasan.length === 1 ? "Ver 1 producto" : `Ver ${pasan.length} productos`;
     $("#ayudaElegir").hidden = !["", "celular", "celulares"].includes(e.tipo);
     $("#cuantos").textContent = `${pasan.length} ${pasan.length === 1 ? "producto" : "productos"}`;
     $("#topeTexto").textContent = pesos(escala[tope.value] ?? 0);
@@ -68,6 +88,29 @@
   tope.addEventListener("change", () => { e.hasta = +tope.value >= escala.length - 1 ? 0 : escala[tope.value]; guardar(); });
   orden.addEventListener("change", cambiar);
   mas.addEventListener("click", () => { const antes = visibles; visibles += POR_PAGINA; $("a", aplicar()[antes])?.focus({ preventScroll: true }); });
+  $("#puestos").addEventListener("click", (ev) => {
+    const k = ev.target.closest("[data-quita]")?.dataset.quita; if (!k) return;
+    if (k === "todo") { e.marca = ""; e.hasta = 0; e.con = []; } else if (k === "marca") e.marca = ""; else if (k === "hasta") e.hasta = 0; else e.con = e.con.filter((r) => r !== k);
+    cambiar(); ($("#puestos button") || orden).focus({ preventScroll: true });
+  });
+  const masMarcas = $("#masMarcas");
+  masMarcas.addEventListener("click", () => { const si = $("#marcasFiltro").classList.toggle("todas"); masMarcas.setAttribute("aria-expanded", si); masMarcas.textContent = si ? "Ver menos marcas" : "Ver todas las marcas"; });
+
+  /* En celular los filtros salen de abajo, sobre la página */
+  const cernidor = $("#cernidor"), abrir = $("#abrirFiltros"), angosto = matchMedia("(max-width: 1100px)");
+  const panel = (si) => {
+    const sale = angosto.matches && si;
+    cernidor.classList.toggle("sube-panel", sale); cernidor.inert = angosto.matches && !sale; document.documentElement.classList.toggle("con-filtros", sale); abrir.setAttribute("aria-expanded", sale);
+    if (sale) { cernidor.setAttribute("role", "dialog"); cernidor.setAttribute("aria-modal", "true"); $("#cerrarFiltros").focus({ preventScroll: true }); } else { cernidor.removeAttribute("role"); cernidor.removeAttribute("aria-modal"); }
+  };
+  const cerrar = () => { if (!cernidor.classList.contains("sube-panel")) return; panel(false); abrir.focus({ preventScroll: true }); };
+  abrir.addEventListener("click", () => panel(true));
+  $("#cerrarFiltros").addEventListener("click", cerrar);
+  $("#verResultados").addEventListener("click", () => { cerrar(); $(".resultados").scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" }); });
+  document.addEventListener("click", (ev) => { if (cernidor.classList.contains("sube-panel") && ev.target === cernidor.parentElement) cerrar(); });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") cerrar(); });
+  angosto.addEventListener("change", () => panel(false)); panel(false);
+
   $("#quitarFiltros").addEventListener("click", () => { e.tipo = e.marca = ""; e.hasta = 0; e.con = []; cambiar(); });
 
   const q = new URLSearchParams(location.search);

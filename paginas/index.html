@@ -1,7 +1,7 @@
 <!--
 titulo: Tecnology Glass | Celulares, tablets y reparación
 descripcion: Compra celulares, tablets, relojes y audífonos, o cotiza la reparación de tu equipo y agenda tu cita.
-guiones: circuito.js escenas.js portada.js
+guiones: circuito.js escenas.js portada.js colores.js
 -->
 <section class="portada" id="portada" data-circuito="portada">
   <canvas class="circuito" aria-hidden="true"></canvas>
@@ -53,6 +53,11 @@ guiones: circuito.js escenas.js portada.js
 
 {{duelo}}
 
+<section class="arcoiris" id="colores" style="--tinte:#9a86c9" aria-labelledby="coloresTitulo">
+  <div class="ancho"><h2 id="coloresTitulo">Elígelo por color</h2><p>Cada franja es el color real de un equipo de la tienda.</p>
+  <div class="arcoiris__barra" id="coloresBarra" role="group" aria-label="Color">{{coloresBarra}}</div></div>
+  <ul class="arcoiris__riel" id="coloresRiel" aria-label="Equipos de ese color" tabindex="0"></ul>
+</section>
 <section class="ancho seccion">
   <div class="titulo"><h2>Tablets</h2><a href="tienda.html?tipo=tablet">Ver todas</a></div>
   {{tablets}}
