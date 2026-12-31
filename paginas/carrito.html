@@ -4,7 +4,7 @@ descripcion: Revisa tus productos y termina tu pedido.
 indexar: no
 guiones: carrito.js
 -->
-<div class="ancho">
+<div class="ancho" id="carritoTodo">
   <h1>Tu carrito</h1>
   <div class="vacio vacio--carrito" id="carritoVacio"><div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M24 40h72l7 68H17Z"/><path d="M42 54V34a18 18 0 0 1 36 0v20"/><path class="luz" d="M46 78c4 8 24 8 28 0"/></svg><p>Todavía no has agregado productos.</p><div class="acciones"><a href="tienda.html" class="boton">Ver la tienda</a><a href="elegir.html" class="boton boton--linea">Ayúdame a elegir</a></div></div><h2>Para empezar</h2>{{buscados}}</div>
   <div class="pedido" id="pedido" hidden>
@@ -36,8 +36,17 @@ guiones: carrito.js
       <h2>Resumen</h2>
       <dl id="totales"></dl>
       <p class="falta" id="pedidoError" role="alert"></p>
-      <button type="submit" form="datosPedido" class="boton" id="terminar">Enviar pedido por WhatsApp</button>
+      <button type="submit" form="datosPedido" class="boton" id="terminar">Hacer pedido</button>
     </aside>
   </div>
 </div>
+<section class="ancho hecho" id="hecho" tabindex="-1" hidden>
+  <div class="hecho__texto">
+    <h2 id="hechoTitulo"></h2><p id="hechoDice"></p>
+    <ol id="hechoPasos"></ol>
+    <div class="acciones"><button type="button" class="boton" id="hechoPrincipal"></button><button type="button" class="boton boton--linea" id="hechoCopiar">Copiar pedido</button></div>
+    <div class="hecho__salir"><button type="button" class="enlace" id="hechoVolver">Cambiar algo del pedido</button><button type="button" class="enlace" id="hechoVaciar">Vaciar el carrito y seguir comprando</button></div>
+  </div>
+  <div class="recibo" id="recibo"></div>
+</section>
 <section class="ancho seccion vistos" data-vistos hidden><h2>Lo que viste hace poco</h2><ul class="rejilla rejilla--deslizar"></ul></section>
