@@ -10,6 +10,8 @@ Tienda y taller de celulares y tablets. Publicada en https://oscarjimenez21.gith
 | Productos, precios, colores, agotados | `datos/productos.mjs` |
 | Garantía, devoluciones, privacidad, quiénes somos | `paginas/` |
 | Fotos de productos | `img/productos/` |
+| Guías de compra y páginas por presupuesto | `datos/guias.mjs` |
+| Días que no se abre (`cerrados`) | `datos/tienda.mjs` |
 
 En GitHub: abre el archivo, toca el lápiz (**Edit this file**), haz el cambio y toca **Commit changes**. En uno o dos minutos la página se actualiza sola. Si un dato quedó mal escrito, no se publica y la página sigue como estaba; el motivo aparece en la pestaña **Actions**.
 
@@ -28,7 +30,7 @@ No escribas aquí los costos de los proveedores: este repositorio es público.
 
 ## Cómo funciona el carrito
 
-El cliente agrega productos, escribe sus datos y envía el pedido por WhatsApp. El carrito queda guardado en su navegador. Mientras `whatsapp` esté vacío, el pedido se copia y la página avisa que el número se activa pronto.
+El cliente agrega productos, escribe sus datos y envía el pedido por WhatsApp. El carrito queda guardado en su navegador. Cada pedido recibe un número (TG-día-mes-código) y una hoja para guardar, imprimir o copiar. Mientras `whatsapp` esté vacío, el cliente lleva esa hoja a la tienda. Al poner el número, el pedido se abre escrito en WhatsApp y aparece el botón flotante en toda la página.
 
 Con `preciosConfirmados: false` la página avisa que los precios son de referencia.
 

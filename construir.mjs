@@ -7,6 +7,7 @@ import { productos, vendibles } from "./datos/catalogo.mjs";
 import { reparaciones } from "./datos/reparaciones.mjs";
 import { escala, frente, medidas as milimetros } from "./datos/escala.mjs";
 import { dibujar } from "./datos/dibujos.mjs";
+import { guias, presupuestos } from "./datos/guias.mjs";
 
 const SALIDA = "_site";
 const leer = (f) => readFileSync(new URL(f, import.meta.url), "utf8");
@@ -240,6 +241,7 @@ const bloques = (r) => ({
     return `<h2 tabindex="-1">¿Cuánto quieres gastar?</h2><p class="elegir__quedan">Empezamos con ${l.length} celulares</p><div class="elegir__opciones lista">${[["Hasta $ 500.000", 0, 5e5], ["De $ 500.000 a $ 1.000.000", 5e5, 1e6], ["De 1 a 2 millones", 1e6, 2e6], ["De 2 a 4 millones", 2e6, 4e6], ["Más de 4 millones", 4e6, 1e9]].map(([t, a, b], i) => `<button type="button" data-v="${i}"><b>${l.filter((p) => p.precio > a && p.precio <= b).length}</b><span>${t}</span></button>`).join("")}</div>`;
   })(),
   arreglos: arreglos(r),
+  guias: tarjetasGuia(r),
   catalogo: `<ul class="rejilla" id="catalogo">${ordenados.map((p) => ficha(p, r)).join("")}</ul>`,
   fichasMarca: `<button type="button" aria-pressed="true" data-marca="">Todas</button>` + (() => { const n = {}; productos.forEach((p) => (n[p.marca] = (n[p.marca] || 0) + 1)); return Object.keys(n).sort((a, b) => n[b] - n[a]); })().map((m) => `<button type="button" aria-pressed="false" data-marca="${e(m)}"${LOGOS[m] ? ` aria-label="${e(m)}"` : ""}>${LOGOS[m] ? `<img src="${r}img/marcas/${slug(m)}.svg" alt="" ${medidas(m, 16)}>` : e(m)}</button>`).join(""),
   envio: !tienda.envios.activos ? "Por ahora entregamos solo en la tienda." : tienda.envios.costo === 0 ? "El envío es gratis." : tienda.envios.costo ? `El envío cuesta ${pesos(tienda.envios.costo)}.` : "El costo depende de la ciudad. Te lo confirmamos antes de que pagues.",
@@ -272,7 +274,7 @@ const menu = (r) => {
     ["Accesorios", desde("cargador"), chica(de("cargador")[0].fotos[0]), entrada("Accesorios", "Cargadores, cables, baterías portátiles y rastreadores.", "Ver cargadores", "tienda.html?tipo=cargador") + enlaces("Categorías", ["cargadores", "cables", "baterias", "rastreadores", "ipad", "con-cable", "otros"].map((k) => [FORMAS[k][1], `tienda.html?tipo=${k}`])) + vitrina([de("cargador")[0], de("apple")[0], de("cargador")[1]])],
     ["Patinetas", desde("patineta"), mini(de("patineta")[0]), entrada("Patinetas", `Eléctricas, de Xiaomi. Desde ${pesos(Math.min(...de("patineta").filter((p) => p.forma === "patineta").map((p) => p.precio)))}.`, "Ver patinetas", "tienda.html?tipo=patineta") + vitrina(de("patineta").filter((p) => p.forma === "patineta").slice(0, 4))],
     ["Reparaciones", "Cotiza o agenda", "img/piezas/pantalla-m.webp", entrada("Reparaciones", "Te decimos el precio y tú decides. El diagnóstico no tiene costo.", "Cotizar reparación", "reparaciones.html#cotizador") + `<div class="submenu__piezas"><h3>¿Qué le falla?</h3><ul>${PIEZAS.map(([x, f, i]) => `<li><a href="${r}reparar/${reparaciones.find((y) => y.falla === f).id}.html"><img src="${r}img/piezas/${i}-m.webp" alt="" width="64" height="64" loading="lazy">${x}</a></li>`).join("")}</ul></div>` + enlaces("Taller", [["Agendar una cita", "reparaciones.html#agendar"], ["Garantía", "garantia.html"]])],
-    ["Ayuda", "", "", enlaces("Tu compra", [["Envíos y entregas", "envios.html"], ["Cambios y devoluciones", "devoluciones.html"], ["Garantía", "garantia.html"], ["Preguntas frecuentes", "preguntas.html"]]) + enlaces("La tienda", [["Quiénes somos", "nosotros.html"], ["Contacto", "contacto.html"], ["¿Cuál me conviene?", "elegir.html"], ["Comparar equipos", "comparar.html"], ["Equipos guardados", "guardados.html"]]) + enlaces("Políticas", [["Tratamiento de datos", "privacidad.html"], ["Términos y condiciones", "terminos.html"]]) + `<div class="submenu__lista submenu__horario"><h3>Horario</h3><p class="abierto" data-abierto></p>${horarioLineas.map((t) => `<p>${t}</p>`).join("")}</div>`],
+    ["Ayuda", "", "", enlaces("Tu compra", [["Envíos y entregas", "envios.html"], ["Cambios y devoluciones", "devoluciones.html"], ["Garantía", "garantia.html"], ["Preguntas frecuentes", "preguntas.html"]]) + enlaces("La tienda", [["Quiénes somos", "nosotros.html"], ["Contacto", "contacto.html"], ["¿Cuál me conviene?", "elegir.html"], ["Comparar equipos", "comparar.html"], ["Equipos guardados", "guardados.html"]]) + enlaces("Guías", guias.map((g) => [g.corto, `guia/${g.id}.html`])) + enlaces("Políticas", [["Tratamiento de datos", "privacidad.html"], ["Términos y condiciones", "terminos.html"]]) + `<div class="submenu__lista submenu__horario"><h3>Horario</h3><p class="abierto" data-abierto></p>${horarioLineas.map((t) => `<p>${t}</p>`).join("")}</div>`],
   ];
   return `<ul class="ancho">${secciones.map(([t, d, f, c], i) => `<li><button type="button" class="menu__boton" aria-expanded="false" aria-controls="sub-${i}">${f ? `<img src="${r}${f}" alt="" width="56" height="56" loading="lazy">` : ""}<span>${t}</span>${flecha}</button><div class="submenu" id="sub-${i}"><div class="submenu__fila ancho">${c}</div></div></li>`).join("")}</ul><div class="menu__pie"><p class="abierto" data-abierto></p><a class="boton" href="${r}reparaciones.html#cotizador">Cotizar reparación</a><a class="boton boton--linea" href="${r}tienda.html">Ver toda la tienda</a></div>`;
 };
@@ -336,16 +338,17 @@ ${cuerpo}
       ${tienda.horarioConfirmado ? `<div class="pie__horario"><p class="abierto" data-abierto></p>${horarioLineas.map((t) => `<p>${t}</p>`).join("")}</div>` : ""}
       ${[["Instagram", tienda.instagram], ["Facebook", tienda.facebook]].filter(([, u]) => /^https:\/\//.test(u)).map(([n, u]) => `<a href="${e(u)}" rel="noopener">${n}</a>`).join("")}
     </div>
-    <nav aria-label="Comprar"><h2>Comprar</h2><a href="${r}elegir.html">¿Qué celular me conviene?</a><a href="${r}tienda.html?tipo=celular">Celulares</a><a href="${r}tienda.html?tipo=tablet">Tablets</a><a href="${r}tienda.html?tipo=reloj">Relojes</a><a href="${r}tienda.html?tipo=audifono">Audífonos</a><a href="${r}tienda.html?tipo=cargador">Cargadores y cables</a><a href="${r}tienda.html?tipo=patineta">Patinetas</a></nav>
+    <nav aria-label="Comprar"><h2>Comprar</h2><a href="${r}elegir.html">¿Qué celular me conviene?</a>${presupuestos.map((x) => `<a href="${r}celulares/${x.id}.html">${e(x.titulo.replace("Celulares por m", "Por m"))}</a>`).join("")}<a href="${r}tienda.html?tipo=celular">Celulares</a><a href="${r}tienda.html?tipo=tablet">Tablets</a><a href="${r}tienda.html?tipo=reloj">Relojes</a><a href="${r}tienda.html?tipo=audifono">Audífonos</a><a href="${r}tienda.html?tipo=cargador">Cargadores y cables</a><a href="${r}tienda.html?tipo=patineta">Patinetas</a></nav>
     <nav aria-label="Marcas"><h2>Marcas</h2>${MARCAS.slice(0, 8).map((m) => `<a href="${r}marca/${slug(m)}.html">${e(m)}</a>`).join("")}</nav>
     <nav aria-label="Reparar"><h2>Reparar</h2>${reparaciones.map((x) => `<a href="${r}reparar/${x.id}.html">${e(x.nombre)}</a>`).join("")}<a href="${r}reparaciones.html#cotizador">Cotizar</a><a href="${r}reparaciones.html#agendar">Agendar cita</a><a href="${r}garantia.html">Garantía</a></nav>
-    <nav aria-label="Empresa"><h2>Empresa</h2><a href="${r}nosotros.html">Quiénes somos</a><a href="${r}contacto.html">Contacto</a><a href="${r}preguntas.html">Preguntas frecuentes</a></nav>
+    <nav aria-label="Empresa"><h2>Empresa</h2><a href="${r}nosotros.html">Quiénes somos</a><a href="${r}guias.html">Guías para comprar</a><a href="${r}contacto.html">Contacto</a><a href="${r}preguntas.html">Preguntas frecuentes</a></nav>
     <nav aria-label="Políticas"><h2>Políticas</h2><a href="${r}envios.html">Envíos y entregas</a><a href="${r}devoluciones.html">Cambios y devoluciones</a><a href="${r}privacidad.html">Tratamiento de datos</a><a href="${r}terminos.html">Términos y condiciones</a></nav>
   </div>
   <div class="ancho pie__legal"><p>© ${new Date().getFullYear()} ${e(tienda.razonSocial || tienda.nombre)}${tienda.nit ? `, NIT ${e(tienda.nit)}` : ""}</p><a href="https://www.sic.gov.co" rel="noopener">Superintendencia de Industria y Comercio</a></div>
 </footer>
 <dialog class="buscador" id="buscador" aria-label="Buscar en la tienda"></dialog>
 <dialog class="cajon" id="cajon" aria-labelledby="cajonTitulo"></dialog>
+${tienda.whatsapp ? `<button type="button" class="flota" data-wa="${id ? `Hola Tecnology Glass, tengo una pregunta sobre ${e(titulo.split(" | ")[0])}.` : "Hola Tecnology Glass, tengo una pregunta."}" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.8 11.8 0 0 0-3.48-8.41Z"/></svg></button>` : ""}
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 <script src="${r}js/datos.js?v=${v.datos}"></script>
 <script src="${r}js/sitio.js?v=${v.sitio}"></script>
@@ -417,10 +420,11 @@ ${barraCategorias(p, r)}
       <h1>${e(p.nombre)}</h1>
       <p class="producto__resumen">${e(resumen(p))}</p>
       <p class="producto__precio" id="precio" aria-live="polite">${pesos(primera.precio)}</p>
-      <div class="guardar"><button type="button" data-guardar="${p.id}" aria-pressed="false">${icono('<path d="M12 20.2 4.6 12.9a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7L12 20.2Z"/>')}<span>Guardar</span></button><a href="${r}guardados.html" hidden>Ver guardados</a></div>
+      <div class="guardar"><button type="button" data-guardar="${p.id}" aria-pressed="false">${icono('<path d="M12 20.2 4.6 12.9a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8a4.7 4.7 0 0 1 6.6 6.7L12 20.2Z"/>')}<span>Guardar</span></button><a href="${r}guardados.html" hidden>Ver guardados</a><button type="button" data-comparte>${icono('<path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M6 11H5v9.5h14V11h-1"/>')}<span>Compartir</span></button></div>
       <form id="comprar" data-id="${primera.id}" novalidate>
         ${paleta}
         ${opciones}
+        ${p.tipo === "celular" && p.versiones.some((v) => /eSIM/.test(v.nombre)) ? `<p class="nota-esim">${p.versiones.every((v) => /eSIM/.test(v.nombre)) ? "Solo funciona con eSIM." : "Las versiones que dicen eSIM no reciben tarjeta SIM."} <a href="${r}guia/esim-o-sim-fisica.html">Mira si tu línea sirve</a></p>` : ""}
         ${p.disponible ? `<div class="comprar__fila"><div class="cantidad"><button type="button" data-paso="-1" aria-label="Quitar uno">−</button><input type="number" name="cantidad" value="1" min="1" max="10" inputmode="numeric" aria-label="Cantidad"><button type="button" data-paso="1" aria-label="Agregar uno">+</button></div><button class="boton">Agregar al carrito</button></div>` : '<p class="agotado">Agotado por ahora.</p>'}
         <button type="button" class="enlace" data-wa="Hola Tecnology Glass, tengo una pregunta sobre ${e(p.nombre)}.">Preguntar por WhatsApp</button>
       </form>
@@ -441,8 +445,9 @@ ${barraCategorias(p, r)}
   <section class="seccion seccion--pegada vistos" data-vistos hidden><h2>Lo que viste hace poco</h2><ul class="rejilla rejilla--deslizar"></ul></section>
 </div>`;
   const descripcion = `${p.nombre}${resumen(p) ? `, ${resumen(p)}` : ""}. ${p.versiones.length > 1 ? "Desde" : "Precio:"} ${pesos(p.precio).replace("\u00a0", "")} en ${tienda.nombre}, ${tienda.ciudad || "Colombia"}.`;
+  const ruta = [["Tienda", "tienda.html"], [FORMAS[p.formas.at(-1)][1], `tienda.html?tipo=${p.formas.at(-1)}`], ...(MARCAS.includes(p.marca) ? [[p.marca, `marca/${slug(p.marca)}.html`]] : []), [p.nombre, `producto/${p.id}.html`]];
   const ld = { "@context": "https://schema.org", "@type": "Product", name: p.nombre, description: descripcion, ...(!p.sinFoto && { image: p.fotos.map((f) => url + f) }), ...(p.marca && { brand: { "@type": "Brand", name: p.marca } }), ...(tonos && { color: tonos.map(([n]) => n).join(", ") }), ...(tienda.preciosConfirmados && { offers: { "@type": "AggregateOffer", lowPrice: p.precio, highPrice: Math.max(...p.versiones.map((v) => v.precio)), offerCount: p.versiones.length, priceCurrency: "COP", availability: `https://schema.org/${p.disponible ? "InStock" : "OutOfStock"}`, url: `${url}producto/${p.id}.html` } }) };
-  return pagina({ id: p.id, ruta: `producto/${p.id}.html`, r, titulo: `${p.nombre} | ${tienda.nombre}`, descripcion, cuerpo: rellenar(cuerpo, piezas(r)), ...(!p.sinFoto && { imagen: p.fotos[0] }), guiones: ["producto.js"], extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` });
+  return pagina({ id: p.id, ruta: `producto/${p.id}.html`, r, titulo: `${p.nombre} | ${tienda.nombre}`, descripcion, cuerpo: rellenar(cuerpo, piezas(r)), ...(!p.sinFoto && { imagen: p.fotos[0] }), guiones: ["producto.js"], extra: `<script type="application/ld+json">${JSON.stringify([ld, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: ruta.map(([name, h], i) => ({ "@type": "ListItem", position: i + 1, name, item: url + h })) }]).replace(/</g, "\\u003c")}</script>\n` });
 };
 
 /* ---------- Una página por cada marca con al menos cuatro productos con foto ---------- */
@@ -494,6 +499,71 @@ const reparacion = (x) => {
   return pagina({ ruta: `reparar/${x.id}.html`, r, titulo: `${x.nombre} en Bogotá | ${tienda.nombre}`, descripcion: `${x.frase} Diagnóstico sin costo en la Calle 13, Bogotá.`, cuerpo: rellenar(cuerpo, piezas(r)), guiones: ["reparar.js"], extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` });
 };
 
+/* ---------- Guías de compra ---------- */
+const celularesYa = () => de("celular").filter((p) => p.disponible && !p.sinFoto), numero = (t) => { const m = String(t ?? "").match(/\d[\d.]*(?:,\d+)?/); return m ? +m[0].replace(/\.(?=\d{3})/g, "").replace(",", ".") : 0; };
+const gigas = (p) => { const m = p.versiones.find((v) => v.precio === p.precio)?.nombre.match(/(\d+) (GB|TB)/); return m ? +m[1] * (m[2] === "TB" ? 1024 : 1) : 0; };
+const porPrecio = (a, b) => a.precio - b.precio;
+const CUALES = {
+  soloEsim: () => productos.filter((p) => p.tipo === "celular" && p.disponible && p.versiones.some((v) => /eSIM/.test(v.nombre))),
+  baratos: () => celularesYa().filter((p) => p.precio < 500000 && p.forma !== "teclas" && !/antigua/.test(p.versiones[0].nombre) && COLORES[p.id]).slice(0, 4),
+  agua: () => celularesYa().filter((p) => /IP6[89]/.test(FICHAS[p.id]?.Diseño?.Resistencia ?? "")).sort(porPrecio).slice(0, 4),
+  memoria: () => celularesYa().filter((p) => gigas(p) === 256).sort(porPrecio).slice(0, 4),
+  cargadores: () => ["cubo-20w-apple", "adaptador-25w-samsung", "cargador-45w-completo-xiaomi", "cargador-65w-completo-adata"].map((id) => productos.find((p) => p.id === id)).filter((p) => p?.disponible),
+};
+const tarjetasGuia = (r, menos) => `<ul class="guias">${guias.filter((g) => g !== menos).map((g) => `<li><a href="${r}guia/${g.id}.html" style="--tinte:${g.tinte}"><svg viewBox="0 0 320 240" aria-hidden="true">${g.dibujo}</svg><strong>${e(g.corto)}</strong></a></li>`).join("")}</ul>`;
+const paginaGuia = (g) => {
+  const r = "../", l = CUALES[g.cuales]();
+  const cuerpo = `
+<article class="guia" style="--tinte:${g.tinte}">
+<header class="guia__alto"><div class="ancho"><div><nav class="migas" aria-label="Ruta"><a href="${r}guias.html">Guías</a><span aria-current="page">${e(g.corto)}</span></nav><h1>${e(g.titulo)}</h1><p>${e(g.frase)}</p></div><svg viewBox="0 0 320 240" aria-hidden="true">${g.dibujo}</svg></div></header>
+<section class="ancho guia__prueba">${g.herramienta}</section>
+<div class="ancho guia__texto documento__texto">${g.cuerpo}${g.fuentes.length ? `<p class="guia__fuentes">Fuentes: ${g.fuentes.map(([t, u]) => `<a href="${u}" rel="noopener">${e(t)}</a>`).join("; ")}. Consultadas en diciembre de 2026.</p>` : ""}</div>
+</article>
+${l.length ? `<section class="ancho seccion"><h2>${e(g.productos)}</h2><ul class="rejilla rejilla--deslizar">${l.map((p) => ficha(p, r)).join("")}</ul></section>` : ""}
+<section class="ancho seccion seccion--pegada"><h2>Otras guías</h2>${tarjetasGuia(r, g)}</section>`;
+  const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: g.titulo, description: g.descripcion, inLanguage: "es-CO", image: `${url}img/og-image.jpg`, author: { "@type": "Organization", name: tienda.nombre, url }, publisher: { "@type": "Organization", name: tienda.nombre, url }, datePublished: "2026-12-31", dateModified: hoy, mainEntityOfPage: `${url}guia/${g.id}.html` }];
+  return pagina({ ruta: `guia/${g.id}.html`, r, titulo: `${g.titulo} | ${tienda.nombre}`, descripcion: g.descripcion, cuerpo: rellenar(cuerpo, piezas(r)), guiones: ["guias.js"], extra: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` });
+};
+// Con qué carga cada celular: lo que dice su ficha, el cargador de la tienda que le queda y una nota
+const cargas = () => {
+  const hay = (id) => (productos.some((p) => p.id === id && p.disponible) ? id : ""), sale = {};
+  for (const p of productos.filter((x) => x.tipo === "celular" && x.disponible && x.forma !== "teclas")) {
+    const b = FICHAS[p.id]?.Batería, puerto = FICHAS[p.id]?.Conectividad?.Puerto ?? ""; if (!b || /Micro/i.test(puerto)) continue;
+    const w = /^Hasta ([\d,]+) W/.exec(b["Carga rápida"] ?? b.Carga ?? "") ?? /^([\d,]+) W/.exec(b.Carga ?? ""), n = w ? numero(w[1]) : 0; let dice, id, nota = "";
+    if (p.marca === "Apple") { dice = b["Carga rápida"] ? `Carga ${b["Carga rápida"][0].toLowerCase()}${b["Carga rápida"].slice(1)}` : "Carga rápido con 20 W o más"; id = hay(b["Carga rápida"] ? "cubo-40w-apple" : "cubo-20w-apple"); if (/60 W/.test(b["Carga rápida"] ?? "")) nota = "Con el de 40 W también carga rápido, un poco menos que con el de 60 W."; }
+    else if (p.marca === "Samsung") { dice = n ? `Carga hasta ${w[1]} W` : "Carga rápido con un cargador de Samsung"; id = hay("adaptador-25w-samsung"); }
+    else if (!n) continue;
+    else {
+      dice = `Carga hasta ${w[1]} W`;
+      const suya = ["Xiaomi", "POCO"].includes(p.marca);
+      id = hay(suya ? (n <= 20 ? "cubo-usb-c-20w-xiaomi" : n <= 45 ? "cargador-45w-completo-xiaomi" : "cargador-100w-completo-xiaomi") : n <= 20 ? "cargador-usb-c-20w-usams" : n <= 35 ? "cargador-35w-adata" : "cargador-65w-completo-adata");
+      if (!suya) nota = `Este es USB-C y lo carga bien. A la velocidad máxima llega con el cargador de ${p.marca}.`;
+    }
+    sale[p.id] = [p.nombre, dice, id, nota];
+  }
+  return { equipos: sale };
+};
+
+/* ---------- Celulares por presupuesto ---------- */
+const paginaPresupuesto = (x) => {
+  const r = "../", l = celularesYa().filter((p) => p.precio < x.tope && !/antigua|Reacondicionado/i.test(p.versiones.find((v) => v.precio === p.precio)?.nombre ?? "")), normales = l.filter((p) => !["teclas", "resistente"].includes(p.forma) && COLORES[p.id]);
+  const f = (p) => FICHAS[p.id] || {}, mah = (p) => (/mAh/.test(f(p).Batería?.Capacidad ?? "") ? numero(f(p).Batería.Capacidad) : 0), mp = (p) => numero(f(p).Cámaras?.Principal?.match(/([\d,]+) MP/)?.[1]);
+  const cerca = (p) => p.precio >= x.tope * .45; // los premios salen de lo que cuesta cerca del tope
+  const usados = new Set(), gana = (nota, l2) => { const p = [...l2].filter((y) => !usados.has(y) && nota(y) > 0).sort((a, b) => nota(b) - nota(a) || a.precio - b.precio)[0]; if (p) usados.add(p); return p; };
+  const premios = [
+    ["Más megapíxeles", (p) => (cerca(p) ? mp(p) + (/^Sí/.test(f(p).Cámaras?.["Estabilizador óptico"] ?? "") ? .5 : 0) : 0), (p) => `${String(mp(p)).replace(".", ",")} MP${/^Sí/.test(f(p).Cámaras?.["Estabilizador óptico"] ?? "") ? " con estabilizador" : ""}`],
+    ["Más batería", (p) => (cerca(p) ? mah(p) : 0), (p) => f(p).Batería.Capacidad],
+    x.tope > 1500000 ? ["El más liviano", (p) => (cerca(p) && numero(f(p).Diseño?.Peso) ? 1000 / numero(f(p).Diseño.Peso) : 0), (p) => f(p).Diseño.Peso] : ["El 5G más barato", (p) => (/5G/.test(f(p).Conectividad?.Red ?? "") || /5G/.test(p.versiones[0].nombre) ? 1e8 / p.precio : 0), () => "Red 5G"],
+    ["Más memoria por tu plata", (p) => (cerca(p) ? gigas(p) / p.precio * 1e6 : 0), (p) => `${gigas(p)} GB`],
+  ].map(([t, nota, dato]) => [t, gana(nota, normales), dato]).filter(([, p]) => p);
+  const cuerpo = `
+<section class="tope-alto"><div class="ancho"><nav class="migas" aria-label="Ruta"><a href="${r}tienda.html">Tienda</a><a href="${r}tienda.html?tipo=celulares">Celulares</a><span aria-current="page">${e(x.titulo.replace("Celulares por m", "M"))}</span></nav><h1>${e(x.titulo)}</h1><p>${e(x.frase)}</p>
+  <ul class="premios">${premios.map(([t, p, dato]) => `<li><a href="${r}producto/${p.id}.html"><img src="${r}${chica(p.fotos[0])}" alt="" width="500" height="500"><b>${t}</b><strong>${e(p.nombre)}</strong><span>${e(dato(p))}</span>${precio(p)}</a></li>`).join("")}</ul></div></section>
+<section class="ancho seccion"><div class="titulo"><h2>Los ${l.length} que te alcanzan</h2><a href="${r}elegir.html">Ayúdame a elegir</a></div><ul class="rejilla">${l.map((p) => ficha(p, r)).join("")}</ul></section>
+<section class="ancho seccion seccion--pegada"><h2>Antes de decidir</h2>${tarjetasGuia(r)}</section>`;
+  return pagina({ ruta: `celulares/${x.id}.html`, r, titulo: `${x.titulo} en Bogotá | ${tienda.nombre}`, descripcion: `${l.length} celulares con precio, desde ${pesos(l.reduce((a, b) => Math.min(a, b.precio), 1e9)).replace("\u00a0", "")}. El de más batería: ${premios[1]?.[1].nombre}. Recógelo en la Calle 13, Bogotá.`, cuerpo: rellenar(cuerpo, piezas(r)), ...(premios[0] && { imagen: premios[0][1].fotos[0] }) });
+};
+
 /* ---------- Escribir todo ---------- */
 rmSync(SALIDA, { recursive: true, force: true });
 mkdirSync(`${SALIDA}/producto`, { recursive: true });
@@ -535,6 +605,10 @@ for (const f of readdirSync("paginas").filter((f) => /^[^_].*\.html$/.test(f))) 
 }
 mkdirSync(`${SALIDA}/marca`, { recursive: true });
 for (const m of MARCAS) { writeFileSync(`${SALIDA}/marca/${slug(m)}.html`, paginaMarca(m)); mapaSitio.push(`marca/${slug(m)}.html`); }
+for (const d of ["guia", "celulares"]) mkdirSync(`${SALIDA}/${d}`, { recursive: true });
+for (const g of guias) { writeFileSync(`${SALIDA}/guia/${g.id}.html`, paginaGuia(g)); mapaSitio.push(`guia/${g.id}.html`); }
+for (const x of presupuestos) { writeFileSync(`${SALIDA}/celulares/${x.id}.html`, paginaPresupuesto(x)); mapaSitio.push(`celulares/${x.id}.html`); }
+writeFileSync(`${SALIDA}/cargas.json`, JSON.stringify(cargas()));
 mkdirSync(`${SALIDA}/reparar`, { recursive: true });
 for (const x of reparaciones) { writeFileSync(`${SALIDA}/reparar/${x.id}.html`, reparacion(x)); mapaSitio.push(`reparar/${x.id}.html`); }
 for (const p of productos) { writeFileSync(`${SALIDA}/producto/${p.id}.html`, producto(p)); mapaSitio.push(`producto/${p.id}.html`); }
